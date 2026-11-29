@@ -1,0 +1,21 @@
+node_modules/
+dist/
+dist-pages/
+coverage/
+*.local
+.env*
+null-progress/
+playwright-report/
+test-results/
+# Personal workspace and backups must never enter the public application repo.
+/progress/
+/solutions/
+/assignments/
+/databases/
+/notes/
+/workspace.json
+null-backup*.json
+null-conflict*.json
+null-snapshot*.json
+*.sqlite
+*.sqlite3

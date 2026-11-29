@@ -1,0 +1,19 @@
+import { exampleTables, guides } from '../../content/sql/guides';
+import { ResultTable } from './ResultTable';
+export function TheoryGuide({id}:{id:string}) {
+  const guide=guides[id];
+  return <div className="theory-guide">
+    <details open><summary>Как это работает · основа</summary><p>{guide.overview}</p>
+      <dl>{guide.commands.map(item=><div key={item.term}><dt><code>{item.term}</code></dt><dd>{item.meaning}</dd></div>)}</dl>
+      <h3>Общая конструкция</h3><pre>{guide.template}</pre><p>{guide.writingOrder}</p>
+      <h3>Как рассуждает база</h3><p>{guide.processingOrder}</p>
+    </details>
+    <details open><summary>Разобранный пример · другие данные</summary><p>Отдельная учебная база магазина: products — товары, shelves — полки, moves — перемещения. Это не данные текущего задания.</p>
+      <details><summary>Исходные данные примера · 3 таблицы</summary>{exampleTables.map(({name,table})=><div key={name}><h3>{name}</h3><ResultTable table={table}/></div>)}</details>
+      <pre>{guide.query}</pre><h3>Результат примера</h3><ResultTable table={guide.result}/>
+      <h3>Разбираем по шагам</h3><ol>{guide.steps.map((s,i)=><li key={i}>{s}</li>)}</ol>
+    </details>
+    <details><summary>Типичные ошибки и почему они возникают</summary><ul>{guide.mistakes.map((s,i)=><li key={i}>{s}</li>)}</ul></details>
+    <details><summary>Если нужно вспомнить предыдущие темы</summary><ul>{guide.recap.map((s,i)=><li key={i}>{s}</li>)}</ul></details>
+  </div>;
+}
