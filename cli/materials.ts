@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import briefs from '../content/sql/task-briefs.json';
 import {assignments} from '../content/sql/assignments';
 import {moduleFor,practiceMeta,practiceLabels,stageLabels,courseMarkdown} from '../content/sql/course';
 import {guides,exampleTables} from '../content/sql/guides';
@@ -16,7 +17,7 @@ export function schemaMarkdown(version=1){const catalog=datasetCatalog(version);
 export function prepareMaterials(root:string,id:string,tool:string){
   const a=assignments.find(x=>x.id===id)!,catalog=datasetCatalog(a.dataset.version);
   atomic(root,'.null-local/COURSE.md',courseMarkdown());
-  atomic(root,`.null-local/lessons/${id}/assignment.md`,`# ${a.id}. ${a.title}\n\n${a.description}\n\nМодуль ${moduleFor(id).id}: ${moduleFor(id).title}.\n\n${practiceMeta[id]?practiceLabels[practiceMeta[id].format]+' · '+stageLabels[practiceMeta[id].stage]:'Сохранённая практика предыдущих этапов'}.\n\nРанее: ${a.prerequisites.join(', ')||'не требуется'}. Переходы свободны.\n\nДиалект: ${a.dialect}. Версия: ${a.version}.\n\nSQL-черновик: solutions/sql/${id}.sql\nЗаметки: notes/${id}.md\nРабочая база: .null-local/work/${id}.sqlite\n\nТеория рядом в theory.md, описание базы — schema.md. Проверка всегда на свежих исходных вариантах.\n`);
+  atomic(root,`.null-local/lessons/${id}/assignment.md`,`# ${a.id}. ${a.title}\n\n${a.description}\n\nТаблицы: ${briefs[id as keyof typeof briefs].tables.join(', ')||'не требуются'}.\nСтолбцы результата: ${briefs[id as keyof typeof briefs].columns.join(', ')||'проверяется состояние базы'}.\n\nМодуль ${moduleFor(id).id}: ${moduleFor(id).title}.\n\n${practiceMeta[id]?practiceLabels[practiceMeta[id].format]+' · '+stageLabels[practiceMeta[id].stage]:'Сохранённая практика предыдущих этапов'}.\n\nРанее: ${a.prerequisites.join(', ')||'не требуется'}. Переходы свободны.\n\nДиалект: ${a.dialect}. Версия: ${a.version}.\n\nSQL-черновик: solutions/sql/${id}.sql\nЗаметки: notes/${id}.md\nРабочая база: .null-local/work/${id}.sqlite\n\nТеория рядом в theory.md, описание базы — schema.md. Проверка всегда на свежих исходных вариантах.\n`);
   atomic(root,`.null-local/lessons/${id}/theory.md`,theory(id));atomic(root,`.null-local/lessons/${id}/schema.md`,schemaMarkdown(a.dataset.version));
   atomic(root,`.null-local/lessons/${id}/check-spec.json`,JSON.stringify({id,assignmentVersion:a.version,dataset:a.dataset,datasetVersion:a.dataset.version,runnerVersion:1,variants:[0,1,2],validation:a.validation},null,2));
   const data=native({seedSql:seedSql(0,a.dataset.version),code:catalog.tables.map(t=>`SELECT * FROM ${t.name} ORDER BY id;`).join('\n')});

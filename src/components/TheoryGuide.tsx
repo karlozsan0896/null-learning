@@ -1,15 +1,15 @@
 import { exampleTables, guides } from '../../content/sql/guides';
 import { ResultTable } from './ResultTable';
-export function TheoryGuide({id}:{id:string}) {
+export function TheoryGuide({id,reference=false}:{id:string;reference?:boolean}) {
   const guide=guides[id],tables=guide.tables??exampleTables;
   return <div className="theory-guide">
-    <details open><summary>Как это работает · основа</summary><p>{guide.overview}</p>
-      <dl>{guide.commands.map(item=><div key={item.term}><dt><code>{item.term}</code></dt><dd>{item.meaning}</dd></div>)}</dl>
+    <details open><summary>Как это работает · синтаксис и порядок</summary>{reference&&<p>{guide.overview}</p>}
+      <details open={reference}><summary>Назначение каждой конструкции</summary><dl>{guide.commands.map(item=><div key={item.term}><dt><code>{item.term}</code></dt><dd>{item.meaning}</dd></div>)}</dl></details>
       <h3>Общая конструкция</h3><pre>{guide.template}</pre><p>{guide.writingOrder}</p>
       <h3>Как рассуждает база</h3><p>{guide.processingOrder}</p>
       {guide.contrasts&&<><h3>Похожие конструкции: в чём разница</h3><ul>{guide.contrasts.map(s=><li key={s}>{s}</li>)}</ul></>}
     </details>
-    <details open><summary>Разобранный пример · другие данные</summary><p>{guide.exampleIntro??'Отдельная учебная база магазина: products — товары, shelves — полки, moves — перемещения. Это не данные текущего задания.'}</p>
+    <details open={reference}><summary>Разобранный пример · другие данные</summary><p>{guide.exampleIntro??'Отдельная учебная база магазина: products — товары, shelves — полки, moves — перемещения. Это не данные текущего задания.'}</p>
       <details><summary>Исходные данные примера · {tables.length} таблиц</summary>{tables.map(({name,table})=><div key={name}><h3>{name}</h3><ResultTable table={table}/></div>)}</details>
       <pre>{guide.query}</pre><h3>Результат примера</h3><ResultTable table={guide.result}/>
       <h3>Разбираем по шагам</h3><ol>{guide.steps.map((s,i)=><li key={i}>{s}</li>)}</ol>

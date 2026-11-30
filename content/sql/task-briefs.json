@@ -1,0 +1,1096 @@
+{
+  "sql-001": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-002": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-003": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-004": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-005": {
+    "tables": [
+      "employees",
+      "departments"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "department"
+    ],
+    "state": false
+  },
+  "sql-006": {
+    "tables": [
+      "departments",
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "employee_count"
+    ],
+    "state": false
+  },
+  "sql-007": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "avg_salary"
+    ],
+    "state": false
+  },
+  "sql-008": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "id",
+      "hours"
+    ],
+    "state": false
+  },
+  "sql-009": {
+    "tables": [
+      "employees",
+      "shifts"
+    ],
+    "columns": [
+      "id",
+      "last_shift"
+    ],
+    "state": false
+  },
+  "sql-010": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [],
+    "state": true
+  },
+  "sql-011": {
+    "tables": [
+      "departments"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-012": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "active"
+    ],
+    "state": false
+  },
+  "sql-013": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "id",
+      "employee_id",
+      "tasks"
+    ],
+    "state": false
+  },
+  "sql-014": {
+    "tables": [],
+    "columns": [
+      "database_name",
+      "dataset_version"
+    ],
+    "state": false
+  },
+  "sql-015": {
+    "tables": [
+      "departments"
+    ],
+    "columns": [
+      "department"
+    ],
+    "state": false
+  },
+  "sql-016": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "employee_id",
+      "employee"
+    ],
+    "state": false
+  },
+  "sql-017": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "active",
+      "department_id"
+    ],
+    "state": false
+  },
+  "sql-018": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id"
+    ],
+    "state": false
+  },
+  "sql-019": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-020": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "active"
+    ],
+    "state": false
+  },
+  "sql-021": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-022": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "employee_id",
+      "tasks"
+    ],
+    "state": false
+  },
+  "sql-023": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "monthly_salary"
+    ],
+    "state": false
+  },
+  "sql-024": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "id",
+      "task_minutes"
+    ],
+    "state": false
+  },
+  "sql-025": {
+    "tables": [
+      "departments"
+    ],
+    "columns": [
+      "department_id",
+      "department"
+    ],
+    "state": false
+  },
+  "sql-026": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-027": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-028": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-029": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-030": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-031": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-032": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-033": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "department_id"
+    ],
+    "state": false
+  },
+  "sql-034": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-035": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-036": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-037": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-038": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-039": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-040": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-041": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-042": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-043": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-044": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-045": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-046": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "active",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-047": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "department_id",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-048": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-049": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-050": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-051": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id"
+    ],
+    "state": false
+  },
+  "sql-052": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-053": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-054": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "id",
+      "employee_id",
+      "tasks"
+    ],
+    "state": false
+  },
+  "sql-055": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-056": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "salary"
+    ],
+    "state": false
+  },
+  "sql-057": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "department_id"
+    ],
+    "state": false
+  },
+  "sql-058": {
+    "tables": [
+      "employees",
+      "departments"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "department"
+    ],
+    "state": false
+  },
+  "sql-059": {
+    "tables": [
+      "employees",
+      "departments"
+    ],
+    "columns": [
+      "id",
+      "name",
+      "department"
+    ],
+    "state": false
+  },
+  "sql-060": {
+    "tables": [
+      "departments",
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "employee_id"
+    ],
+    "state": false
+  },
+  "sql-061": {
+    "tables": [
+      "departments",
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "employee_id"
+    ],
+    "state": false
+  },
+  "sql-062": {
+    "tables": [
+      "employees",
+      "shifts"
+    ],
+    "columns": [
+      "employee_id",
+      "shift_id"
+    ],
+    "state": false
+  },
+  "sql-063": {
+    "tables": [
+      "employees",
+      "shifts"
+    ],
+    "columns": [
+      "employee_id",
+      "shift_id"
+    ],
+    "state": false
+  },
+  "sql-064": {
+    "tables": [
+      "shifts",
+      "employees",
+      "departments"
+    ],
+    "columns": [
+      "id",
+      "employee",
+      "department"
+    ],
+    "state": false
+  },
+  "sql-065": {
+    "tables": [
+      "departments",
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "employee_id"
+    ],
+    "state": false
+  },
+  "sql-066": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "first_id",
+      "second_id"
+    ],
+    "state": false
+  },
+  "sql-067": {
+    "tables": [
+      "employees",
+      "shifts"
+    ],
+    "columns": [
+      "id"
+    ],
+    "state": false
+  },
+  "sql-068": {
+    "tables": [
+      "employees",
+      "shifts"
+    ],
+    "columns": [
+      "employee_id"
+    ],
+    "state": false
+  },
+  "sql-069": {
+    "tables": [
+      "shifts",
+      "employees"
+    ],
+    "columns": [
+      "person_id",
+      "source"
+    ],
+    "state": false
+  },
+  "sql-070": {
+    "tables": [
+      "employees",
+      "departments"
+    ],
+    "columns": [
+      "id"
+    ],
+    "state": false
+  },
+  "sql-071": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id"
+    ],
+    "state": false
+  },
+  "sql-072": {
+    "tables": [
+      "employees",
+      "shifts"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "state": false
+  },
+  "sql-073": {
+    "tables": [
+      "employees",
+      "departments",
+      "shifts"
+    ],
+    "columns": [
+      "employee_id",
+      "department",
+      "shift_id"
+    ],
+    "state": false
+  },
+  "sql-074": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "employee_count",
+      "known_salary_count"
+    ],
+    "state": false
+  },
+  "sql-075": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_count"
+    ],
+    "state": false
+  },
+  "sql-076": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "total_tasks"
+    ],
+    "state": false
+  },
+  "sql-077": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "avg_salary"
+    ],
+    "state": false
+  },
+  "sql-078": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "min_salary",
+      "max_salary"
+    ],
+    "state": false
+  },
+  "sql-079": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "active",
+      "employee_count"
+    ],
+    "state": false
+  },
+  "sql-080": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "employee_count"
+    ],
+    "state": false
+  },
+  "sql-081": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "employee_id",
+      "total_tasks"
+    ],
+    "state": false
+  },
+  "sql-082": {
+    "tables": [
+      "departments",
+      "employees",
+      "shifts"
+    ],
+    "columns": [
+      "department_id",
+      "staff_count",
+      "shift_count"
+    ],
+    "state": false
+  },
+  "sql-083": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "employee_count"
+    ],
+    "state": false
+  },
+  "sql-084": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "employee_id",
+      "total_tasks"
+    ],
+    "state": false
+  },
+  "sql-085": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "avg_salary"
+    ],
+    "state": false
+  },
+  "sql-086": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "n",
+      "total"
+    ],
+    "state": false
+  },
+  "sql-087": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "tasks_per_worker"
+    ],
+    "state": false
+  },
+  "sql-088": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "staff_count",
+      "known_count"
+    ],
+    "state": false
+  },
+  "sql-089": {
+    "tables": [
+      "departments",
+      "employees",
+      "shifts"
+    ],
+    "columns": [
+      "department_id",
+      "active_count",
+      "total_tasks"
+    ],
+    "state": false
+  },
+  "sql-090": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "state"
+    ],
+    "state": false
+  },
+  "sql-091": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "state"
+    ],
+    "state": false
+  },
+  "sql-092": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "tier"
+    ],
+    "state": false
+  },
+  "sql-093": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "marker"
+    ],
+    "state": false
+  },
+  "sql-094": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "salary_report"
+    ],
+    "state": false
+  },
+  "sql-095": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "display_name"
+    ],
+    "state": false
+  },
+  "sql-096": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "nonzero_salary"
+    ],
+    "state": false
+  },
+  "sql-097": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "id",
+      "units_per_task"
+    ],
+    "state": false
+  },
+  "sql-098": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "clean_name"
+    ],
+    "state": false
+  },
+  "sql-099": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "label"
+    ],
+    "state": false
+  },
+  "sql-100": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "name_length"
+    ],
+    "state": false
+  },
+  "sql-101": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "prefix"
+    ],
+    "state": false
+  },
+  "sql-102": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "label"
+    ],
+    "state": false
+  },
+  "sql-103": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "safe_name"
+    ],
+    "state": false
+  },
+  "sql-104": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "monthly"
+    ],
+    "state": false
+  },
+  "sql-105": {
+    "tables": [
+      "employees"
+    ],
+    "columns": [
+      "id",
+      "magnitude"
+    ],
+    "state": false
+  },
+  "sql-106": {
+    "tables": [
+      "shifts"
+    ],
+    "columns": [
+      "id",
+      "half_tasks"
+    ],
+    "state": false
+  },
+  "sql-107": {
+    "tables": [
+      "departments",
+      "employees"
+    ],
+    "columns": [
+      "department_id",
+      "active_count",
+      "missing_salary_count"
+    ],
+    "state": false
+  }
+}
