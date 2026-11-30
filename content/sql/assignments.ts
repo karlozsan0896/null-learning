@@ -1,4 +1,5 @@
 import type { Assignment } from '../types';
+import {basicsAssignments} from './basics';
 type Lesson = Omit<Assignment, 'version' | 'language' | 'dialect' | 'dataset' | 'validation'> & { validation?: Assignment['validation'] };
 const lessons: Lesson[] = [
   { id:'sql-001', title:'Первый срез данных', topic:'SELECT · ORDER BY', difficulty:1, prerequisites:[], kind:'practice',
@@ -63,4 +64,4 @@ const lessons: Lesson[] = [
     solution:'UPDATE employees SET salary=salary*1.1 WHERE active=1 AND department_id=1;', explanation:'AND ограничивает обновление действующими сотрудниками нужного отдела. Проверка также сравнивает остальные таблицы и схему.', reviewTopics:['WHERE','AND'],
     validation:{mode:'state',ordered:true,tolerance:0.00001,stateQueries:['SELECT * FROM departments ORDER BY id','SELECT * FROM employees ORDER BY id','SELECT * FROM shifts ORDER BY id',"SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name"]} }
 ];
-export const assignments: Assignment[] = lessons.map(x => ({...x, version:1, language:'sql', dialect:'sqlite', dataset:{id:'workforce',version:1}, validation:x.validation ?? {mode:'result',ordered:true,tolerance:0.00001}}));
+export const assignments: Assignment[] = [...lessons.map(x => ({...x, version:1, language:'sql' as const, dialect:'sqlite' as const, dataset:{id:'workforce',version:1}, validation:x.validation ?? {mode:'result' as const,ordered:true,tolerance:0.00001}})),...basicsAssignments];

@@ -10,12 +10,12 @@ test('сохраняет черновики, выбранное задание, 
   await page.getByRole('textbox',{name:'Мои заметки'}).fill('Помнить порядок FROM → WHERE');
   await page.getByRole('button',{name:'Проверить решение'}).click();
   await expect(page.locator('.results .feedback')).toContainText('Верно');
-  await page.getByTitle('Кто ещё работает').click();await editor(page).fill('SELECT unknown FROM employees');
+  await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('2');await page.getByTitle('Кто ещё работает').click();await editor(page).fill('SELECT unknown FROM employees');
   await page.getByRole('button',{name:'▷ Выполнить',exact:true}).click();await expect(page.locator('.results .feedback')).toContainText('no such column');await saved(page);
   await page.close();const reopened=await context.newPage();await reopened.goto(baseURL!);
   await expect(reopened.getByRole('heading',{name:'Кто ещё работает'})).toBeVisible();await expect(editor(reopened)).toHaveText('SELECT unknown FROM employees');
   await reopened.getByText(/Сохранённая история попыток/).click();await expect(reopened.locator('.history')).toContainText('no such column: unknown');
-  await reopened.getByTitle('Первый срез данных').click();await expect(editor(reopened)).toHaveText('SELECT id,name FROM employees ORDER BY id');
+  await reopened.getByRole('combobox',{name:'Учебный модуль'}).selectOption('1');await reopened.getByTitle('Первый срез данных').click();await expect(editor(reopened)).toHaveText('SELECT id,name FROM employees ORDER BY id');
   await expect(reopened.getByRole('textbox',{name:'Мои заметки'})).toHaveValue('Помнить порядок FROM → WHERE');
   await expect(reopened.getByRole('button',{name:'Подсказка 2 из 4'})).toBeVisible();await expect(reopened.locator('.solution')).toBeVisible();
   await reopened.getByRole('button',{name:'09 Прогресс обучения'}).click();await expect(reopened.locator('.progress-row').first()).toContainText('С помощью');

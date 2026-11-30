@@ -1,3 +1,7 @@
+## Обновление 5.1
+
+Алгоритм, авторизация, формат workspace и ограничения передачи не менялись. Этапы 3–4 приняты владельцем. В 5.1 добавлены ID sql-011…sql-056; новый клиент читает старый прогресс, старый клиент безопасно отвергает неизвестные ID. До появления новых заданий обновите PWA на всех устройствах и CLI по UPDATE-051.md. Данные личного репозитория этой работой не изменяются.
+
 # Синхронизация GitHub REST — версия 0.3
 
 Реализованы транспорт, рабочий формат, локальная очередь, трёхстороннее объединение, конфликты и настройка подключения. Проверки выполняются с имитацией GitHub API и в отдельных браузерных профилях. **Реальная приёмка на ПК и Android ещё обязательна.** Репозитории не созданы, публикация не выполнена, реальные PAT не использовались.
@@ -46,4 +50,12 @@ SQLite хранится content-addressed: databases/<assignment-id>/<sha256>.sq
 
 ## Источники и ручная приёмка
 
-Проверены официальные [Git refs](https://docs.github.com/en/rest/git/refs), [trees](https://docs.github.com/en/rest/git/trees), [API versions](https://docs.github.com/en/rest/about-the-rest-api/api-versions), [rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api). Настройка и реальные шаги приёмки: docs/GITHUB-SETUP.md, docs/PUBLISHING.md, docs/TWO-DEVICE-CHECK.md. Полноценный CLI и Python относятся к следующим этапам.
+Проверены официальные [Git refs](https://docs.github.com/en/rest/git/refs), [trees](https://docs.github.com/en/rest/git/trees), [API versions](https://docs.github.com/en/rest/about-the-rest-api/api-versions), [rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api). Настройка: docs/GITHUB-SETUP.md, docs/PUBLISHING.md, docs/TWO-DEVICE-CHECK.md. Этап 3 принят владельцем.
+
+## CLI этапа 4
+
+Тот же private null-progress, wire v1 и mergeWorkspaces. CLI использует Git для передачи вместо браузерного GitHub REST; checkpoint в .null-local хранит общий base и привязку repo ID/branch. Git Credential Manager авторизует Git и выдаёт токен в память для private-проверки через GitHub API. Изолированный bare-кеш не меняет пользовательские файлы checkout/reset/rebase. CLI не создаёт удалённые репозитории. Автор коммитов по умолчанию NULL CLI <null-cli@localhost>; настройка глобального Git-автора не требуется.
+
+pull получает удалённый снимок и объединяет с локальным через прежний алгоритм. push сначала получает remote, объединяет, создаёт пакет, повторяет private/ID/HEAD-проверку и отправляет обычным non-force push. При гонке до трёх повторов с новым merge. Редактор перечитывается после сети; новые локальные правки не считаются отправленными. При неизвестном формате, отказе private, сети или правах запись останавливается. Потеря ответа после принятого push разрешается следующим pull/повтором; force не применяется.
+
+Ограничение приватности то же: GitHub не предоставляет атомарную операцию private-check + запись, изменение настроек администратором посреди запроса невозможно исключить полностью. Учётные данные хранит стандартный GCM, не workspace. Локальные тесты используют bare-репозитории и фиктивную проверку metadata, а реальный verifier отдельно проверяется с имитацией HTTP и фиктивным секретом. Реальный Android → VS Code → Android ожидает ручного протокола docs/VSCODE-ACCEPTANCE.md.

@@ -1,0 +1,11 @@
+import {build} from 'vite';
+import {copyFile,writeFile} from 'node:fs/promises';
+await build({configFile:false,publicDir:false,build:{ssr:'cli/main.ts',outDir:'dist-cli',target:'node22',minify:false,rolldownOptions:{output:{entryFileNames:'null-cli.mjs'}}}});
+await copyFile('cli/engine.py','dist-cli/engine.py');
+await writeFile('dist-cli/null.cmd','@echo off\r\nnode "%~dp0null-cli.mjs" %*\r\n');
+await copyFile('docs/VSCODE.md','dist-cli/README.md');
+await copyFile('docs/VSCODE-ACCEPTANCE.md','dist-cli/VSCODE-ACCEPTANCE.md');
+await copyFile('docs/UPDATE-051.md','dist-cli/UPDATE-051.md');
+await copyFile('scripts/Update-NULL.ps1','dist-cli/Update-NULL.ps1');
+await copyFile('scripts/update-cli.mjs','dist-cli/update-cli.mjs');
+console.log('CLI готов: node dist-cli/null-cli.mjs --help');

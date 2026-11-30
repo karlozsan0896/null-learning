@@ -1,7 +1,7 @@
 {
   "name": "null-learning",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.5.1",
   "type": "module",
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
@@ -10,13 +10,17 @@
     "dev": "vite --host 127.0.0.1 --port 5174 --strictPort",
     "build": "tsc --noEmit && vite build && node scripts/build-sw.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run tests/sqlite.test.ts tests/sync.test.ts",
-    "test:watch": "vitest tests/sqlite.test.ts tests/sync.test.ts",
+    "test": "vitest run tests/sqlite.test.ts tests/sync.test.ts tests/cli.test.ts tests/course.test.ts tests/update.test.ts",
+    "test:watch": "vitest tests/sqlite.test.ts tests/sync.test.ts tests/cli.test.ts tests/course.test.ts tests/update.test.ts",
     "test:browser": "playwright test",
     "test:production": "playwright test --config playwright.production.config.ts",
     "build:pages": "tsc --noEmit && node scripts/build-pages.mjs",
     "test:pages": "playwright test --config playwright.pages.config.ts",
-    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort"
+    "build:cli": "tsc --noEmit && node scripts/build-cli.mjs",
+    "cli": "node dist-cli/null-cli.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort",
+    "docs:course": "node scripts/build-course-docs.mjs",
+    "release:assets": "node scripts/build-release.mjs dist-pages"
   },
   "dependencies": {
     "@codemirror/state": "6.7.6",

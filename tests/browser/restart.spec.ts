@@ -6,10 +6,10 @@ test('профиль сохраняется после полного перез
   test.setTimeout(45000);
   const tempRoot=path.resolve(tmpdir());
   const profile=await mkdtemp(path.join(tempRoot,'null-pwa-'));
-  let context=await chromium.launchPersistentContext(profile,{channel:'msedge',headless:true});
+  let context=await chromium.launchPersistentContext(profile,{channel:process.env.NULL_BROWSER_CHANNEL==='chromium'?undefined:'msedge',headless:true});
   try {
     let page=await context.newPage();await page.goto(baseURL!);
-    await page.getByTitle('NULL не равен NULL').click();await page.getByRole('textbox',{name:'SQL-код'}).fill('SELECT id,name FROM employees WHERE department_id IS NULL ORDER BY id;');
+    await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('2');await page.getByTitle('NULL не равен NULL').click();await page.getByRole('textbox',{name:'SQL-код'}).fill('SELECT id,name FROM employees WHERE department_id IS NULL ORDER BY id;');
     await page.getByRole('textbox',{name:'Мои заметки'}).fill('После перезапуска браузера');await expect(page.getByTestId('save-status')).toHaveText('Сохранено на этом устройстве');
     if(baseURL!.includes('4175')){
       await expect(page.getByText('Офлайн-ресурсы готовы',{exact:false}).first()).toBeVisible({timeout:15000});
@@ -18,7 +18,7 @@ test('профиль сохраняется после полного перез
       await page.reload();
     }
     await context.close();
-    context=await chromium.launchPersistentContext(profile,{channel:'msedge',headless:true});
+    context=await chromium.launchPersistentContext(profile,{channel:process.env.NULL_BROWSER_CHANNEL==='chromium'?undefined:'msedge',headless:true});
     if(baseURL!.includes('4175'))await context.setOffline(true);
     page=await context.newPage();await page.goto(baseURL!);
     await expect(page.getByRole('heading',{name:'NULL не равен NULL'})).toBeVisible();await expect(page.getByRole('textbox',{name:'Мои заметки'})).toHaveValue('После перезапуска браузера');

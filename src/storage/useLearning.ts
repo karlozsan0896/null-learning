@@ -94,5 +94,6 @@ export function useLearning() {
   }
   async function configure(config:SyncConfig){const repo=requireRepository();await repo.saveSyncConfig(config);setSyncConfig(config);}
   async function getCheckpoint(binding:string){return requireRepository().checkpoint(binding);}
-  return {state,ready,status,failure,copies,backups,pending,change,exportBackup,importBackup,restoreDraft,saveDatabase,snapshot,accept,configure,syncConfig,getCheckpoint,lastSuccessfulSync,currentState:()=>current.current};
+  async function prepareUpdate(){const repo=requireRepository();await repo.flush();const before=current.current;await repo.backupForUpdate();if(before!==current.current||jobs.current||blocked.current)throw new Error('Код изменился во время backup. Дождитесь сохранения и повторите обновление.');setBackups(await repo.copies('backups'));}
+  return {state,ready,status,failure,copies,backups,pending,change,exportBackup,importBackup,restoreDraft,saveDatabase,snapshot,accept,configure,syncConfig,getCheckpoint,lastSuccessfulSync,currentState:()=>current.current,prepareUpdate};
 }

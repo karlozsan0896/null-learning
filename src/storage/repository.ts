@@ -60,6 +60,18 @@ export class LocalRepository {
     return new Promise((resolve,reject)=>{const tx=this.db.transaction('meta','readwrite');tx.objectStore('meta').put({id:'sync-config',value:clean});tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);});
   }
   flush():Promise<unknown>{return this.chain;}
+  async backupForUpdate():Promise<void>{
+    await this.flush();
+    return new Promise((resolve,reject)=>{
+      const tx=this.db.transaction(['state','meta','outbox','conflicts','sync','backups'],'readwrite',{durability:'strict'});
+      const raw:Record<string,unknown>={};
+      for(const name of ['state','meta','outbox','conflicts','sync']){const request=tx.objectStore(name).getAll();request.onsuccess=()=>{raw[name]=request.result;};}
+      const read=tx.objectStore('state').get('workspace');read.onsuccess=()=>{
+        tx.objectStore('backups').put({id:crypto.randomUUID(),createdAt:new Date().toISOString(),reason:'Перед обновлением приложения',value:read.result?.value??emptyState(),raw});
+      };
+      tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error??new Error('Не удалось сохранить backup перед обновлением.'));tx.onerror=()=>reject(tx.error);
+    });
+  }
   save(value:LearningState,changedId:string,options?:CommitOptions):Promise<void> {
     const snapshot=clone(value);validateState(snapshot);
     const job=this.chain.catch(()=>{}).then(()=>this.commit(snapshot,changedId,options));

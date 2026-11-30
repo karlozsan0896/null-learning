@@ -1,4 +1,12 @@
-# Форматы 0.3
+# Форматы NULL 0.5.1
+
+## Подэтап 5.1
+
+Схемы не менялись: IndexedDB v3, workspace v1, backup v2, runnerVersion 1. Прежние sql-001…sql-010 и их Assignment JSON сохранены точно; workforce v1 не изменён. Новые задания sql-011…sql-056 имеют собственные версии 1 и тот же dataset. Курс/модули/формат упражнения хранятся отдельно в content/sql/course.ts и basics.ts и не добавляют поля в личный Draft или Assignment старых ID.
+
+Новый клиент читает старый прогресс без миграции. Старый клиент не знает новых ID и безопасно прекращает чтение/обмен вместо удаления файлов. Поэтому прежнее утверждение о совместимости CLI 0.4 с PWA 0.3 ниже относится к старым заданиям: **для новых ID требуется обновить PWA и CLI до 0.5.1 вместе**, см. UPDATE-051.md.
+
+Флаги самостоятельного/с помощью, подсказки, заметки, исходный код, история, selectedId и конфликтные копии сохраняются прежним codec/merge. Статистика расширяется до 56 известных заданий и остаётся производной. Числовой порядок ID не равен педагогическому: courseModules задаёт последовательность без переименования опубликованных ID.
 
 ## Учебные задания и объяснения
 
@@ -106,5 +114,15 @@ LearningState дополнен опциональными databases: Record<assi
 Схема backup теперь 2; версия 1 читается обратно. IDB версия 3 не равна workspace v1 или backup v2. В будущем CLI должен учитывать эти независимые версии и фактическую версию SQLite, а не просто отправлять произвольный JSON-флаг passed.
 
 null-progress: progress/, solutions/sql/*.sql, solutions/python/, assignments/, databases/, datasets/ для пользовательских импортов, notes/, workspace.json, conflicts/. Метаданные уже содержат codeHash, assignmentVersion, datasetVersion и runnerVersion; фактическую версию внешнего SQLite должен дополнительно записывать будущий CLI. Простой passed из JSON нельзя считать криптографически доверенным доказательством сдачи: это персональный backup, не экзаменационный сертификат. На этапе 3–4 формат результата и повторная проверка runner должны согласоваться между PWA/CLI.
+
+## Уточнение этапа 4
+
+Wire workspace остаётся v1, backup v2 (читается v1), IDB v3, runnerVersion 1. Новых управляемых путей не добавлено. Старый опубликованный браузер продолжает читать файлы CLI. Canonical assignments v1 и dataset workforce v1 не изменены. Старые упоминания «будущий CLI» выше относятся к проектированию этапа 3.
+
+После локального check общий Attempt.message содержит исходный текст результата и строку `NULL_CHECK_V1 {JSON}`. Поля JSON: engine=python-sqlite3, engineVersion, runnerVersion, assignmentVersion, datasetVersion, codeHash SHA-256, cases и passed. flags/codeHash в progress/assignments записываются прежним codec. Только check ставит новый успешный статус; внешняя правка SQL инвалидирует старый passed при decode. Версия движка остаётся доступной в истории и после обмена с PWA 0.3, без изменения схемы.
+
+Локальные технические файлы .null-local/{config,checkpoint,journal,original}.json, Git-кеш, SQLite original/work, backups/database-snapshots/recovery/conflicts, lessons/*.md/csv/check-spec.json и .vscode/tasks.json **не входят** в encodeWorkspace и Git-пакет прогресса. Config содержит только owner/repo/branch; checkpoint — принятый общий base/HEAD/время. Токены не являются полями этих файлов. backup экспортирует общие state/conflicts, а не авторизацию/Git-кеш или любые файлы каталога.
+
+Фактический managed-набор для обмена ограничен isManagedPath/codec: progress/, solutions/, assignments/, databases/, notes/, workspace.json. Пока нет поддержки произвольных datasets/, .py-файлов или нового conflicts/ в корне. Зарезервированный каталог не означает, что старый клиент может принять новый формат: неизвестные управляемые пути блокируют запись.
 
 

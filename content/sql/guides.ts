@@ -1,4 +1,6 @@
 import type { TableResult } from '../../src/engines/types';
+import {basicLessons} from './basics-lessons';
+import {basicSpecs} from './basics';
 
 export interface Guide {
   overview: string;
@@ -11,6 +13,8 @@ export interface Guide {
   steps: string[];
   mistakes: string[];
   recap: string[];
+  contrasts?:string[];
+  limits?:string[];
 }
 
 export const exampleTables = [
@@ -35,6 +39,7 @@ const join = {term:'LEFT JOIN … ON',meaning:'Для каждой строки 
 const group = {term:'GROUP BY',meaning:'Собирает строки с одинаковым ключом в одну группу. Агрегатная функция затем рассчитывает одно значение на группу.'};
 const t=(columns:string[],values:TableResult['values']):TableResult=>({columns,values});
 export const guides: Record<string,Guide> = {
+  ...Object.fromEntries(basicSpecs.map(s=>[`sql-${String(s.number).padStart(3,'0')}`,basicLessons[s.lesson]])),
   'sql-001': {
     overview:'Запрос — инструкция базе о том, какие данные вам нужны. В SELECT вы называете свойства записи, в FROM — где их искать. Чтение не меняет исходную таблицу. Начните с простой формы, а не с запоминания целого решения.',
     commands:basics,

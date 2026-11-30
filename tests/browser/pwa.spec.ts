@@ -9,7 +9,7 @@ test('manifest, полный precache и SQL после офлайн-перез�
   await page.evaluate(()=>navigator.serviceWorker.ready);
   await page.getByRole('textbox',{name:'SQL-код'}).fill('SELECT id,name FROM employees ORDER BY id;');await expect(page.getByTestId('save-status')).toHaveText('Сохранено на этом устройстве');
   await context.setOffline(true);await page.reload();await expect(page.getByRole('textbox',{name:'SQL-код'})).toHaveText('SELECT id,name FROM employees ORDER BY id;');
-  await page.getByTitle('Ночь не заканчивается в полночь').click();
+  await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('7');await page.getByTitle('Ночь не заканчивается в полночь').click();
   await page.getByRole('textbox',{name:'SQL-код'}).fill('SELECT id,(julianday(ended_at)-julianday(started_at))*24 AS hours FROM shifts ORDER BY id');
   await page.getByRole('button',{name:'Проверить решение'}).click();await expect(page.locator('.results .feedback')).toContainText('Верно');
   await page.getByRole('button',{name:'▷ Выполнить',exact:true}).click();await expect(page.locator('.results table')).toBeVisible();
@@ -25,5 +25,12 @@ test('обновление Service Worker сохраняет код и заме�
     const update=page.getByRole('button',{name:'Обновить приложение'});await expect(update).toBeVisible({timeout:15000});
     await Promise.all([page.waitForEvent('load'),update.click()]);
     await expect(page.getByRole('textbox',{name:'SQL-код'})).toHaveText('SELECT 99 AS before_update');await expect(page.getByRole('textbox',{name:'Мои заметки'})).toHaveValue('Сохранить при обновлении');
+    const snapshots=await page.evaluate(()=>new Promise<any[]>((resolve,reject)=>{const open=indexedDB.open('null-learning');open.onsuccess=()=>{const db=open.result,tx=db.transaction('backups');const read=tx.objectStore('backups').getAll();read.onsuccess=()=>resolve(read.result);read.onerror=()=>reject(read.error);tx.oncomplete=()=>db.close();};}));expect(snapshots.some(s=>s.reason==='Перед обновлением приложения'&&s.value.drafts['sql-001'].notes==='Сохранить при обновлении')).toBe(true);
   }finally{await writeFile('dist/sw.js',original);}
+});
+
+test('новый manifest предупреждает о несовместимых заданиях без изменения черновика',async({page})=>{
+  const {currentRelease}=await import('../../content/release');
+  await page.route('**/version.json',route=>route.fulfill({contentType:'application/json',body:JSON.stringify({...currentRelease,version:'0.9.0',build:'b'.repeat(40),assignments:{...currentRelease.assignments,'sql-999':1},cli:[]})}));
+  await page.goto('/');await expect(page.getByText(/Старый клиент не поддерживает 1/)).toBeVisible();await page.getByRole('textbox',{name:'SQL-код'}).fill('SELECT 87 AS keep');await expect(page.getByTestId('save-status')).toHaveText('Сохранено на этом устройстве');await page.reload();await expect(page.getByRole('textbox',{name:'SQL-код'})).toHaveText('SELECT 87 AS keep');
 });

@@ -16,4 +16,7 @@ export function validateContent(items: Assignment[]): void {
       (a.validation.mode === 'state' && !a.validation.stateQueries?.length)) throw new Error(`Неполное задание: ${a.id}`);
   }
   for (const a of items) if (a.prerequisites.some(id => !ids.has(id) || id === a.id)) throw new Error(`Неизвестная предпосылка: ${a.id}`);
+  const visited=new Set<string>(),active=new Set<string>();
+  function visit(id:string){if(active.has(id))throw new Error(`Цикл предпосылок: ${id}`);if(visited.has(id))return;active.add(id);items.find(a=>a.id===id)!.prerequisites.forEach(visit);active.delete(id);visited.add(id);}
+  items.forEach(a=>visit(a.id));
 }

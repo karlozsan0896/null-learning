@@ -24,7 +24,7 @@ describe('Учебный контент и настоящая SQLite',()=>{
     'SELECT e.id,(SELECT MAX(s.started_at) FROM shifts s WHERE s.employee_id=e.id) AS last_shift FROM employees e WHERE e.active=1 ORDER BY e.id',
     'UPDATE employees SET salary=salary+salary*0.1 WHERE department_id=1 AND active<>0'
   ];
-  it.each(assignments.map((a,i)=>({id:a.id,code:alternatives[i]})))('$id: альтернативное решение на 3 наборах',({id,code})=>expect(checkSql(SQL,code,id)).toMatchObject({passed:true,cases:3}));
+  it.each(assignments.slice(0,alternatives.length).map((a,i)=>({id:a.id,code:alternatives[i]})))('$id: альтернативное решение на 3 наборах',({id,code})=>expect(checkSql(SQL,code,id)).toMatchObject({passed:true,cases:3}));
   it.each(assignments)('$id: теория полна, пример действительно даёт заявленный результат',a=>{
     const g=guides[a.id];expect(g).toBeDefined();expect(g.commands.length).toBeGreaterThan(2);expect(g.steps.length).toBeGreaterThan(2);expect(g.mistakes.length).toBeGreaterThan(2);expect(g.recap.length).toBeGreaterThan(2);
     expect(g.template).toContain('<');expect(g.writingOrder.length).toBeGreaterThan(50);expect(g.processingOrder.length).toBeGreaterThan(50);

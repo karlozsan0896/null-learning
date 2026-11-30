@@ -1,0 +1,386 @@
+[
+  {
+    "id": "sql-001",
+    "title": "Первый срез данных",
+    "topic": "SELECT · ORDER BY",
+    "difficulty": 1,
+    "prerequisites": [],
+    "kind": "practice",
+    "description": "Выведите id и name всех сотрудников по возрастанию id. В результате должны быть ровно эти два столбца.",
+    "theory": "SELECT выбирает столбцы, FROM — таблицу. Без ORDER BY порядок строк не гарантирован. Явно называйте нужные столбцы: SELECT * меняется при изменении схемы.",
+    "example": "SELECT id, name FROM departments ORDER BY id;",
+    "starter": "SELECT\nFROM employees;",
+    "hints": [
+      "Сначала выберите два поля из условия.",
+      "После SELECT перечислите поля через запятую; ORDER BY задаёт сортировку.",
+      "SELECT id, name FROM departments ORDER BY id;",
+      "SELECT id, name FROM employees ORDER BY …;"
+    ],
+    "solution": "SELECT id, name FROM employees ORDER BY id;",
+    "explanation": "Проекция возвращает только id и name. Сортировка по первичному ключу задаёт стабильный порядок.",
+    "reviewTopics": [
+      "Таблицы и строки"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-002",
+    "title": "Кто ещё работает",
+    "topic": "WHERE · AND",
+    "difficulty": 1,
+    "prerequisites": [
+      "sql-001"
+    ],
+    "kind": "practice",
+    "description": "Выведите id, name действующих сотрудников (active = 1) с salary не ниже 45000, по id.",
+    "theory": "WHERE оставляет строки, для которых условие истинно. AND требует истинности обеих частей. Сравнение с NULL даёт неизвестное значение и не проходит фильтр.",
+    "example": "SELECT id FROM employees WHERE active = 0 AND salary < 40000;",
+    "starter": "SELECT id, name FROM employees\nWHERE ;",
+    "hints": [
+      "Нужны одновременно два условия.",
+      "Объедините проверки статуса и зарплаты через AND.",
+      "WHERE tasks >= 20 AND employee_id = 1",
+      "WHERE active = … AND salary >= … ORDER BY id;"
+    ],
+    "solution": "SELECT id, name FROM employees WHERE active = 1 AND salary >= 45000 ORDER BY id;",
+    "explanation": "Условия отбирают только действующих сотрудников с известной зарплатой от порога включительно.",
+    "reviewTopics": [
+      "WHERE",
+      "NULL"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-003",
+    "title": "NULL не равен NULL",
+    "topic": "IS NULL",
+    "difficulty": 1,
+    "prerequisites": [
+      "sql-002"
+    ],
+    "kind": "repair",
+    "description": "Исправьте запрос: выведите id и name сотрудников без указанного отдела, по id.",
+    "theory": "NULL означает отсутствие известного значения. Для поиска пропусков используется IS NULL, а не = NULL. Пустая строка и ноль — отдельные значения.",
+    "example": "SELECT id FROM employees WHERE salary IS NULL;",
+    "starter": "SELECT id, name FROM employees\nWHERE department_id = NULL\nORDER BY id;",
+    "hints": [
+      "Ошибка связана с трёхзначной логикой SQL.",
+      "Равенство с NULL не становится истинным даже для NULL.",
+      "WHERE salary IS NULL",
+      "Замените = NULL на специальный предикат."
+    ],
+    "solution": "SELECT id, name FROM employees WHERE department_id IS NULL ORDER BY id;",
+    "explanation": "IS NULL проверяет сам факт отсутствия значения; обычное равенство здесь не подходит.",
+    "reviewTopics": [
+      "WHERE",
+      "NULL"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-004",
+    "title": "Зарплаты без повторов",
+    "topic": "DISTINCT · LIMIT",
+    "difficulty": 1,
+    "prerequisites": [
+      "sql-003"
+    ],
+    "kind": "independent",
+    "description": "Выведите три наибольшие различные известные salary сотрудников. Один столбец salary, по убыванию.",
+    "theory": "DISTINCT удаляет повторяющиеся строки результата. LIMIT применяется после сортировки. DISTINCT по нескольким полям сравнивает комбинацию значений.",
+    "example": "SELECT DISTINCT department_id FROM employees WHERE department_id IS NOT NULL ORDER BY department_id LIMIT 2;",
+    "starter": "",
+    "hints": [
+      "Сначала исключите пропуски и повторы, затем выберите верхние значения.",
+      "DISTINCT относится к выбранным столбцам; DESC меняет порядок.",
+      "SELECT DISTINCT tasks FROM shifts ORDER BY tasks DESC LIMIT 2;",
+      "SELECT DISTINCT salary FROM employees WHERE … ORDER BY … LIMIT …;"
+    ],
+    "solution": "SELECT DISTINCT salary FROM employees WHERE salary IS NOT NULL ORDER BY salary DESC LIMIT 3;",
+    "explanation": "Фильтрация NULL, удаление дублей, сортировка DESC и ограничение дают три различных суммы.",
+    "reviewTopics": [
+      "ORDER BY",
+      "NULL"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-005",
+    "title": "Отдел не должен потеряться",
+    "topic": "LEFT JOIN",
+    "difficulty": 2,
+    "prerequisites": [
+      "sql-003"
+    ],
+    "kind": "practice",
+    "description": "Выведите id и name сотрудника, имя его отдела как department. Сохраните всех сотрудников, включая тех, у кого нет отдела. Сортировка по employees.id.",
+    "theory": "LEFT JOIN сохраняет строки левой таблицы. Если соответствия нет, поля справа заполняются NULL. WHERE по полям правой таблицы может незаметно удалить такие строки.",
+    "example": "SELECT d.name, e.name FROM departments d LEFT JOIN employees e ON e.department_id = d.id;",
+    "starter": "SELECT e.id, e.name, d.name AS department\nFROM employees e\n",
+    "hints": [
+      "Слева должна быть таблица, строки которой нельзя терять.",
+      "INNER JOIN уберёт сотрудников без отдела, LEFT JOIN сохранит.",
+      "FROM departments d LEFT JOIN employees e ON e.department_id = d.id",
+      "LEFT JOIN departments d ON … ORDER BY e.id;"
+    ],
+    "solution": "SELECT e.id, e.name, d.name AS department FROM employees e LEFT JOIN departments d ON e.department_id=d.id ORDER BY e.id;",
+    "explanation": "Связь many-to-one по ключу отдела сохраняет каждого сотрудника, включая NULL department_id.",
+    "reviewTopics": [
+      "Первичный ключ",
+      "NULL"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-006",
+    "title": "Пустой отдел тоже в отчёте",
+    "topic": "GROUP BY · COUNT",
+    "difficulty": 2,
+    "prerequisites": [
+      "sql-005"
+    ],
+    "kind": "repair",
+    "description": "Отчёт считает одного сотрудника в пустом отделе. Исправьте: выведите department_id (id отдела) и employee_count для каждого отдела, по department_id. Считайте всех сотрудников независимо от active.",
+    "theory": "COUNT(*) считает строки, включая строку LEFT JOIN с NULL справа. COUNT(e.id) считает только непустые ключи. GROUP BY сворачивает строки в группы.",
+    "example": "SELECT active, COUNT(id) AS n FROM employees GROUP BY active;",
+    "starter": "SELECT d.id AS department_id, COUNT(*) AS employee_count\nFROM departments d LEFT JOIN employees e ON e.department_id=d.id\nGROUP BY d.id ORDER BY d.id;",
+    "hints": [
+      "LEFT JOIN создаёт строку даже без совпадения.",
+      "Считайте ключ сотрудника вместо строки соединения.",
+      "COUNT(s.employee_id) пропускает NULL.",
+      "Замените аргумент COUNT, сохранив LEFT JOIN."
+    ],
+    "solution": "SELECT d.id AS department_id, COUNT(e.id) AS employee_count FROM departments d LEFT JOIN employees e ON e.department_id=d.id GROUP BY d.id ORDER BY d.id;",
+    "explanation": "Непустой первичный ключ существует только у реального сотрудника, поэтому пустой отдел получает 0.",
+    "reviewTopics": [
+      "LEFT JOIN",
+      "NULL"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-007",
+    "title": "Группы с порогом",
+    "topic": "HAVING · AVG",
+    "difficulty": 2,
+    "prerequisites": [
+      "sql-006"
+    ],
+    "kind": "practice",
+    "description": "Среди действующих сотрудников с указанным department_id найдите отделы, где средняя известная зарплата не ниже 50000. Выведите department_id, AVG(salary) AS avg_salary, по department_id.",
+    "theory": "WHERE фильтрует исходные строки до группировки, HAVING — группы после неё. AVG игнорирует NULL; если все значения NULL, среднее тоже NULL.",
+    "example": "SELECT employee_id, SUM(tasks) AS total FROM shifts GROUP BY employee_id HAVING SUM(tasks) > 30;",
+    "starter": "",
+    "hints": [
+      "Статус сотрудника фильтруется до расчёта среднего.",
+      "Порог среднего задайте в HAVING, после GROUP BY.",
+      "GROUP BY employee_id HAVING SUM(tasks) > 30",
+      "SELECT department_id, AVG(salary) AS avg_salary FROM employees WHERE … GROUP BY … HAVING … ORDER BY …;"
+    ],
+    "solution": "SELECT department_id, AVG(salary) AS avg_salary FROM employees WHERE active=1 AND department_id IS NOT NULL GROUP BY department_id HAVING AVG(salary)>=50000 ORDER BY department_id;",
+    "explanation": "Сначала выбираются действующие сотрудники с отделом, затем рассчитываются и фильтруются средние.",
+    "reviewTopics": [
+      "WHERE",
+      "GROUP BY"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-008",
+    "title": "Ночь не заканчивается в полночь",
+    "topic": "Дата и время SQLite",
+    "difficulty": 2,
+    "prerequisites": [
+      "sql-001"
+    ],
+    "kind": "independent",
+    "description": "Для каждой смены выведите id, длительность в часах как hours. Используйте полные временные метки, включая дату. Сортировка по id; погрешность 0.00001 часа.",
+    "theory": "В этом наборе даты хранятся в ISO-тексте без часового пояса. В SQLite julianday возвращает число суток; разность нужно умножить на 24. Вычитание только часов ломает ночные смены. Это синтаксис SQLite, PostgreSQL использует интервалы.",
+    "example": "SELECT (julianday('2026-01-02 02:00:00') - julianday('2026-01-01 22:00:00')) * 24 AS hours;",
+    "starter": "",
+    "hints": [
+      "Учитывайте обе даты, а не только часы на циферблате.",
+      "Разность julianday измеряется в сутках.",
+      "(julianday(finish) - julianday(start)) * 24",
+      "SELECT id, (julianday(ended_at) - julianday(started_at)) * … AS hours FROM shifts ORDER BY id;"
+    ],
+    "solution": "SELECT id, (julianday(ended_at)-julianday(started_at))*24 AS hours FROM shifts ORDER BY id;",
+    "explanation": "Разность полных временных меток корректно обрабатывает переход через полночь и нулевую длительность.",
+    "reviewTopics": [
+      "Числовые вычисления",
+      "Диалекты SQL"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-009",
+    "title": "Последняя смена сотрудника",
+    "topic": "Контроль · связи и агрегация",
+    "difficulty": 3,
+    "prerequisites": [
+      "sql-006"
+    ],
+    "kind": "control",
+    "description": "Для каждого действующего сотрудника выведите id и начало его последней смены как last_shift. У сотрудников без смен должно быть NULL. По id. Способ решения выберите самостоятельно.",
+    "theory": "Контрольное задание объединяет фильтрацию, сохранение отсутствующих связей и выбор одного значения на сотрудника. ISO-метки одинакового формата можно сравнивать лексикографически.",
+    "example": "SELECT MAX(started_at) AS latest FROM shifts;",
+    "starter": "",
+    "hints": [
+      "Сначала определите, каких сотрудников должен сохранить отчёт.",
+      "Несколько смен нужно свести к одной последней метке.",
+      "SELECT employee_id, MAX(ended_at) FROM shifts GROUP BY employee_id;",
+      "SELECT e.id, MAX(s.started_at) AS last_shift FROM … LEFT JOIN … WHERE … GROUP BY … ORDER BY …;"
+    ],
+    "solution": "SELECT e.id, MAX(s.started_at) AS last_shift FROM employees e LEFT JOIN shifts s ON s.employee_id=e.id WHERE e.active=1 GROUP BY e.id ORDER BY e.id;",
+    "explanation": "LEFT JOIN сохраняет сотрудников без смен, MAX выбирает последнюю дату, WHERE отбирает действующих.",
+    "reviewTopics": [
+      "LEFT JOIN",
+      "GROUP BY",
+      "NULL"
+    ],
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    },
+    "validation": {
+      "mode": "result",
+      "ordered": true,
+      "tolerance": 0.00001
+    }
+  },
+  {
+    "id": "sql-010",
+    "title": "Повышение без побочного ущерба",
+    "topic": "UPDATE · состояние базы",
+    "difficulty": 2,
+    "prerequisites": [
+      "sql-002"
+    ],
+    "kind": "practice",
+    "description": "Увеличьте salary действующих сотрудников отдела 1 на 10%. Остальные значения, строки и структура всех таблиц должны остаться прежними. Проверяется состояние базы, а не SELECT-вывод.",
+    "theory": "UPDATE изменяет строки, выбранные WHERE. Без фильтра затрагивается вся таблица. В прототипе каждый запуск получает новую копию учебной базы; изменения не сохраняются между запусками.",
+    "example": "UPDATE employees SET salary = salary + 1000 WHERE id = 3;",
+    "starter": "UPDATE employees\nSET salary = \nWHERE ;",
+    "hints": [
+      "Сформулируйте фильтр до запуска UPDATE.",
+      "Умножение на 1.1 добавляет 10%; нужны два условия.",
+      "UPDATE employees SET salary = salary * 1.05 WHERE id = 3;",
+      "UPDATE employees SET salary = salary * … WHERE active = … AND department_id = …;"
+    ],
+    "solution": "UPDATE employees SET salary=salary*1.1 WHERE active=1 AND department_id=1;",
+    "explanation": "AND ограничивает обновление действующими сотрудниками нужного отдела. Проверка также сравнивает остальные таблицы и схему.",
+    "reviewTopics": [
+      "WHERE",
+      "AND"
+    ],
+    "validation": {
+      "mode": "state",
+      "ordered": true,
+      "tolerance": 0.00001,
+      "stateQueries": [
+        "SELECT * FROM departments ORDER BY id",
+        "SELECT * FROM employees ORDER BY id",
+        "SELECT * FROM shifts ORDER BY id",
+        "SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name"
+      ]
+    },
+    "version": 1,
+    "language": "sql",
+    "dialect": "sqlite",
+    "dataset": {
+      "id": "workforce",
+      "version": 1
+    }
+  }
+]

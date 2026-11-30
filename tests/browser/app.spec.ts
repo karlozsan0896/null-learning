@@ -11,8 +11,8 @@ test('редактор, настоящий Worker/WASM, проверка и от
   await expect(page.locator('.results .feedback')).toHaveText('Верно: решение прошло все 3 набора данных.');
   await page.getByRole('button',{name:'Подсказка 1 из 4'}).click();
   await expect(page.getByText('Сначала выберите два поля из условия.')).toBeVisible();
-  await page.getByTitle('Кто ещё работает').click();
-  await page.getByTitle('Первый срез данных').click();
+  await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('2');await page.getByTitle('Кто ещё работает').click();
+  await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('1');await page.getByTitle('Первый срез данных').click();
   await expect(editor).toHaveText('SELECT id, name FROM employees ORDER BY id;');
   await editor.fill('SELECT unknown FROM employees;');
   await page.getByRole('button',{name:'▷ Выполнить',exact:true}).click();

@@ -7,6 +7,7 @@ export function TheoryGuide({id}:{id:string}) {
       <dl>{guide.commands.map(item=><div key={item.term}><dt><code>{item.term}</code></dt><dd>{item.meaning}</dd></div>)}</dl>
       <h3>Общая конструкция</h3><pre>{guide.template}</pre><p>{guide.writingOrder}</p>
       <h3>Как рассуждает база</h3><p>{guide.processingOrder}</p>
+      {guide.contrasts&&<><h3>Похожие конструкции: в чём разница</h3><ul>{guide.contrasts.map(s=><li key={s}>{s}</li>)}</ul></>}
     </details>
     <details open><summary>Разобранный пример · другие данные</summary><p>Отдельная учебная база магазина: products — товары, shelves — полки, moves — перемещения. Это не данные текущего задания.</p>
       <details><summary>Исходные данные примера · 3 таблицы</summary>{exampleTables.map(({name,table})=><div key={name}><h3>{name}</h3><ResultTable table={table}/></div>)}</details>
@@ -15,5 +16,6 @@ export function TheoryGuide({id}:{id:string}) {
     </details>
     <details><summary>Типичные ошибки и почему они возникают</summary><ul>{guide.mistakes.map((s,i)=><li key={i}>{s}</li>)}</ul></details>
     <details><summary>Если нужно вспомнить предыдущие темы</summary><ul>{guide.recap.map((s,i)=><li key={i}>{s}</li>)}</ul></details>
+    {guide.limits&&<details><summary>Особенности SQLite и ограничения</summary><ul>{guide.limits.map(s=><li key={s}>{s}</li>)}</ul></details>}
   </div>;
 }
