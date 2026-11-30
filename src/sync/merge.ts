@@ -38,6 +38,19 @@ export async function mergeWorkspaces(base:Workspace,local:Workspace,remote:Work
     attempts.set(attempt.uid,attempt);
   }
   state.history=[...attempts.values()].sort((a,b)=>b.time.localeCompare(a.time)||a.uid.localeCompare(b.uid));
+  if(local.state.sandboxes||remote.state.sandboxes){
+    state.sandboxes={};
+    for(const id of new Set([...Object.keys(local.state.sandboxes??{}),...Object.keys(remote.state.sandboxes??{})])){
+      const l=local.state.sandboxes?.[id],r=remote.state.sandboxes?.[id],b=base.state.sandboxes?.[id];
+      if(!l||!r){state.sandboxes[id]=structuredClone((l??r)!);continue;}
+      const name=choose(b?.name,l.name,r.name),code=choose(b?.code,l.code,r.code);let conflict=name.conflict||code.conflict;
+      const queries:typeof l.queries={};for(const key of new Set([...Object.keys(l.queries),...Object.keys(r.queries)])){const q=choose(b?.queries[key],l.queries[key],r.queries[key]);queries[key]=structuredClone(q.value);conflict ||= q.conflict;}
+      state.sandboxes[id]={name:name.value,code:code.value,queries};
+      if(conflict)for(const source of [local,remote]){const box=source.state.sandboxes![id],value=emptyState();value.sandboxes={[id]:structuredClone(box)};value.selectedSandbox=id;const databases=Object.fromEntries(Object.entries(source.state.databases??{}).filter(([,db])=>db.assignmentId===id));if(Object.keys(databases).length)value.databases=databases;const head=source.state.databaseHeads?.[id];if(head)value.databaseHeads={[id]:head};const hash=await digest(stable(value));copies.set('sandbox-'+hash,{id:'sandbox-'+hash,createdAt:new Date().toISOString(),reason:'GitHub: конфликт SQL-пространства. Обе версии сохранены.',value});}
+    }
+    const selected=choose(base.state.selectedSandbox,local.state.selectedSandbox,remote.state.selectedSandbox).value;
+    if(selected&&state.sandboxes[selected])state.selectedSandbox=selected;
+  }
   const databases={...local.state.databases};
   for(const [key,db]of Object.entries(remote.state.databases??{})) {
     if(databases[key]&&databases[key].data!==db.data)throw new Error('Бинарные версии с одинаковым ID отличаются. Обмен остановлен.');

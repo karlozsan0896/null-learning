@@ -92,13 +92,15 @@ def execute(request):
                     rows += 1
                     if rows > 500:
                         limited = True
+                        if request.get("finishAll"):
+                            continue
                         break
                     table["values"].append([cell(v) for v in row])
                 tables.append(table)
             cursor.close()
             if not con.in_transaction:
                 transaction_writes = False
-            if limited:
+            if limited and not request.get("finishAll"):
                 break
         # SQL.js refuses export with an active write transaction. Never mark it passed.
         con.set_authorizer(None)

@@ -75,3 +75,9 @@ test('сохранённая SQLite передаётся как бинарный
 });
 
 
+
+
+test('5.4: два профиля передают сохранённую песочницу через существующий GitHub-транспорт',async({page,context,browser,baseURL})=>{
+ const git=new FakeGitHub();await mock(context,git);await page.goto('/');await page.getByRole('button',{name:'07 Песочница'}).click();await page.getByRole('textbox',{name:'Название нового пространства',exact:true}).fill('Общая база');await page.getByRole('button',{name:'Создать пространство',exact:true}).click();await editor(page).fill('CREATE TABLE n(id INTEGER);INSERT INTO n VALUES(54);');await page.getByRole('button',{name:'Выполнить в песочнице',exact:true}).click();await expect(page.locator('.sandbox>.feedback')).toContainText('База сохранена');await saved(page);await connect(page);expect(Object.keys(git.files()).some(p=>p.startsWith('solutions/sandbox/'))).toBe(true);
+ const second=await browser.newContext();try{await mock(second,git);const p=await second.newPage();await p.goto(baseURL!);await connect(p);await p.getByRole('button',{name:'07 Песочница'}).click();await expect(p.getByRole('textbox',{name:'Название пространства',exact:true})).toHaveValue('Общая база');await editor(p).fill('SELECT * FROM n;');await p.getByRole('button',{name:'Выполнить в песочнице',exact:true}).click();await expect(p.locator('.sandbox-results')).toContainText('54');}finally{await second.close();}
+});

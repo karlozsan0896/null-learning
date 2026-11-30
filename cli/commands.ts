@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {sandboxCommand} from './sandbox';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {seedSql} from '../datasets/workforce';
@@ -15,8 +16,8 @@ import {checkNative,native} from './native';
 import {prepareMaterials} from './materials';
 import {GitStore,parseRemote} from './git-store';
 import {syncWorkspace} from './sync';
-export interface Options {workspace:string;repo?:string;branch?:string;file?:string;output?:string;schema?:boolean;saved?:boolean;recover?:boolean;tool:string}
-export const help=`NULL CLI — SQL и общее учебное пространство\n\nnode null-cli.mjs --workspace ПАПКА КОМАНДА [ID/файл] [параметры]\n\nstatus       состояние, версии SQLite и очередь\nlist         список заданий по модулям\npull         получить/объединить прогресс (--repo HTTPS_URL при первом запуске)\npush         отправить пакет без force\nopen [ID]    условие, теория, CSV, SQLite и задачи VS Code\nrun [ID]     выполнить solutions/sql/ID.sql на рабочей копии\nrun --schema показать структуру рабочей базы\ncheck [ID]   проверить на 3 исходных наборах, обновить общий прогресс\nreset [ID]   восстановить рабочую базу; SQL/заметки остаются\nbackup       JSON-копия, совместимая с PWA (--output ПУТЬ)\nrestore ФАЙЛ объединить JSON-копию, сохранив конфликты\nrestore --recover восстановиться после прерванной записи\nresolve COPY_ID явно принять конфликтную версию\n\nПараметры: --workspace, --repo, --branch, --file (SQL внутри workspace),\n--output, --schema, --saved (open/reset из выбранной сохранённой SQLite).\nСначала сохраняйте файл в VS Code (Ctrl+S). Сеть нужна только pull/push.\n`;
+export interface Options {workspace:string;repo?:string;branch?:string;file?:string;output?:string;schema?:boolean;saved?:boolean;recover?:boolean;table?:string;nulls?:boolean;tool:string}
+export const help=`NULL CLI — SQL и общее учебное пространство\n\nnode null-cli.mjs --workspace ПАПКА КОМАНДА [ID/файл] [параметры]\n\nstatus       состояние, версии SQLite и очередь\nlist         список заданий по модулям\npull         получить/объединить прогресс (--repo HTTPS_URL при первом запуске)\npush         отправить пакет без force\nopen [ID]    условие, теория, CSV, SQLite и задачи VS Code\nrun [ID]     выполнить solutions/sql/ID.sql на рабочей копии\nrun --schema показать структуру рабочей базы\ncheck [ID]   проверить на 3 исходных наборах, обновить общий прогресс\nreset [ID]   восстановить рабочую базу; SQL/заметки остаются\nbackup       JSON-копия, совместимая с PWA (--output ПУТЬ)\nrestore ФАЙЛ объединить JSON-копию, сохранив конфликты\nrestore --recover восстановиться после прерванной записи\nresolve COPY_ID явно принять конфликтную версию\n\nПараметры: --workspace, --repo, --branch, --file (SQL внутри workspace),\n--output, --schema, --saved (open/reset из выбранной сохранённой SQLite).\nПесочница: sandbox-new ИМЯ, sandbox-list, sandbox-open [ID], sandbox-run [ID],\nsandbox-import ID --file SQLITE, sandbox-export ID --output SQLITE,\nsandbox-csv ID --file CSV --table ИМЯ [--nulls]. sandbox-run --schema — структура.\nСначала сохраняйте файл в VS Code (Ctrl+S). Сеть нужна только pull/push.\n`;
 const clean=(v:unknown)=>String(v).replace(/[\x00-\x1f\x7f-\x9f]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
 const sqlError=(error:unknown)=>{const original=error instanceof Error?error.message:String(error);return `SQLite: ${original}\n${explainSqlError(original)}`;};
 export function renderTables(tables:import('../src/engines/types').TableResult[]){
@@ -52,12 +53,12 @@ async function addDatabase(w:Workspace,id:string,bytes:Uint8Array){
 function record(w:Workspace,id:string,code:string,kind:string,message:string){const attempt:Attempt={uid:randomUUID(),id,time:new Date().toISOString(),code,kind,message};w.state.history.unshift(attempt);}
 async function recover(root:string){
   const journal=localJson<{before:ReturnType<typeof makeBackup>;target:ReturnType<typeof makeBackup>}|null>(root,'journal',null);if(!journal)throw new Error('Незавершённая запись не найдена.');
-  const before=parseBackup(JSON.stringify(journal.before)),currentFiles=readFiles(root);let current:Workspace;
+  const before=parseBackup(JSON.stringify(journal.before)),target=parseBackup(JSON.stringify(journal.target)),currentFiles=readFiles(root);let current:Workspace;
   try{current=await decodeWorkspace(currentFiles);}catch{
     current={state:structuredClone(before.state),copies:structuredClone(before.conflicts)};
+    if(before.state.sandboxes||target.state.sandboxes){current.state.sandboxes={...structuredClone(before.state.sandboxes),...structuredClone(target.state.sandboxes)};for(const [id,box]of Object.entries(current.state.sandboxes)){const previous=before.state.sandboxes?.[id];box.queries={...previous?.queries,...box.queries};const code=currentFiles[`solutions/sandbox/${id}/current.sql`]?.content;if(code!==undefined)box.code=code;for(const [key,q]of Object.entries(box.queries)){const text=currentFiles[`solutions/sandbox/${id}/${key}.sql`]?.content;if(text!==undefined)q.code=text;}}if(target.state.selectedSandbox)current.state.selectedSandbox=target.state.selectedSandbox;}
     for(const a of assignments){const code=currentFiles[`solutions/sql/${a.id}.sql`]?.content;if(code!==undefined)current.state.drafts[a.id]={...(current.state.drafts[a.id]??{hints:0,revealed:false,notes:''}),code,notes:currentFiles[`notes/${a.id}.md`]?.content??current.state.drafts[a.id]?.notes??'',passed:false};}
   }
-  const target=parseBackup(JSON.stringify(journal.target));
   const intended=await mergeWorkspaces({state:before.state,copies:before.conflicts},current,{state:target.state,copies:target.conflicts});
   const merged=await mergeWorkspaces(blankWorkspace(),{state:before.state,copies:before.conflicts},intended);
   // Preserve raw partial files before recovery, even if their metadata is invalid.
@@ -89,6 +90,7 @@ export async function executeCommand(command:string,position:string|undefined,o:
       return {text:`${command==='push'?'Отправка':'Получение'} завершено. HEAD ${result.head.slice(0,12)}. Текстовых конфликтных версий: ${result.copies}. ${result.pending?'Есть локальные изменения для следующего push.':'Данные согласованы.'}`};
     }
     const files=readFiles(root),w=await decodeWorkspace(files),id=command==='restore'||command==='resolve'?w.state.selectedId:(position??w.state.selectedId);
+    if(command.startsWith('sandbox-'))return await sandboxCommand(root,w,files,command,position,o);
     if(command==='refresh'){prepareMaterials(root,w.state.selectedId,o.tool);return {text:'Материалы и задачи VS Code обновлены. SQL и прогресс не изменены.'};}
     if(command==='backup'){
       const backup=pendingJournal?localJson<any>(root,'journal',null).before:makeBackup(w.state,w.copies);
@@ -103,6 +105,7 @@ export async function executeCommand(command:string,position:string|undefined,o:
     if(command==='resolve'){
       const copy=w.copies.find(c=>c.id===position);if(!copy)throw new Error('Не найдена конфликтная версия; её ID показан в status/open.');
       for(const [key,draft]of Object.entries(copy.value.drafts))w.state.drafts[key]=structuredClone(draft);
+      if(copy.value.sandboxes){w.state.sandboxes={...w.state.sandboxes,...structuredClone(copy.value.sandboxes)};w.state.databases={...w.state.databases,...copy.value.databases};w.state.databaseHeads={...w.state.databaseHeads,...copy.value.databaseHeads};if(copy.value.selectedSandbox)w.state.selectedSandbox=copy.value.selectedSandbox;}
       await writeWorkspace(root,w,files);return {text:'Выбранная версия принята. Альтернативы и снимок прежнего состояния сохранены.'};
     }
     assignment(id);await ensureDraft(root,id,w);const workingRel=`.null-local/work/${id}.sqlite`,working=safeFile(root,workingRel);

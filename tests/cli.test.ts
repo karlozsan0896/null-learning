@@ -122,7 +122,7 @@ describe('CLI офлайн, файлы и сохранность',()=>{
     for(const rel of ['assignment.md','theory.md','schema.md','check-spec.json','csv/employees.csv'])expect(fs.existsSync(safeFile(root,'.null-local/lessons/sql-005/'+rel))).toBe(true);
     const theory=fs.readFileSync(safeFile(root,'.null-local/lessons/sql-005/theory.md'),'utf8');expect(theory).toContain('Разбор');expect(theory).not.toContain(assignments[4].solution);
     expect((await readWorkspace(root)).state.selectedId).toBe('sql-005');
-    const tasks=JSON.parse(fs.readFileSync(safeFile(root,'.vscode/tasks.json'),'utf8')).tasks;expect(tasks).toHaveLength(12);expect(tasks[0].label).toBe('My task');expect(tasks.slice(1).every((t:any)=>t.type==='process'&&t.args[2]==='${workspaceFolder}')).toBe(true);
+    const tasks=JSON.parse(fs.readFileSync(safeFile(root,'.vscode/tasks.json'),'utf8')).tasks;expect(tasks).toHaveLength(20);expect(tasks.some((t:any)=>t.label==='NULL: Песочница выполнить')).toBe(true);expect(tasks[0].label).toBe('My task');expect(tasks.slice(1).every((t:any)=>t.type==='process'&&t.args[2]==='${workspaceFolder}')).toBe(true);
     expect(fs.readFileSync(safeFile(root,'.null-local/lessons/sql-005/csv/employees.csv'),'utf8')).toContain('\\N');
     expect(fs.readFileSync(safeFile(root,'.null-local/work/sql-005.sqlite')).subarray(0,16).toString()).toBe('SQLite format 3\0');
     expect(Object.keys(readFiles(root)).some(p=>p.includes('.null-local')||p.includes('.vscode'))).toBe(false);
@@ -227,3 +227,12 @@ describe('Настоящий локальный Git: транспорт, при�
     expect((await syncWorkspace(root,s,true)).pending).toBe(true);expect((await readWorkspace(root)).state.drafts['sql-001'].code).toBe('SELECT 12');expect((await s.read()).workspace.state.drafts['sql-001'].code).toBe('SELECT 11');
   },30000);
 });
+
+
+it('5.4: SQLite и SQL песочницы проходят настоящий локальный Git PWA-модель → CLI → PWA-модель',async()=>{
+ const origin=remote(),phone=store(folder(),origin),pcRoot=folder(),pc=store(pcRoot,origin),initial=blankWorkspace();
+ const id='sandbox-aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',bytes=runSql(SQL,'CREATE TABLE n(id INTEGER);INSERT INTO n VALUES(1);',undefined,0).database!,hash=sha(bytes),key=id+'/'+hash;
+ initial.state.sandboxes={[id]:{name:'С телефона',code:'SELECT * FROM n;',queries:{}}};initial.state.selectedSandbox=id;initial.state.databases={[key]:{assignmentId:id,hash,data:toBase64(bytes),createdAt:'2026-11-30T12:00:00Z'}};initial.state.databaseHeads={[id]:key};await phone.write(await phone.read(),initial);
+ await syncWorkspace(pcRoot,pc,false);atomic(pcRoot,`solutions/sandbox/${id}/current.sql`,'INSERT INTO n VALUES(2);SELECT * FROM n ORDER BY id;');await command(pcRoot,'sandbox-run',id);await syncWorkspace(pcRoot,pc,true);
+ const received=(await phone.read()).workspace;expect(received.state.sandboxes![id].code).toContain('INSERT INTO n');const data=received.state.databases![received.state.databaseHeads![id]];expect(native({code:'SELECT * FROM n ORDER BY id;',database:data.data}).tables[0].values).toEqual([[1],[2]]);expect(git(['--git-dir',origin,'show','main:README.md'])).toBe('Private progress');
+},30000);

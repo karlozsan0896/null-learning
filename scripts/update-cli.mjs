@@ -65,6 +65,7 @@ async function performUpdate({install,workspace,check=false,rollback=false,fetch
  if(rollback){const state=JSON.parse(fs.readFileSync(stateFile,'utf8'));const release=workspaceLock(workspace);try{const snapshot=backupInstallation(install,workspace);probeCli(path.join(state.backup,'cli','null-cli.mjs'),path.join(snapshot,'workspace'),'status');restoreInstallation(install,state.backup);log('Предыдущая CLI восстановлена; личные данные не заменены.');}finally{release();}return;}
  const manifest=validateManifest(JSON.parse((await download(new URL('version.json',base),500_000,fetcher)).toString('utf8')));
  const current=fs.existsSync(path.join(install,'release.json'))?JSON.parse(fs.readFileSync(path.join(install,'release.json'),'utf8')):null;
+ if(current?.capabilities?.sandbox===1&&manifest.capabilities?.sandbox!==1)throw Error('Выпуск не поддерживает текущую SQL-песочницу; откат через обновление заблокирован.');
  const same=current?.build===manifest.build&&manifest.cli.every(f=>fs.existsSync(path.join(install,f.name))&&sha(fs.readFileSync(path.join(install,f.name)))===f.sha256);
  if(same){log(`CLI ${manifest.version}: актуальна.`);return {manifest,changed:false};}
  log(`Доступно обновление CLI ${manifest.version}. Сначала обновите PWA на Android и Windows; старые клиенты не знают новые задания.`);

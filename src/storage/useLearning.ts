@@ -66,13 +66,21 @@ export function useLearning() {
     if(blocked.current)throw new Error('Версия не сохранена.');
   }
   function requireRepository(){if(!repository.current||blocked.current)throw new Error('Сначала восстановите локальное сохранение. Синхронизация не должна заменять резервную копию.');return repository.current;}
-  async function saveDatabase(assignmentId:string,bytes:Uint8Array){
+  async function saveDatabase(assignmentId:string,bytes:Uint8Array,expectedHead?:string,guard=false){
     if(bytes.length>2_000_000)throw new Error('Для синхронизации копия SQLite должна быть не больше 2 МБ. Скачайте крупный файл отдельно.');
     const hash=await digest(bytes),key=`${assignmentId}/${hash}`;
     requireRepository();const old=current.current;
     const file=old.databases?.[key]??{assignmentId,hash,data:toBase64(bytes),createdAt:new Date().toISOString()};
-    const next={...old,databases:{...old.databases,[key]:file},databaseHeads:{...old.databaseHeads,[assignmentId]:key}};
-    validateState(next);await persist(next,`database:${assignmentId}`);if(blocked.current)throw new Error('Копия не сохранена.');
+    const raced=guard&&old.databaseHeads?.[assignmentId]!==expectedHead;
+    const next={...old,databases:{...old.databases,[key]:file},databaseHeads:raced?old.databaseHeads:{...old.databaseHeads,[assignmentId]:key}};
+    validateState(next);await persist(next,`database:${assignmentId}`);if(blocked.current)throw new Error('Копия не сохранена.');if(raced)throw new Error('База изменилась параллельно. Обе версии сохранены; выберите нужную SQLite-версию в настройках.');
+  }
+  async function restoreSandbox(copy:SavedCopy,id:string){
+    const box=copy.value.sandboxes?.[id];if(!box||blocked.current)throw Error('Версия пространства недоступна.');
+    const before=current.current,head=copy.value.databaseHeads?.[id];
+    const databases=Object.fromEntries(Object.entries(copy.value.databases??{}).filter(([,db])=>db.assignmentId===id));
+    const next={...before,sandboxes:{...before.sandboxes,[id]:structuredClone(box)},selectedSandbox:id,databases:{...before.databases,...databases},databaseHeads:{...before.databaseHeads,...(head?{[id]:head}:{})}};
+    validateState(next);await persist(next,'sandbox:'+id,{backup:before});if(blocked.current)throw Error('Версия не сохранена.');
   }
   async function snapshot():Promise<SyncLocal> {
     const repo=requireRepository();
@@ -95,5 +103,5 @@ export function useLearning() {
   async function configure(config:SyncConfig){const repo=requireRepository();await repo.saveSyncConfig(config);setSyncConfig(config);}
   async function getCheckpoint(binding:string){return requireRepository().checkpoint(binding);}
   async function prepareUpdate(){const repo=requireRepository();await repo.flush();const before=current.current;await repo.backupForUpdate();if(before!==current.current||jobs.current||blocked.current)throw new Error('Код изменился во время backup. Дождитесь сохранения и повторите обновление.');setBackups(await repo.copies('backups'));}
-  return {state,ready,status,failure,copies,backups,pending,change,exportBackup,importBackup,restoreDraft,saveDatabase,snapshot,accept,configure,syncConfig,getCheckpoint,lastSuccessfulSync,currentState:()=>current.current,prepareUpdate};
+  return {state,ready,status,failure,copies,backups,pending,change,exportBackup,importBackup,restoreDraft,restoreSandbox,saveDatabase,snapshot,accept,configure,syncConfig,getCheckpoint,lastSuccessfulSync,currentState:()=>current.current,prepareUpdate};
 }

@@ -1,9 +1,10 @@
+import {validateSandboxes,type Sandbox} from '../sandbox/model';
 import { assignments } from '../../content/sql/assignments';
 
 export interface Draft {code:string; hints:number; revealed:boolean; notes:string; passed?:boolean; assisted?:boolean}
 export interface Attempt {uid:string; id:string; time:string; kind:string; message:string; code:string}
 export interface DatabaseFile {assignmentId:string;hash:string;data:string;createdAt:string}
-export interface LearningState {selectedId:string; drafts:Record<string,Draft>; history:Attempt[];databases?:Record<string,DatabaseFile>;databaseHeads?:Record<string,string>}
+export interface LearningState {selectedId:string; drafts:Record<string,Draft>; history:Attempt[];databases?:Record<string,DatabaseFile>;databaseHeads?:Record<string,string>;sandboxes?:Record<string,Sandbox>;selectedSandbox?:string}
 export interface Snapshot {key:'workspace'; revision:number; value:LearningState}
 export interface SavedCopy {id:string; createdAt:string; reason:string; value:LearningState}
 export interface Backup {app:'NULL'; schemaVersion:1|2; exportedAt:string; state:LearningState; conflicts:SavedCopy[]}
@@ -14,7 +15,7 @@ const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&
 const keys=(v:Record<string,unknown>,allowed:string[])=>Object.keys(v).every(k=>allowed.includes(k));
 const str=(v:unknown,max:number)=>typeof v==='string'&&v.length<=max;
 export function validateState(value:unknown):asserts value is LearningState {
-  if(!object(value)||!keys(value,['selectedId','drafts','history','databases','databaseHeads'])||!ids.has(String(value.selectedId))||!object(value.drafts)||!Array.isArray(value.history)||value.history.length>100000)throw new Error('Некорректная структура прогресса.');
+  if(!object(value)||!keys(value,['selectedId','drafts','history','databases','databaseHeads','sandboxes','selectedSandbox'])||!ids.has(String(value.selectedId))||!object(value.drafts)||!Array.isArray(value.history)||value.history.length>100000)throw new Error('Некорректная структура прогресса.');
   for(const [id,d] of Object.entries(value.drafts)) {
     if(!ids.has(id)||!object(d)||!keys(d,['code','hints','revealed','notes','passed','assisted'])||!str(d.code,50000)||new TextEncoder().encode(String(d.code)).length>50000||!str(d.notes,100000)||!Number.isInteger(d.hints)||Number(d.hints)<0||Number(d.hints)>4||typeof d.revealed!=='boolean'||(d.passed!==undefined&&typeof d.passed!=='boolean')||(d.assisted!==undefined&&typeof d.assisted!=='boolean'))throw new Error(`Некорректный черновик ${id}.`);
   }
@@ -23,18 +24,21 @@ export function validateState(value:unknown):asserts value is LearningState {
     if(!object(h)||!keys(h,['uid','id','time','kind','message','code'])||!str(h.uid,100)||!h.uid||seen.has(String(h.uid))||!ids.has(String(h.id))||!str(h.time,100)||!str(h.kind,100)||!str(h.message,30000)||!str(h.code,50000))throw new Error('Некорректная или повторная попытка.');
     seen.add(String(h.uid));
   }
+  if(value.sandboxes!==undefined)validateSandboxes(value.sandboxes);
+  if(value.selectedSandbox!==undefined&&(!object(value.sandboxes)||!value.sandboxes[String(value.selectedSandbox)]))throw Error('Отсутствует выбранное пространство SQL.');
+  const owner=(id:string)=>ids.has(id)||(object(value.sandboxes)&&Object.hasOwn(value.sandboxes,id));
   let binaryBytes=0;
   if(value.databases!==undefined) {
     if(!object(value.databases))throw new Error('Некорректный список SQLite.');
     for(const [key,db]of Object.entries(value.databases)) {
-      if(!object(db)||!keys(db,['assignmentId','hash','data','createdAt'])||!ids.has(String(db.assignmentId))||!str(db.hash,64)||!/^[a-f0-9]{64}$/.test(String(db.hash))||key!==`${db.assignmentId}/${db.hash}`||!str(db.data,2800000)||!str(db.createdAt,100)||!/^[A-Za-z0-9+/]*={0,2}$/.test(String(db.data)))throw new Error('Некорректная бинарная версия SQLite.');
+      if(!object(db)||!keys(db,['assignmentId','hash','data','createdAt'])||!owner(String(db.assignmentId))||!str(db.hash,64)||!/^[a-f0-9]{64}$/.test(String(db.hash))||key!==`${db.assignmentId}/${db.hash}`||!str(db.data,2800000)||!str(db.createdAt,100)||!/^[A-Za-z0-9+/]*={0,2}$/.test(String(db.data)))throw new Error('Некорректная бинарная версия SQLite.');
       binaryBytes+=String(db.data).length*0.75;
     }
   }
   if(binaryBytes>6_000_000)throw new Error('Сохранённые версии SQLite превышают суммарный лимит 6 МБ. Скачайте крупную базу отдельно.');
   if(value.databaseHeads!==undefined) {
     if(!object(value.databaseHeads))throw new Error('Некорректные указатели SQLite.');
-    for(const [id,key]of Object.entries(value.databaseHeads))if(!ids.has(id)||typeof key!=='string'||!object(value.databases)||!value.databases[key]||!key.startsWith(id+'/'))throw new Error('Отсутствует выбранная версия SQLite.');
+    for(const [id,key]of Object.entries(value.databaseHeads))if(!owner(id)||typeof key!=='string'||!object(value.databases)||!value.databases[key]||!key.startsWith(id+'/'))throw new Error('Отсутствует выбранная версия SQLite.');
   }
 }
 export function parseBackup(text:string):Backup {
@@ -68,6 +72,7 @@ export function mergeStates(local:LearningState,incoming:LearningState):{state:L
   state.history=[...history.values()].sort((a,b)=>b.time.localeCompare(a.time));
   if(incoming.databases)state.databases={...incoming.databases,...state.databases};
   if(incoming.databaseHeads)state.databaseHeads={...incoming.databaseHeads,...state.databaseHeads};
+  if(incoming.sandboxes){state.sandboxes??={};for(const [id,box]of Object.entries(incoming.sandboxes)){if(!state.sandboxes[id])state.sandboxes[id]=structuredClone(box);else if(JSON.stringify(state.sandboxes[id])!==JSON.stringify(box))conflicting.push(id);}if(!state.selectedSandbox&&incoming.selectedSandbox)state.selectedSandbox=incoming.selectedSandbox;}
   validateState(state);
   return {state,conflicting};
 }

@@ -83,3 +83,14 @@ backup создаёт совместимый с PWA JSON; `--output ПОЛНЫЙ
 Подробный протокол: [VSCODE-ACCEPTANCE.md](VSCODE-ACCEPTANCE.md) в документации исходного проекта. Источники: [VS Code tasks](https://code.visualstudio.com/docs/debugtest/tasks), [стандартный sqlite3](https://docs.python.org/3.14/library/sqlite3.html), [Git credential protocol](https://git-scm.com/docs/git-credential). Возможности установленного GCM проверяются командой `git credential-manager github login --help`.
 
 Будущий локальный Python может использовать solutions/python/, .venv, CSV/JSON/sqlite3; Pandas/NumPy/Matplotlib не устанавливаются этим этапом. Браузерный Python не реализован.
+
+
+## SQL-песочница 0.5.4
+
+Обновите все PWA и CLI до 0.5.4+ перед синхронизацией новых пространств. Старый клиент остановится на неизвестных файлах, личные данные не удаляются.
+
+В VS Code доступны задачи «NULL: Песочница создать/список/открыть/выполнить/структура/импорт SQLite/экспорт SQLite/импорт CSV». Сохраняйте solutions/sandbox/ID/current.sql перед выполнением. Команды sandbox-new ИМЯ, sandbox-list, sandbox-open ID, sandbox-run ID, sandbox-import ID --file SQLITE, sandbox-export ID --output SQLITE, sandbox-csv ID --file CSV --table ИМЯ. --schema показывает структуру; --nulls при CSV понимает маркер \N как NULL. Экспорт не перезаписывает существующий файл.
+
+Успешный пакет продолжает текущую базу. Ошибка не заменяет предыдущую сохранённую версию. Учебные базы независимы. Данные передаются обычными pull/push; JSON-backup включает пространства. Конфликтные версии сохранены, бинарные SQLite не сливаются автоматически. Временная копия по хешу в .null-local/sandbox служит для просмотра; прямые изменения импортируются явно.
+
+Лимиты: 2 МБ на SQLite-версию, 6 МБ на все версии, 16 пространств; CSV UTF-8 с запятой до 40 КБ/500 строк. Крупные материалы экспортируйте отдельно. Подробности: https://github.com/karlozsan0896/null-learning/blob/main/docs/UPDATE-054.md

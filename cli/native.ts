@@ -8,7 +8,7 @@ import {describeDifference} from '../src/validation/feedback';
 import type {TableResult} from '../src/engines/types';
 import {fromBase64} from '../src/sync/codec';
 export interface NativeResult {tables:TableResult[];state:TableResult[];limited:boolean;database:Uint8Array;changed:boolean;engineVersion:string;pythonVersion:string}
-export interface NativeRequest {code:string;seedSql?:string;database?:string;readOnly?:boolean;stateQueries?:string[]}
+export interface NativeRequest {code:string;seedSql?:string;database?:string;readOnly?:boolean;finishAll?:boolean;stateQueries?:string[]}
 const packaged=fileURLToPath(new URL('./engine.py',import.meta.url));
 export function native(request:NativeRequest):NativeResult {
   const engine=existsSync(packaged)?packaged:fileURLToPath(new URL('../cli/engine.py',import.meta.url));

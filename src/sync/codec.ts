@@ -31,6 +31,7 @@ export async function encodeWorkspace(workspace:Workspace):Promise<FileMap> {
     files[`assignments/${id}.json`]=json(assignment);
   }
   files['progress/history.json']=json(state.history);
+  if(state.sandboxes){files['progress/sandboxes.json']=json({selected:state.selectedSandbox,spaces:Object.fromEntries(Object.entries(state.sandboxes).map(([id,s])=>[id,{name:s.name,queries:Object.fromEntries(Object.entries(s.queries).map(([key,q])=>[key,{name:q.name}]))}]))});for(const [id,s]of Object.entries(state.sandboxes)){files[`solutions/sandbox/${id}/current.sql`]={content:s.code};for(const [key,q]of Object.entries(s.queries))files[`solutions/sandbox/${id}/${key}.sql`]={content:q.code};}}
   for(const copy of copies)files[`progress/conflicts/${copy.id}.json`]=json(copy);
   for(const [key,db]of Object.entries(state.databases??{})) {
     files[`databases/${key}.sqlite`]={content:db.data,binary:true};
@@ -60,6 +61,7 @@ export async function decodeWorkspace(files:FileMap):Promise<Workspace> {
     state.drafts[id]={code:source.content,notes:files[`notes/${id}.md`]?.content??'',hints:progress.hints,revealed:progress.revealed,passed:progress.passed===true&&progress.codeHash===await digest(source.content),assisted:progress.assisted===true};
   }
   state.history=readJson(files,'progress/history.json')??[];
+  if(files['progress/sandboxes.json']){const boxes=readJson(files,'progress/sandboxes.json');if(!boxes||!boxes.spaces||typeof boxes.spaces!=='object'||Array.isArray(boxes.spaces)||Object.keys(boxes).some(k=>!['selected','spaces'].includes(k)))throw Error('Некорректный список песочниц.');state.sandboxes={};if(boxes.selected!==undefined)state.selectedSandbox=boxes.selected;for(const [id,m]of Object.entries(boxes.spaces) as [string,any][]){if(!m||Object.keys(m).some(k=>!['name','queries'].includes(k))||!m.queries||typeof m.queries!=='object'||Array.isArray(m.queries))throw Error('Некорректные метаданные песочницы.');const source=files[`solutions/sandbox/${id}/current.sql`];if(!source||source.binary)throw Error('Отсутствует SQL песочницы.');const queries:Record<string,{name:string;code:string}>={};for(const [key,q]of Object.entries(m.queries) as [string,any][]){const code=files[`solutions/sandbox/${id}/${key}.sql`];if(!q||Object.keys(q).some(k=>k!=='name')||!code||code.binary)throw Error('Отсутствует сохранённый запрос.');queries[key]={name:q.name,code:code.content};}state.sandboxes[id]={name:m.name,code:source.content,queries};}}
   const copies=Object.keys(files).filter(p=>p.startsWith('progress/conflicts/')).map(p=>readJson(files,p));
   const dbEntries=Object.keys(files).filter(p=>p.startsWith('progress/databases/'));
   for(const path of dbEntries) {

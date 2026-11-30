@@ -4,7 +4,7 @@ import { assignments } from '../../content/sql/assignments';
 import { equalTable } from '../validation/compare';
 import { describeDifference } from '../validation/feedback';
 import { LIMITS, type TableResult, type Execution, type Verdict } from './types';
-export function execute(db: Database, code: string): { tables: TableResult[]; limited: boolean } {
+export function execute(db: Database, code: string, finishAll=false): { tables: TableResult[]; limited: boolean } {
   if (new TextEncoder().encode(code).length > LIMITS.codeBytes) throw new Error('Код превышает лимит 50 КБ.');
   const tables: TableResult[] = [];
   let limited=false, count=0, rows=0;
@@ -13,7 +13,7 @@ export function execute(db: Database, code: string): { tables: TableResult[]; li
     const columns=statement.getColumnNames();
     const values: TableResult['values']=[];
     while(statement.step()) {
-      if (++rows>LIMITS.rows) { limited=true; break; }
+      if (++rows>LIMITS.rows) { limited=true;if(finishAll)continue;break; }
       const row=statement.get();
       if (row.some(v => (typeof v==='string' && v.length>LIMITS.textLength) || (v instanceof Uint8Array && v.length>LIMITS.textLength))) {
         throw new Error('Значение в результате превышает 2000 символов/байт. Уменьшите результат.');
@@ -21,7 +21,7 @@ export function execute(db: Database, code: string): { tables: TableResult[]; li
       values.push(row);
     }
     if(columns.length) tables.push({columns,values});
-    if(limited) break;
+    if(limited&&!finishAll) break;
   }
   if(db.export().byteLength>LIMITS.databaseBytes) throw new Error('База превышает лимит 16 МБ.');
   return {tables,limited};
@@ -39,10 +39,11 @@ export function getSchema(db: Database): TableResult[] {
 }
 export function runSql(SQL: SqlJsStatic, code: string,base?:Uint8Array,datasetVersion=1): Execution {
   if(base&&base.byteLength>LIMITS.databaseBytes)throw new Error('SQLite-файл превышает 16 МБ.');
-  const start=performance.now(), db=base?new SQL.Database(base):createDatabase(SQL,0,datasetVersion);
-  if(base)db.run('PRAGMA foreign_keys=ON; PRAGMA max_page_count=3906;');
+  const start=performance.now(), db=base?new SQL.Database(base):datasetVersion===0?new SQL.Database():createDatabase(SQL,0,datasetVersion);
+  if(base||datasetVersion===0)db.run('PRAGMA foreign_keys=ON; PRAGMA max_page_count=3906;');
+  if(!base&&datasetVersion===0)db.run('PRAGMA user_version=1;');
   try {
-    const before=db.export(),result=execute(db,code),schema=getSchema(db),database=db.export();
+    const before=db.export(),result=execute(db,code,datasetVersion===0),schema=getSchema(db),database=db.export();
     const databaseChanged=before.length!==database.length||before.some((v,i)=>v!==database[i]);
     return {...result,schema,database,databaseChanged,elapsed:Math.round(performance.now()-start)};
   }
