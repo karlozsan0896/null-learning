@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
-import { catalog } from '../../datasets/catalog';
+import {datasetCatalog} from '../../datasets/catalog';
+import {assignments} from '../../content/sql/assignments';
 import { SqliteEngine } from '../engines/sqlite-client';
 import type { TableResult } from '../engines/types';
 import { ResultTable } from './ResultTable';
-export function DatabaseExplorer() {
+export function DatabaseExplorer({id='sql-001'}:{id?:string}) {
+  const catalog=datasetCatalog(assignments.find(a=>a.id===id)?.dataset.version??1);
   const [open,setOpen]=useState(()=>window.innerWidth>=860);
   const [selected,setSelected]=useState('employees');
   const [tables,setTables]=useState<TableResult[]>([]);
   const [message,setMessage]=useState('');
   useEffect(()=>{
-    const engine=new SqliteEngine();let alive=true;
-    engine.run(catalog.tables.map(t=>`SELECT * FROM ${t.name} ORDER BY id;`).join('\n'))
+    const engine=new SqliteEngine();let alive=true;setTables([]);setMessage('');
+    engine.run(catalog.tables.map(t=>`SELECT * FROM ${t.name} ORDER BY id;`).join('\n'),undefined,id)
       .then(r=>{if(alive)setTables(r.tables);}).catch(e=>{if(alive)setMessage(String(e));});
     return ()=>{alive=false;engine.stop();};
-  },[]);
+  },[id]);
   async function copy(value:string) {
     try {await navigator.clipboard.writeText(value);setMessage(`Скопировано: ${value}`);}
     catch {setMessage(`Не удалось скопировать автоматически. Выделите имя: ${value}`);}

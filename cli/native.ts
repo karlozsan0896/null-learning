@@ -31,7 +31,7 @@ export function checkNative(id:string,code:string){
   const assignment=assignments.find(a=>a.id===id);if(!assignment)throw new Error('Неизвестное задание.');
   let engineVersion='';
   for(const variant of SEEDS){
-    const request={seedSql:seedSql(variant),readOnly:assignment.validation.mode==='result',stateQueries:assignment.validation.stateQueries};
+    const request={seedSql:seedSql(variant,assignment.dataset.version),readOnly:assignment.validation.mode==='result',stateQueries:assignment.validation.stateQueries};
     const actual=native({...request,code}),expected=native({...request,code:assignment.solution});engineVersion=actual.engineVersion;
     const left=assignment.validation.mode==='state'?actual.state:actual.tables,right=assignment.validation.mode==='state'?expected.state:expected.tables;
     if(actual.limited||left.length!==right.length||!left.every((t,i)=>equalTable(t,right[i],assignment.validation.ordered,assignment.validation.tolerance))){

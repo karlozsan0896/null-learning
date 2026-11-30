@@ -3,7 +3,7 @@ export interface TableResult { columns: string[]; values: Cell[][] }
 export interface Execution { tables: TableResult[]; schema: TableResult[]; elapsed: number; limited: boolean;database?:Uint8Array;databaseChanged?:boolean }
 export interface Verdict { passed: boolean; message: string; cases: number }
 export interface CodeEngine {
-  run(code: string,database?:Uint8Array): Promise<Execution>;
+  run(code: string,database?:Uint8Array,assignmentId?:string): Promise<Execution>;
   check(code: string, assignmentId: string): Promise<Verdict>;
   stop(): void;
 }

@@ -26,10 +26,10 @@ export function execute(db: Database, code: string): { tables: TableResult[]; li
   if(db.export().byteLength>LIMITS.databaseBytes) throw new Error('База превышает лимит 16 МБ.');
   return {tables,limited};
 }
-export function createDatabase(SQL: SqlJsStatic, variant=0): Database {
+export function createDatabase(SQL: SqlJsStatic, variant=0,datasetVersion=1): Database {
   const db=new SQL.Database();
   db.run('PRAGMA max_page_count=3906; PRAGMA temp_store=MEMORY;');
-  db.run(seedSql(variant));
+  db.run(seedSql(variant,datasetVersion));
   return db;
 }
 export function getSchema(db: Database): TableResult[] {
@@ -37,9 +37,9 @@ export function getSchema(db: Database): TableResult[] {
   return (names?.values ?? []).map(([name])=>({columns:['table','column','type','nullable','primary_key'],values:
     db.exec(`PRAGMA table_info("${String(name).replaceAll('"','""')}")`)[0].values.map(row=>[String(name),row[1],row[2],row[3]===1?'нет':'да',row[5]])}));
 }
-export function runSql(SQL: SqlJsStatic, code: string,base?:Uint8Array): Execution {
+export function runSql(SQL: SqlJsStatic, code: string,base?:Uint8Array,datasetVersion=1): Execution {
   if(base&&base.byteLength>LIMITS.databaseBytes)throw new Error('SQLite-файл превышает 16 МБ.');
-  const start=performance.now(), db=base?new SQL.Database(base):createDatabase(SQL);
+  const start=performance.now(), db=base?new SQL.Database(base):createDatabase(SQL,0,datasetVersion);
   if(base)db.run('PRAGMA foreign_keys=ON; PRAGMA max_page_count=3906;');
   try {
     const before=db.export(),result=execute(db,code),schema=getSchema(db),database=db.export();
@@ -52,7 +52,7 @@ export function checkSql(SQL: SqlJsStatic, code: string, assignmentId: string): 
   const a=assignments.find(x=>x.id===assignmentId);
   if(!a) throw new Error('Неизвестное задание.');
   for(const seed of SEEDS) {
-    const actual=createDatabase(SQL,seed), expected=createDatabase(SQL,seed);
+    const actual=createDatabase(SQL,seed,a.dataset.version), expected=createDatabase(SQL,seed,a.dataset.version);
     try {
       if(a.validation.mode==='result') { actual.run('PRAGMA query_only=ON'); expected.run('PRAGMA query_only=ON'); }
       const result=execute(actual,code), reference=execute(expected,a.solution);

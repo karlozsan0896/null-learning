@@ -29,7 +29,7 @@ describe('Учебный контент и настоящая SQLite',()=>{
     const g=guides[a.id];expect(g).toBeDefined();expect(g.commands.length).toBeGreaterThan(2);expect(g.steps.length).toBeGreaterThan(2);expect(g.mistakes.length).toBeGreaterThan(2);expect(g.recap.length).toBeGreaterThan(2);
     expect(g.template).toContain('<');expect(g.writingOrder.length).toBeGreaterThan(50);expect(g.processingOrder.length).toBeGreaterThan(50);
     expect(g.query).not.toContain('employees');expect(g.query).not.toContain('shifts');expect(g.query).not.toBe(a.solution);
-    const db=new SQL.Database();try{db.run(exampleSetup);const result=db.exec(g.query);expect(equalTable(result[result.length-1],g.result,true,0.00001)).toBe(true);}finally{db.close();}
+    const db=new SQL.Database();try{db.run(g.setup??exampleSetup);const result=db.exec(g.query);expect(equalTable(result[result.length-1],g.result,true,0.00001)).toBe(true);}finally{db.close();}
   });
   it('принимает другой правильный способ решения',()=>{expect(checkSql(SQL,'SELECT e.id, (SELECT MAX(s.started_at) FROM shifts s WHERE s.employee_id=e.id) AS last_shift FROM employees e WHERE e.active=1 ORDER BY e.id','sql-009').passed).toBe(true);});
   it('отклоняет ответ, захардкоженный под первую базу',()=>{expect(checkSql(SQL,"SELECT 5 AS id, 'Elena' AS name",'sql-003')).toMatchObject({passed:false,cases:2});});

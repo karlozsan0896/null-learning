@@ -17,6 +17,6 @@ export class SqliteEngine implements CodeEngine {
       worker.postMessage({kind,code,assignmentId,database});
     });
   }
-  run(code:string,database?:Uint8Array):Promise<Execution> {return this.request('run',code,undefined,database);}
+  run(code:string,database?:Uint8Array,assignmentId?:string):Promise<Execution> {return this.request('run',code,assignmentId,database);}
   check(code:string,assignmentId:string):Promise<Verdict> {return this.request('check',code,assignmentId);}
 }

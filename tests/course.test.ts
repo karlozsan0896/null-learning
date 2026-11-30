@@ -26,7 +26,7 @@ describe('Карта курса и неизменность опубликова
    expect(JSON.stringify(assignments.slice(0,10))).toBe(JSON.stringify(legacy));
  });
  it('покрывает 56 заданий, 50 в первых трёх модулях и план около 260 без циклов',()=>{
-   expect(assignments).toHaveLength(56);expect(basicSpecs).toHaveLength(46);expect(courseModules).toHaveLength(12);
+   expect(assignments).toHaveLength(107);expect(basicSpecs).toHaveLength(46);expect(courseModules).toHaveLength(12);
    expect(courseModules.slice(0,3).map(m=>m.assignmentIds.length)).toEqual([16,20,14]);
    expect(courseModules.reduce((n,m)=>n+m.target,0)).toBe(260);expect(()=>validateCourse()).not.toThrow();expect(()=>validateContent(assignments)).not.toThrow();
    for(const m of courseModules.slice(0,3)){const stages=m.assignmentIds.flatMap(id=>practiceMeta[id]?[practiceMeta[id].stage]:[]);for(const stage of ['guided','practice','transfer','control'])expect(stages).toContain(stage);}
@@ -61,7 +61,7 @@ describe('Новые задания: альтернативы, ошибки и �
 describe('Перенос прогресса и материалы VS Code',()=>{
  it('старый прогресс, заметки, подсказки, история и конфликт не теряются после нового задания',async()=>{
    const old=blankWorkspace();old.state.drafts['sql-001']={code:legacy[0].solution,notes:'С телефона',hints:1,revealed:true,passed:true,assisted:true};old.state.history=[{uid:'old-1',id:'sql-001',kind:'Ошибка',time:'2026-11-28',message:'no such column: x',code:'SELECT x'}];
-   const incoming=structuredClone(old);incoming.state.selectedId='sql-056';incoming.state.drafts['sql-056']={code:assignments.at(-1)!.solution,notes:'На ПК',hints:0,revealed:false,passed:true,assisted:false};
+   const incoming=structuredClone(old);incoming.state.selectedId='sql-056';incoming.state.drafts['sql-056']={code:assignments.find(a=>a.id==='sql-056')!.solution,notes:'На ПК',hints:0,revealed:false,passed:true,assisted:false};
    const merged=await mergeWorkspaces(old,old,incoming),roundtrip=await decodeWorkspace(await encodeWorkspace(merged));
    expect(roundtrip.state.drafts['sql-001']).toEqual(old.state.drafts['sql-001']);expect(roundtrip.state.history).toEqual(old.state.history);expect(roundtrip.state.selectedId).toBe('sql-056');expect(roundtrip.state.drafts['sql-056'].passed).toBe(true);
  });
@@ -71,9 +71,9 @@ describe('Перенос прогресса и материалы VS Code',()=>{
      const tool=path.resolve('dist-cli/null-cli.mjs');await executeCommand('open','sql-001',{workspace:root,tool});atomic(root,'solutions/sql/sql-001.sql',legacy[0].solution);
      await executeCommand('open','sql-056',{workspace:root,tool});const w=await readWorkspace(root);expect(w.state.selectedId).toBe('sql-056');expect(w.state.drafts['sql-001'].code).toBe(legacy[0].solution);
      expect(fs.readFileSync(safeFile(root,'.null-local/lessons/sql-056/theory.md'),'utf8')).toContain('OFFSET');expect(fs.readFileSync(safeFile(root,'.null-local/lessons/sql-056/theory.md'),'utf8')).toContain('Особенности SQLite');
-     const tasks=JSON.parse(fs.readFileSync(safeFile(root,'.vscode/tasks.json'),'utf8'));expect(tasks.inputs[0].options).toHaveLength(56);expect(tasks.inputs[0].options.at(-1).value).toBe('sql-056');
+     const tasks=JSON.parse(fs.readFileSync(safeFile(root,'.vscode/tasks.json'),'utf8'));expect(tasks.inputs[0].options).toHaveLength(107);expect(tasks.inputs[0].options.at(-1).value).toBe('sql-107');
      const spec=JSON.parse(fs.readFileSync(safeFile(root,'.null-local/lessons/sql-056/check-spec.json'),'utf8'));expect(spec).toMatchObject({id:'sql-056',assignmentVersion:1,runnerVersion:1,variants:[0,1,2]});
-     atomic(root,'solutions/sql/sql-056.sql',assignments.at(-1)!.solution);expect((await executeCommand('check',undefined,{workspace:root,tool})).code).toBe(0);expect((await readWorkspace(root)).state.drafts['sql-056'].passed).toBe(true);
+     atomic(root,'solutions/sql/sql-056.sql',assignments.find(a=>a.id==='sql-056')!.solution);expect((await executeCommand('check',undefined,{workspace:root,tool})).code).toBe(0);expect((await readWorkspace(root)).state.drafts['sql-056'].passed).toBe(true);
    }finally{
      if(path.dirname(path.resolve(root))!==path.resolve(os.tmpdir())||!path.basename(root).startsWith('null-course-'))throw new Error('Unsafe cleanup');
      const original=safeFile(root,'.null-local/original/workforce-v1.sqlite');if(fs.existsSync(original))fs.chmodSync(original,0o666);fs.rmSync(root,{recursive:true});

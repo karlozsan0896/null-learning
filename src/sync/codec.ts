@@ -25,9 +25,9 @@ export async function encodeWorkspace(workspace:Workspace):Promise<FileMap> {
   files['progress/current.json']=json({selectedId:state.selectedId});
   for(const [id,draft]of Object.entries(state.drafts)) {
     const {code,notes,...progress}=draft;
-    files[`solutions/sql/${id}.sql`]={content:code};files[`notes/${id}.md`]={content:notes};
-    files[`progress/assignments/${id}.json`]=json({...progress,assignmentVersion:1,datasetVersion:1,codeHash:await digest(code),runnerVersion:1});
     const assignment=assignments.find(a=>a.id===id)!;
+    files[`solutions/sql/${id}.sql`]={content:code};files[`notes/${id}.md`]={content:notes};
+    files[`progress/assignments/${id}.json`]=json({...progress,assignmentVersion:assignment.version,datasetVersion:assignment.dataset.version,codeHash:await digest(code),runnerVersion:1});
     files[`assignments/${id}.json`]=json(assignment);
   }
   files['progress/history.json']=json(state.history);
@@ -55,7 +55,7 @@ export async function decodeWorkspace(files:FileMap):Promise<Workspace> {
   for(const assignment of assignments) {
     const id=assignment.id,source=files[`solutions/sql/${id}.sql`],progress=readJson(files,`progress/assignments/${id}.json`);
     if(!source&&!progress)continue;
-    if(!source||!progress||progress.assignmentVersion!==assignment.version||progress.datasetVersion!==1||progress.runnerVersion!==1)throw new Error(`Неполное или несовместимое задание ${id}.`);
+    if(!source||!progress||progress.assignmentVersion!==assignment.version||progress.datasetVersion!==assignment.dataset.version||progress.runnerVersion!==1)throw new Error(`Неполное или несовместимое задание ${id}.`);
     if(stable(readJson(files,`assignments/${id}.json`))!==stable(assignment))throw new Error(`Определение ${id} изменено без смены версии. Перезапись остановлена.`);
     state.drafts[id]={code:source.content,notes:files[`notes/${id}.md`]?.content??'',hints:progress.hints,revealed:progress.revealed,passed:progress.passed===true&&progress.codeHash===await digest(source.content),assisted:progress.assisted===true};
   }

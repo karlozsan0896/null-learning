@@ -26,3 +26,4 @@ export const catalog = {
     'employees.id → shifts.employee_id: один сотрудник — много смен; у сотрудника может не быть смен.'
   ]
 };
+export function datasetCatalog(version=1){if(version!==1&&version!==2)throw new Error('Неизвестная версия workforce.');return {...catalog,name:`workforce v${version}`,description:catalog.description+(version===2?' Версия 2 добавляет синтетические крайние случаи: нулевая/отрицательная сумма, пустое имя и крайние пробелы.':'')};}

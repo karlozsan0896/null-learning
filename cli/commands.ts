@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';
+import {seedSql} from '../datasets/workforce';
 import {currentRelease} from '../content/release';
 import {assignments} from '../content/sql/assignments';
 import {courseModules,assignmentsFor} from '../content/sql/course';
@@ -27,14 +28,15 @@ export function renderTables(tables:import('../src/engines/types').TableResult[]
   }).join('\n\n');
 }
 function assignment(id:string){const a=assignments.find(a=>a.id===id);if(!a)throw new Error('Неизвестное задание. Используйте list.');return a;}
-function original(root:string){
-  const rel='.null-local/original/workforce-v1.sqlite',file=safeFile(root,rel);
+function original(root:string,id:string){
+  const version=assignment(id).dataset.version,record=version===1?'original':`original-v${version}`;
+  const rel=`.null-local/original/workforce-v${version}.sqlite`,file=safeFile(root,rel);
   if(fs.existsSync(file)){
-    const bytes=fs.readFileSync(file),meta=localJson<{hash:string}|null>(root,'original',null);
+    const bytes=fs.readFileSync(file),meta=localJson<{hash:string}|null>(root,record,null);
     if(!meta||sha(bytes)!==meta.hash)throw new Error('Исходная SQLite-копия изменена. Сохраните её вне original и удалите повреждённый файл; CLI восстановит его из общего seed.');
     return bytes;
   }
-  const bytes=native({code:''}).database;atomic(root,rel,bytes);saveLocal(root,'original',{hash:sha(bytes),datasetVersion:1});fs.chmodSync(file,0o444);return bytes;
+  const bytes=native({code:'',seedSql:seedSql(0,version)}).database;atomic(root,rel,bytes);saveLocal(root,record,{hash:sha(bytes),datasetVersion:version});fs.chmodSync(file,0o444);return bytes;
 }
 async function ensureDraft(root:string,id:string,w:Workspace){
   const a=assignment(id);w.state.selectedId=id;
@@ -105,7 +107,7 @@ export async function executeCommand(command:string,position:string|undefined,o:
     }
     assignment(id);await ensureDraft(root,id,w);const workingRel=`.null-local/work/${id}.sqlite`,working=safeFile(root,workingRel);
     if(command==='open'||command==='reset'){
-      const seed=original(root),key=w.state.databaseHeads?.[id];const bytes=o.saved&&key?fromBase64(w.state.databases![key].data):seed;
+      const seed=original(root,id),key=w.state.databaseHeads?.[id];const bytes=o.saved&&key?fromBase64(w.state.databases![key].data):seed;
       if(o.saved&&!key)throw new Error('Для задания нет выбранной сохранённой SQLite-версии.');
       if(command==='reset'&&fs.existsSync(working))atomic(root,`.null-local/database-snapshots/${id}-${randomUUID()}.sqlite`,fs.readFileSync(working));
       if(command==='reset'||!fs.existsSync(working))atomic(root,workingRel,bytes);
@@ -116,7 +118,7 @@ export async function executeCommand(command:string,position:string|undefined,o:
     let code=w.state.drafts[id].code;
     if(o.file){const absolute=path.resolve(root,o.file);if(!absolute.startsWith(root+path.sep)||!absolute.endsWith('.sql'))throw new Error('--file должен указывать на .sql внутри workspace.');safeFile(root,path.relative(root,absolute).replaceAll(path.sep,'/'));code=fs.readFileSync(absolute,'utf8');w.state.drafts[id].code=code;w.state.drafts[id].passed=false;}
     if(command==='run'){
-      if(!fs.existsSync(working))atomic(root,workingRel,original(root));
+      if(!fs.existsSync(working))atomic(root,workingRel,original(root,id));
       const query=o.schema?"SELECT name,type,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name;":code;
       let result:ReturnType<typeof native>;
       try{result=native({code:query,database:toBase64(fs.readFileSync(working))});}
@@ -131,7 +133,7 @@ export async function executeCommand(command:string,position:string|undefined,o:
       try{result=checkNative(id,code);}
       catch(error){w.state.drafts[id].passed=false;record(w,id,code,'Ошибка выполнения',error instanceof Error?error.message:String(error));await writeWorkspace(root,w,files);return {text:sqlError(error),code:1};}
         w.state.drafts[id].passed=result.passed;w.state.drafts[id].assisted=result.passed&&(w.state.drafts[id].hints>0||w.state.drafts[id].revealed);
-        const proof={runnerVersion:1,assignmentVersion:assignment(id).version,datasetVersion:1,engine:'python-sqlite3',engineVersion:result.engineVersion,codeHash:sha(code),cases:result.cases,passed:result.passed};
+        const proof={runnerVersion:1,assignmentVersion:assignment(id).version,datasetVersion:assignment(id).dataset.version,engine:'python-sqlite3',engineVersion:result.engineVersion,codeHash:sha(code),cases:result.cases,passed:result.passed};
         record(w,id,code,result.passed?'Успешная проверка':'Логическая ошибка',result.message+'\nNULL_CHECK_V1 '+stable(proof));await writeWorkspace(root,w,files);return {text:result.message+`\nSQLite ${result.engineVersion}. Общий прогресс сохранён; push отправит его в PWA.`,code:result.passed?0:2};
     }
     throw new Error('Неизвестная команда. Используйте --help.');

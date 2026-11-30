@@ -1,6 +1,8 @@
 import type { TableResult } from '../../src/engines/types';
 import {basicLessons} from './basics-lessons';
 import {basicSpecs} from './basics';
+import {advancedSpecs} from './advanced';
+import {advancedLessons} from './advanced-lessons';
 
 export interface Guide {
   overview: string;
@@ -15,6 +17,9 @@ export interface Guide {
   recap: string[];
   contrasts?:string[];
   limits?:string[];
+  setup?:string;
+  tables?:{name:string;table:TableResult}[];
+  exampleIntro?:string;
 }
 
 export const exampleTables = [
@@ -40,6 +45,7 @@ const group = {term:'GROUP BY',meaning:'Собирает строки с оди�
 const t=(columns:string[],values:TableResult['values']):TableResult=>({columns,values});
 export const guides: Record<string,Guide> = {
   ...Object.fromEntries(basicSpecs.map(s=>[`sql-${String(s.number).padStart(3,'0')}`,basicLessons[s.lesson]])),
+  ...Object.fromEntries(advancedSpecs.map(s=>[`sql-${String(s.number).padStart(3,'0')}`,advancedLessons[s.lesson]])),
   'sql-001': {
     overview:'Запрос — инструкция базе о том, какие данные вам нужны. В SELECT вы называете свойства записи, в FROM — где их искать. Чтение не меняет исходную таблицу. Начните с простой формы, а не с запоминания целого решения.',
     commands:basics,
