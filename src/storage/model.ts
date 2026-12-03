@@ -1,24 +1,29 @@
 import {validateSandboxes,type Sandbox} from '../sandbox/model';
+import {pythonAssignments} from '../../content/python/course';
 import { assignments } from '../../content/sql/assignments';
 
 export interface Draft {code:string; hints:number; revealed:boolean; notes:string; passed?:boolean; assisted?:boolean}
 export interface Attempt {uid:string; id:string; time:string; kind:string; message:string; code:string}
 export interface DatabaseFile {assignmentId:string;hash:string;data:string;createdAt:string}
-export interface LearningState {selectedId:string; drafts:Record<string,Draft>; history:Attempt[];databases?:Record<string,DatabaseFile>;databaseHeads?:Record<string,string>;sandboxes?:Record<string,Sandbox>;selectedSandbox?:string}
+export interface LearningState {selectedId:string; drafts:Record<string,Draft>; history:Attempt[];databases?:Record<string,DatabaseFile>;databaseHeads?:Record<string,string>;sandboxes?:Record<string,Sandbox>;selectedSandbox?:string;selectedPython?:string;lastLanguage?:'sql'|'python'}
 export interface Snapshot {key:'workspace'; revision:number; value:LearningState}
 export interface SavedCopy {id:string; createdAt:string; reason:string; value:LearningState}
 export interface Backup {app:'NULL'; schemaVersion:1|2; exportedAt:string; state:LearningState; conflicts:SavedCopy[]}
 export const emptyState=():LearningState=>({selectedId:'sql-001',drafts:{},history:[]});
 export const BACKUP_LIMIT=20_000_000;
-const ids=new Set(assignments.map(a=>a.id));
+const sqlIds=new Set(assignments.map(a=>a.id));
+const pyIds=new Set(pythonAssignments.map(a=>a.id));
+const ids=new Set([...sqlIds,...pyIds]);
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const keys=(v:Record<string,unknown>,allowed:string[])=>Object.keys(v).every(k=>allowed.includes(k));
 const str=(v:unknown,max:number)=>typeof v==='string'&&v.length<=max;
 export function validateState(value:unknown):asserts value is LearningState {
-  if(!object(value)||!keys(value,['selectedId','drafts','history','databases','databaseHeads','sandboxes','selectedSandbox'])||!ids.has(String(value.selectedId))||!object(value.drafts)||!Array.isArray(value.history)||value.history.length>100000)throw new Error('Некорректная структура прогресса.');
+  if(!object(value)||!keys(value,['selectedId','drafts','history','databases','databaseHeads','sandboxes','selectedSandbox','selectedPython','lastLanguage'])||!sqlIds.has(String(value.selectedId))||!object(value.drafts)||!Array.isArray(value.history)||value.history.length>100000)throw new Error('Некорректная структура прогресса.');
   for(const [id,d] of Object.entries(value.drafts)) {
     if(!ids.has(id)||!object(d)||!keys(d,['code','hints','revealed','notes','passed','assisted'])||!str(d.code,50000)||new TextEncoder().encode(String(d.code)).length>50000||!str(d.notes,100000)||!Number.isInteger(d.hints)||Number(d.hints)<0||Number(d.hints)>4||typeof d.revealed!=='boolean'||(d.passed!==undefined&&typeof d.passed!=='boolean')||(d.assisted!==undefined&&typeof d.assisted!=='boolean'))throw new Error(`Некорректный черновик ${id}.`);
   }
+  if(value.selectedPython!==undefined&&!pyIds.has(String(value.selectedPython)))throw Error('Неизвестный Python-урок.');
+  if(value.lastLanguage!==undefined&&(!['sql','python'].includes(String(value.lastLanguage))||!pyIds.has(String(value.selectedPython))))throw Error('Неизвестный язык урока или отсутствует выбор Python.');
   const seen=new Set<string>();
   for(const h of value.history) {
     if(!object(h)||!keys(h,['uid','id','time','kind','message','code'])||!str(h.uid,100)||!h.uid||seen.has(String(h.uid))||!ids.has(String(h.id))||!str(h.time,100)||!str(h.kind,100)||!str(h.message,30000)||!str(h.code,50000))throw new Error('Некорректная или повторная попытка.');
@@ -73,6 +78,8 @@ export function mergeStates(local:LearningState,incoming:LearningState):{state:L
   if(incoming.databases)state.databases={...incoming.databases,...state.databases};
   if(incoming.databaseHeads)state.databaseHeads={...incoming.databaseHeads,...state.databaseHeads};
   if(incoming.sandboxes){state.sandboxes??={};for(const [id,box]of Object.entries(incoming.sandboxes)){if(!state.sandboxes[id])state.sandboxes[id]=structuredClone(box);else if(JSON.stringify(state.sandboxes[id])!==JSON.stringify(box))conflicting.push(id);}if(!state.selectedSandbox&&incoming.selectedSandbox)state.selectedSandbox=incoming.selectedSandbox;}
+  if(!state.selectedPython&&incoming.selectedPython)state.selectedPython=incoming.selectedPython;
+  if(!state.lastLanguage&&incoming.lastLanguage)state.lastLanguage=incoming.lastLanguage;
   validateState(state);
   return {state,conflicting};
 }

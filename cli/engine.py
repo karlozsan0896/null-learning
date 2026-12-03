@@ -125,7 +125,12 @@ def execute(request):
 if __name__ == "__main__":
     try:
         request = json.load(sys.stdin)
-        result = execute(request)
+        if request.get("kind") == "python":
+            scope = {}
+            exec(request["harness"], scope)
+            result = scope["run_request"](request)
+        else:
+            result = execute(request)
     except Exception as error:
         result = {"ok": False, "error": str(error), "engineVersion": sqlite3.sqlite_version}
     sys.stdout.write(json.dumps(result, ensure_ascii=True, allow_nan=False))

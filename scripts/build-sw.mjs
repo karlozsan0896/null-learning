@@ -9,7 +9,7 @@ async function collect(dir) {
   const result=[];
   for(const item of await readdir(dir,{withFileTypes:true})) {
     const full=path.join(dir,item.name);
-    if(item.isDirectory()&&item.name!=='cli')result.push(...await collect(full));
+    if(item.isDirectory()&&item.name!=='cli'&&item.name!=='python-runtime')result.push(...await collect(full));
     else if(item.isFile()&&item.name!=='sw.js'&&item.name!=='version.json'&&!item.name.endsWith('.map'))result.push(full);
   }
   return result.sort();

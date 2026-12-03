@@ -24,3 +24,7 @@ null-conflict*.json
 null-snapshot*.json
 *.sqlite
 *.sqlite3
+
+# Generated pinned runtime assets, rebuilt from npm and verified wheels
+/public/python-runtime/
+/public/python-runtime.json

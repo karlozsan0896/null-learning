@@ -1,3 +1,4 @@
+import {pythonAssignments} from '../../content/python/course';
 import { assignments } from '../../content/sql/assignments';
 import { emptyState, parseBackup, validateState, type DatabaseFile } from '../storage/model';
 import type { FileMap, Workspace } from './types';
@@ -25,11 +26,13 @@ export async function encodeWorkspace(workspace:Workspace):Promise<FileMap> {
   files['progress/current.json']=json({selectedId:state.selectedId});
   for(const [id,draft]of Object.entries(state.drafts)) {
     const {code,notes,...progress}=draft;
+    if(id.startsWith('py-')){const a=pythonAssignments.find(a=>a.id===id)!;files[`solutions/python/${id}.py`]={content:code};files[`notes/${id}.md`]={content:notes};files[`progress/assignments/${id}.json`]=json({...progress,assignmentVersion:a.version,codeHash:await digest(code),runnerVersion:1,language:'python'});files[`assignments/${id}.json`]=json(a);continue;}
     const assignment=assignments.find(a=>a.id===id)!;
     files[`solutions/sql/${id}.sql`]={content:code};files[`notes/${id}.md`]={content:notes};
     files[`progress/assignments/${id}.json`]=json({...progress,assignmentVersion:assignment.version,datasetVersion:assignment.dataset.version,codeHash:await digest(code),runnerVersion:1});
     files[`assignments/${id}.json`]=json(assignment);
   }
+  if(state.selectedPython)files['progress/python.json']=json({selectedId:state.selectedPython,...(state.lastLanguage?{lastLanguage:state.lastLanguage}:{})});
   files['progress/history.json']=json(state.history);
   if(state.sandboxes){files['progress/sandboxes.json']=json({selected:state.selectedSandbox,spaces:Object.fromEntries(Object.entries(state.sandboxes).map(([id,s])=>[id,{name:s.name,queries:Object.fromEntries(Object.entries(s.queries).map(([key,q])=>[key,{name:q.name}]))}]))});for(const [id,s]of Object.entries(state.sandboxes)){files[`solutions/sandbox/${id}/current.sql`]={content:s.code};for(const [key,q]of Object.entries(s.queries))files[`solutions/sandbox/${id}/${key}.sql`]={content:q.code};}}
   for(const copy of copies)files[`progress/conflicts/${copy.id}.json`]=json(copy);
@@ -60,6 +63,8 @@ export async function decodeWorkspace(files:FileMap):Promise<Workspace> {
     if(stable(readJson(files,`assignments/${id}.json`))!==stable(assignment))throw new Error(`Определение ${id} изменено без смены версии. Перезапись остановлена.`);
     state.drafts[id]={code:source.content,notes:files[`notes/${id}.md`]?.content??'',hints:progress.hints,revealed:progress.revealed,passed:progress.passed===true&&progress.codeHash===await digest(source.content),assisted:progress.assisted===true};
   }
+  if(files['progress/python.json']){const p=readJson(files,'progress/python.json');if(!p||Object.keys(p).some(k=>!['selectedId','lastLanguage'].includes(k)))throw Error('Некорректный выбор Python.');state.selectedPython=p.selectedId;if(p.lastLanguage!==undefined)state.lastLanguage=p.lastLanguage;}
+  for(const a of pythonAssignments){const id=a.id,source=files[`solutions/python/${id}.py`],p=readJson(files,`progress/assignments/${id}.json`);if(!source&&!p)continue;if(!source||source.binary||!p||p.language!=='python'||p.assignmentVersion!==a.version||p.runnerVersion!==1||stable(readJson(files,`assignments/${id}.json`))!==stable(a))throw Error(`Неполное или несовместимое Python-задание ${id}. Обновите все клиенты.`);state.drafts[id]={code:source.content,notes:files[`notes/${id}.md`]?.content??'',hints:p.hints,revealed:p.revealed,passed:p.passed===true&&p.codeHash===await digest(source.content),assisted:p.assisted===true};}
   state.history=readJson(files,'progress/history.json')??[];
   if(files['progress/sandboxes.json']){const boxes=readJson(files,'progress/sandboxes.json');if(!boxes||!boxes.spaces||typeof boxes.spaces!=='object'||Array.isArray(boxes.spaces)||Object.keys(boxes).some(k=>!['selected','spaces'].includes(k)))throw Error('Некорректный список песочниц.');state.sandboxes={};if(boxes.selected!==undefined)state.selectedSandbox=boxes.selected;for(const [id,m]of Object.entries(boxes.spaces) as [string,any][]){if(!m||Object.keys(m).some(k=>!['name','queries'].includes(k))||!m.queries||typeof m.queries!=='object'||Array.isArray(m.queries))throw Error('Некорректные метаданные песочницы.');const source=files[`solutions/sandbox/${id}/current.sql`];if(!source||source.binary)throw Error('Отсутствует SQL песочницы.');const queries:Record<string,{name:string;code:string}>={};for(const [key,q]of Object.entries(m.queries) as [string,any][]){const code=files[`solutions/sandbox/${id}/${key}.sql`];if(!q||Object.keys(q).some(k=>k!=='name')||!code||code.binary)throw Error('Отсутствует сохранённый запрос.');queries[key]={name:q.name,code:code.content};}state.sandboxes[id]={name:m.name,code:source.content,queries};}}
   const copies=Object.keys(files).filter(p=>p.startsWith('progress/conflicts/')).map(p=>readJson(files,p));

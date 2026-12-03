@@ -17,6 +17,8 @@ export async function mergeWorkspaces(base:Workspace,local:Workspace,remote:Work
     if(!old||copy.createdAt<old.createdAt)copies.set(copy.id,copy);
   }
   state.selectedId=choose(base.state.selectedId,local.state.selectedId,remote.state.selectedId).value;
+  const py=choose(base.state.selectedPython,local.state.selectedPython,remote.state.selectedPython).value;if(py)state.selectedPython=py;
+  const language=choose(base.state.lastLanguage,local.state.lastLanguage,remote.state.lastLanguage).value;if(language)state.lastLanguage=language;
   const ids=new Set([...Object.keys(local.state.drafts),...Object.keys(remote.state.drafts)]);
   for(const id of ids) {
     const l=local.state.drafts[id],r=remote.state.drafts[id],b=base.state.drafts[id];
@@ -27,7 +29,7 @@ export async function mergeWorkspaces(base:Workspace,local:Workspace,remote:Work
     state.drafts[id]={code:code.value,notes:notes.value,hints:Math.max(l.hints,r.hints),revealed:l.revealed||r.revealed,passed,assisted:passed&&matches.filter(d=>d.passed).every(d=>d.assisted)};
     if(code.conflict||notes.conflict)for(const draft of [l,r]) {
       const hash=await digest(stable(draft));
-      const value=emptyState();value.selectedId=id;value.drafts[id]=structuredClone(draft);
+      const value=emptyState();if(id.startsWith('py-'))value.selectedPython=id;else value.selectedId=id;value.drafts[id]=structuredClone(draft);
       const copy:SavedCopy={id:`sync-${id}-${hash}`,createdAt:new Date().toISOString(),reason:`GitHub: конфликт ${id}. Обе версии сохранены; активная выбрана детерминированно.`,value};
       if(!copies.has(copy.id))copies.set(copy.id,copy);
     }

@@ -122,7 +122,7 @@ describe('CLI офлайн, файлы и сохранность',()=>{
     for(const rel of ['assignment.md','theory.md','schema.md','check-spec.json','csv/employees.csv'])expect(fs.existsSync(safeFile(root,'.null-local/lessons/sql-005/'+rel))).toBe(true);
     const theory=fs.readFileSync(safeFile(root,'.null-local/lessons/sql-005/theory.md'),'utf8');expect(theory).toContain('Разбор');expect(theory).not.toContain(assignments[4].solution);
     expect((await readWorkspace(root)).state.selectedId).toBe('sql-005');
-    const tasks=JSON.parse(fs.readFileSync(safeFile(root,'.vscode/tasks.json'),'utf8')).tasks;expect(tasks).toHaveLength(20);expect(tasks.some((t:any)=>t.label==='NULL: Песочница выполнить')).toBe(true);expect(tasks[0].label).toBe('My task');expect(tasks.slice(1).every((t:any)=>t.type==='process'&&t.args[2]==='${workspaceFolder}')).toBe(true);
+    const tasks=JSON.parse(fs.readFileSync(safeFile(root,'.vscode/tasks.json'),'utf8')).tasks;expect(tasks).toHaveLength(24);expect(tasks.some((t:any)=>t.label==='NULL: Песочница выполнить')).toBe(true);expect(tasks[0].label).toBe('My task');expect(tasks.slice(1).every((t:any)=>t.type==='process'&&t.args[2]==='${workspaceFolder}')).toBe(true);
     expect(fs.readFileSync(safeFile(root,'.null-local/lessons/sql-005/csv/employees.csv'),'utf8')).toContain('\\N');
     expect(fs.readFileSync(safeFile(root,'.null-local/work/sql-005.sqlite')).subarray(0,16).toString()).toBe('SQLite format 3\0');
     expect(Object.keys(readFiles(root)).some(p=>p.includes('.null-local')||p.includes('.vscode'))).toBe(false);
@@ -228,6 +228,11 @@ describe('Настоящий локальный Git: транспорт, при�
   },30000);
 });
 
+
+it('6.1: Python проходит настоящий локальный Git PWA-модель → CLI → PWA-модель',async()=>{
+ const origin=remote(),phone=store(folder(),origin),pcRoot=folder(),pc=store(pcRoot,origin),initial=blankWorkspace();
+ initial.state.selectedPython='py-004';initial.state.lastLanguage='python';initial.state.drafts['py-004']={code:'total = price * quantity',notes:'Начато на телефоне',hints:1,revealed:false};await phone.write(await phone.read(),initial);await syncWorkspace(pcRoot,pc,false);await command(pcRoot,'py-open');atomic(pcRoot,'solutions/python/py-004.py','total = quantity * price');await command(pcRoot,'py-check');await syncWorkspace(pcRoot,pc,true);const received=(await phone.read()).workspace;expect(received.state.drafts['py-004']).toMatchObject({passed:true,assisted:true,notes:'Начато на телефоне',code:'total = quantity * price'});expect(received.state.history).toHaveLength(1);expect(git(['--git-dir',origin,'show','main:README.md'])).toBe('Private progress');
+},30000);
 
 it('5.4: SQLite и SQL песочницы проходят настоящий локальный Git PWA-модель → CLI → PWA-модель',async()=>{
  const origin=remote(),phone=store(folder(),origin),pcRoot=folder(),pc=store(pcRoot,origin),initial=blankWorkspace();
