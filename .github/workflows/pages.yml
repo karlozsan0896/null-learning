@@ -9,7 +9,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: read
@@ -25,7 +26,25 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - name: Configure bounded browser dependencies
+        timeout-minutes: 1
+        run: |
+          # Use canonical HTTPS mirrors instead of the slow Azure mirrorlist.
+          if [ -f /etc/apt/apt-mirrors.txt ]; then
+            echo 'https://archive.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+          fi
+          if [ -f /etc/apt/apt-security-mirrors.txt ]; then
+            echo 'https://security.ubuntu.com/ubuntu/' | sudo tee /etc/apt/apt-security-mirrors.txt >/dev/null
+          fi
+          for file in /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+            if [ -f "$file" ]; then
+              sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' "$file"
+            fi
+          done
+          echo 'Acquire::Retries "2"; Acquire::http::Timeout "30"; Acquire::https::Timeout "30";' | sudo tee /etc/apt/apt.conf.d/99null-ci-network >/dev/null
+      - name: Install Chromium headless shell
+        timeout-minutes: 5
+        run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:production
         env:
           NULL_BROWSER_CHANNEL: chromium
@@ -40,7 +59,8 @@ jobs:
         with:
           path: dist-pages
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     needs: build
     permissions:
       pages: write

@@ -66,3 +66,5 @@ Backups и этапы/загрузки остаются в updater-backups; ав
 ## Python 0.6.1 и общий SQLite 0.7.1
 
 Capabilities python=1 и sqlPython=1, отдельные версии Python-заданий в manifest. До новых сценариев обновите обе PWA и CLI. Старые клиенты строго отказываются перезаписывать неизвестные .py/ID/историю пространства; новый клиент блокирует автоматическую активацию выпуска без поддержки. Кеш движка Pyodide отдельно от shell, скачивается по кнопке, сохраняется при обновлении и проверяется SHA-256 перед запуском. Backup содержит прогресс/код/явно сохранённые SQLite, но не runtime и временные экспорты report.json/report.csv. На новом устройстве движок надо скачать заново. Политика PAT не меняется.
+
+CI 0.7.2: после медленного APT Azure mirror на ubuntu-latest (26.04) runner закреплён на Ubuntu 24.04; используются canonical HTTPS Ubuntu mirrors, сетевые/шаговые таймауты, Chromium --only-shell. Все тесты остаются обязательными; установщик CLI ждёт успешного Pages и проверки хешей. Источник настройки headless shell: https://playwright.dev/docs/browsers#chromium-headless-shell.

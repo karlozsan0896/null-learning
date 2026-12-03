@@ -62,3 +62,5 @@
 Проверенная 0.7.1 опубликована: Actions 47115479738, CLI установлена, 9 личных файлов/VS Code сохранены. Патч 0.7.2 исправляет переключение последнего активного языка при SQL open/run/check после Python в CLI; новый контент не добавляется.
 
 Патч 0.7.2 также сохраняет оригинальный traceback и stdout обычного запуска Python в истории после перезагрузки; ранее для run сохранялось только общее сообщение. Браузерный тест теперь проверяет наличие ZeroDivisionError в восстановленной истории.
+
+CI 0.7.2: после медленного APT Azure mirror на ubuntu-latest (26.04) runner закреплён на Ubuntu 24.04; используются canonical HTTPS Ubuntu mirrors, сетевые/шаговые таймауты, Chromium --only-shell. Все тесты остаются обязательными; установщик CLI ждёт успешного Pages и проверки хешей. Источник настройки headless shell: https://playwright.dev/docs/browsers#chromium-headless-shell.
