@@ -43,7 +43,7 @@ function original(root:string,id:string){
   const bytes=native({code:'',seedSql:seedSql(0,version)}).database;atomic(root,rel,bytes);saveLocal(root,record,{hash:sha(bytes),datasetVersion:version});fs.chmodSync(file,0o444);return bytes;
 }
 async function ensureDraft(root:string,id:string,w:Workspace){
-  const a=assignment(id);w.state.selectedId=id;
+  const a=assignment(id);w.state.selectedId=id;if(w.state.selectedPython)w.state.lastLanguage='sql';
   w.state.drafts[id]??={code:a.starter,notes:'',hints:0,revealed:false,passed:false,assisted:false};
 }
 async function addDatabase(w:Workspace,id:string,bytes:Uint8Array){

@@ -1,4 +1,6 @@
-"""Native SQLite adapter. No third-party modules, credentials or network access."""
+"""Native SQLite/Python adapters. User Python has normal local OS permissions.
+Authorization variables are not passed to this process; the adapter uses no network.
+"""
 import base64
 import json
 import math
