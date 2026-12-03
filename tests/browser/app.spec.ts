@@ -1,6 +1,7 @@
+import {practice} from '../helpers/lesson';
 import { test, expect } from '@playwright/test';
 test('редактор, настоящий Worker/WASM, проверка и отдельные черновики',async({page})=>{
-  await page.goto('/');
+  await page.goto('/');await practice(page);
   await expect(page.getByRole('heading',{name:'Первый срез данных'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'employees',exact:true})).toBeVisible();
   const editor=page.getByRole('textbox',{name:'SQL-код'});
@@ -10,16 +11,16 @@ test('редактор, настоящий Worker/WASM, проверка и от
   await page.getByRole('button',{name:'Проверить решение'}).click();
   await expect(page.locator('.results .feedback')).toHaveText('Верно: решение прошло все 3 набора данных.');
   await page.getByRole('button',{name:'Подсказка 1 из 4'}).click();
-  await expect(page.getByText('Сначала выберите два поля из условия.')).toBeVisible();
-  await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('2');await page.getByTitle('Кто ещё работает').click();
-  await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('1');await page.getByTitle('Первый срез данных').click();
+  await expect(page.getByText('В employees одна строка — один сотрудник. Сейчас нужны все сотрудники, без фильтра.')).toBeVisible();
+  await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('2');await page.getByTitle('Кто ещё работает').click();await practice(page);
+  await page.getByRole('combobox',{name:'Учебный модуль'}).selectOption('1');await page.getByTitle('Первый срез данных').click();await practice(page);
   await expect(editor).toHaveText('SELECT id, name FROM employees ORDER BY id;');
   await editor.fill('SELECT unknown FROM employees;');
   await page.getByRole('button',{name:'▷ Выполнить',exact:true}).click();
   await expect(page.locator('.results .feedback')).toContainText('no such column: unknown');
 });
 test('прерывает бесконечный запрос и восстанавливает движок',async({page})=>{
-  await page.goto('/');
+  await page.goto('/');await practice(page);
   await expect(page.getByRole('heading',{name:'employees',exact:true})).toBeVisible();
   const editor=page.getByRole('textbox',{name:'SQL-код'});
   await editor.fill('WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n) SELECT SUM(x) FROM n;');
@@ -31,7 +32,7 @@ test('прерывает бесконечный запрос и восстана
   await expect(page.getByRole('cell',{name:'42',exact:true})).toBeVisible();
 });
 test('узкий экран не обрезает страницу',async({page})=>{
-  await page.setViewportSize({width:390,height:844});await page.goto('/');
+  await page.setViewportSize({width:390,height:844});await page.goto('/');await practice(page);
   await expect(page.getByRole('heading',{name:'Первый срез данных'})).toBeVisible();
   await page.getByRole('textbox',{name:'SQL-код'}).fill('SELECT id, name, salary, department_id, active FROM employees ORDER BY id;');
   await page.getByRole('button',{name:'▷ Выполнить',exact:true}).click();
@@ -41,7 +42,7 @@ test('узкий экран не обрезает страницу',async({page}
 test('таймаут срабатывает автоматически без внешних запросов',async({page})=>{
   const external:string[]=[];
   page.on('request',r=>{if(!new URL(r.url()).hostname.match(/^(127\.0\.0\.1|localhost)$/))external.push(r.url());});
-  await page.goto('/');
+  await page.goto('/');await practice(page);
   await expect(page.getByRole('heading',{name:'employees',exact:true})).toBeVisible();
   await page.getByRole('textbox',{name:'SQL-код'}).fill('WITH RECURSIVE n(x) AS (VALUES(1) UNION ALL SELECT x+1 FROM n) SELECT SUM(x) FROM n;');
   await page.getByRole('button',{name:'▷ Выполнить',exact:true}).click();

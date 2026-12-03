@@ -1,0 +1,838 @@
+{
+  "sql-011": {
+    "sqlite": {
+      "syntax": "SELECT <поле_1>, <поле_2>\nFROM <таблица>;",
+      "example": "SELECT id, title FROM products ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поле_1>, <поле_2>\nFROM <таблица>;",
+      "example": "SELECT id, title FROM products ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поле_1>, <поле_2>\nFROM <таблица>;",
+      "example": "SELECT id, title FROM products ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поле_1>, <поле_2>\nFROM <таблица>;",
+      "example": "SELECT id, title FROM products ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-014": {
+    "sqlite": {
+      "syntax": "SELECT '<текст>' AS <имя_1>, <число> AS <имя_2>;",
+      "example": "SELECT 'stock' AS source, 3 AS revision;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT '<текст>' AS <имя_1>, <число> AS <имя_2>;",
+      "example": "SELECT 'stock' AS source, 3 AS revision;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT '<текст>' AS <имя_1>, <число> AS <имя_2>;",
+      "example": "SELECT 'stock' AS source, 3 AS revision;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT '<текст>' AS <имя_1>, <число> AS <имя_2>;",
+      "example": "SELECT 'stock' AS source, 3 AS revision;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-015": {
+    "sqlite": {
+      "syntax": "SELECT p.<поле> AS <имя_результата>\nFROM <таблица> AS p;",
+      "example": "SELECT p.title AS product_name, p.price AS cost FROM products AS p ORDER BY p.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT p.<поле> AS <имя_результата>\nFROM <таблица> AS p;",
+      "example": "SELECT p.title AS product_name, p.price AS cost FROM products AS p ORDER BY p.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT p.<поле> AS <имя_результата>\nFROM <таблица> AS p;",
+      "example": "SELECT p.title AS product_name, p.price AS cost FROM products AS p ORDER BY p.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT p.<поле> AS <имя_результата>\nFROM <таблица> AS p;",
+      "example": "SELECT p.title AS product_name, p.price AS cost FROM products AS p ORDER BY p.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-017": {
+    "sqlite": {
+      "syntax": "SELECT DISTINCT <поле_1> [, <поле_2>]\nFROM <таблица>;",
+      "example": "SELECT DISTINCT price FROM products ORDER BY price;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT DISTINCT <поле_1> [, <поле_2>]\nFROM <таблица>;",
+      "example": "UPDATE products\nSET price = price * 1.05\nWHERE available = 1 AND shelf_id = 2;\nSELECT id, price FROM products ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT DISTINCT <поле_1> [, <поле_2>]\nFROM <таблица>;",
+      "example": "SELECT DISTINCT price FROM products ORDER BY price;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT DISTINCT <поле_1> [, <поле_2>]\nFROM <таблица>;",
+      "example": "SELECT DISTINCT price FROM products ORDER BY price;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-023": {
+    "sqlite": {
+      "syntax": "SELECT <ключ>, (<поле> / <делитель>.0) AS <имя>\nFROM <таблица>;",
+      "example": "SELECT id, price / 100.0 AS hundreds FROM products ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <ключ>, (<поле> / <делитель>.0) AS <имя>\nFROM <таблица>;",
+      "example": "SELECT id, price / 100.0 AS hundreds FROM products ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <ключ>, (<поле> / <делитель>.0) AS <имя>\nFROM <таблица>;",
+      "example": "SELECT id, price / 100.0 AS hundreds FROM products ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <ключ>, (<поле> / <делитель>.0) AS <имя>\nFROM <таблица>;",
+      "example": "SELECT id, price / 100.0 AS hundreds FROM products ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-026": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> <оператор> <значение>;",
+      "example": "SELECT id, title FROM products WHERE price > 200 ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> <оператор> <значение>;",
+      "example": "SELECT id, title FROM products WHERE price > 200 ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> <оператор> <значение>;",
+      "example": "SELECT id, title FROM products WHERE price > 200 ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> <оператор> <значение>;",
+      "example": "SELECT id, title FROM products WHERE price > 200 ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-028": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> BETWEEN <нижняя> AND <верхняя>;",
+      "example": "SELECT id, price FROM products WHERE price BETWEEN 200 AND 300 ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> BETWEEN <нижняя> AND <верхняя>;",
+      "example": "SELECT id, price FROM products WHERE price BETWEEN 200 AND 300 ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> BETWEEN <нижняя> AND <верхняя>;",
+      "example": "SELECT id, price FROM products WHERE price BETWEEN 200 AND 300 ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> BETWEEN <нижняя> AND <верхняя>;",
+      "example": "SELECT id, price FROM products WHERE price BETWEEN 200 AND 300 ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-029": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <обязательное> AND (<вариант_1> OR <вариант_2>);",
+      "example": "SELECT id, title FROM products WHERE available=1 AND (shelf_id=1 OR price<250) ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <обязательное> AND (<вариант_1> OR <вариант_2>);",
+      "example": "SELECT id, title FROM products WHERE available=1 AND (shelf_id=1 OR price<250) ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <обязательное> AND (<вариант_1> OR <вариант_2>);",
+      "example": "SELECT id, title FROM products WHERE available=1 AND (shelf_id=1 OR price<250) ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <обязательное> AND (<вариант_1> OR <вариант_2>);",
+      "example": "SELECT id, title FROM products WHERE available=1 AND (shelf_id=1 OR price<250) ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-032": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> [NOT] IN (<значение_1>, <значение_2>);",
+      "example": "SELECT id, title FROM products WHERE shelf_id IN (1,2) ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> [NOT] IN (<значение_1>, <значение_2>);",
+      "example": "SELECT id, title FROM products WHERE shelf_id IN (1,2) ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> [NOT] IN (<значение_1>, <значение_2>);",
+      "example": "SELECT id, title FROM products WHERE shelf_id IN (1,2) ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> [NOT] IN (<значение_1>, <значение_2>);",
+      "example": "SELECT id, title FROM products WHERE shelf_id IN (1,2) ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-035": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> IS NULL;\n-- либо IS NOT NULL для известных значений",
+      "example": "SELECT id, title FROM products WHERE price IS NULL ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> IS NULL;\n-- либо IS NOT NULL для известных значений",
+      "example": "SELECT id, title FROM products WHERE price IS NULL ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> IS NULL;\n-- либо IS NOT NULL для известных значений",
+      "example": "SELECT id, title FROM products WHERE price IS NULL ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <поле> IS NULL;\n-- либо IS NOT NULL для известных значений",
+      "example": "SELECT id, title FROM products WHERE price IS NULL ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-038": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <текстовое_поле> LIKE '<часть>%';",
+      "example": "SELECT id, title FROM products WHERE title LIKE '%o%' ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <текстовое_поле> LIKE '<часть>%';",
+      "example": "SELECT id, title FROM products WHERE title LIKE '%o%' ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <текстовое_поле> LIKE '<часть>%';",
+      "example": "SELECT id, title FROM products WHERE title LIKE '%o%' ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <текстовое_поле> LIKE '<часть>%';",
+      "example": "SELECT id, title FROM products WHERE title LIKE '%o%' ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-044": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\n[WHERE <условие>]\nORDER BY <главный_ключ> DESC, <ключ_равенства> ASC;",
+      "example": "SELECT id, title, price FROM products ORDER BY price DESC, id ASC;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\n[WHERE <условие>]\nORDER BY <главный_ключ> DESC, <ключ_равенства> ASC;",
+      "example": "UPDATE products\nSET price = price * 1.05\nWHERE available = 1 AND shelf_id = 2;\nSELECT id, price FROM products ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\n[WHERE <условие>]\nORDER BY <главный_ключ> DESC, <ключ_равенства> ASC;",
+      "example": "SELECT id, title, price FROM products ORDER BY price DESC, id ASC;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\n[WHERE <условие>]\nORDER BY <главный_ключ> DESC, <ключ_равенства> ASC;",
+      "example": "SELECT id, title, price FROM products ORDER BY price DESC, id ASC;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-048": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nORDER BY <поле> IS NULL, <поле> ASC, <ключ> ASC;",
+      "example": "SELECT id, title, price FROM products ORDER BY price IS NULL, price, id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nORDER BY <поле> IS NULL, <поле> ASC, <ключ> ASC;",
+      "example": "SELECT id,title,price FROM products ORDER BY price ASC NULLS LAST,id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nORDER BY CASE WHEN <поле> IS NULL THEN 1 ELSE 0 END, <поле>, <ключ>;",
+      "example": "SELECT id, title, price FROM products ORDER BY price IS NULL, price, id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nORDER BY CASE WHEN <поле> IS NULL THEN 1 ELSE 0 END, <поле>, <ключ>;",
+      "example": "SELECT id,title,price FROM products ORDER BY CASE WHEN price IS NULL THEN 1 ELSE 0 END,price,id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-049": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <условие>\nORDER BY <показатель> DESC, <уникальный_ключ>\nLIMIT <число>;",
+      "example": "SELECT id, title, price FROM products WHERE price IS NOT NULL ORDER BY price DESC, id LIMIT 2;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <условие>\nORDER BY <показатель> DESC, <уникальный_ключ>\nLIMIT <число>;",
+      "example": "SELECT id, title, price FROM products WHERE price IS NOT NULL ORDER BY price DESC, id LIMIT 2;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <условие>\nORDER BY <показатель> DESC, <уникальный_ключ>\nLIMIT <число>;",
+      "example": "SELECT id, title, price FROM products WHERE price IS NOT NULL ORDER BY price DESC, id LIMIT 2;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT TOP (<число>) <поля> FROM <таблица>\n[WHERE <условие>] ORDER BY <ключи>;",
+      "example": "SELECT TOP (2) id,title,price FROM products WHERE price IS NOT NULL ORDER BY price DESC,id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-051": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <условие>\nORDER BY <показатель>, <ключ>\nLIMIT <размер> OFFSET <пропустить>;",
+      "example": "SELECT id, title, price FROM products WHERE price IS NOT NULL ORDER BY price, id LIMIT 1 OFFSET 1;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <условие>\nORDER BY <показатель>, <ключ>\nLIMIT <размер> OFFSET <пропустить>;",
+      "example": "SELECT id, title, price FROM products WHERE price IS NOT NULL ORDER BY price, id LIMIT 1 OFFSET 1;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <таблица>\nWHERE <условие>\nORDER BY <показатель>, <ключ>\nLIMIT <размер> OFFSET <пропустить>;",
+      "example": "SELECT id, title, price FROM products WHERE price IS NOT NULL ORDER BY price, id LIMIT 1 OFFSET 1;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <таблица>\n[WHERE <условие>] ORDER BY <ключи>\nOFFSET <пропустить> ROWS FETCH NEXT <размер> ROWS ONLY;",
+      "example": "SELECT id,title,price FROM products WHERE price IS NOT NULL ORDER BY price,id OFFSET 1 ROWS FETCH NEXT 1 ROWS ONLY;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-057": {
+    "sqlite": {
+      "syntax": "SELECT l.<поле>, r.<поле>\nFROM <таблица> AS l\nINNER JOIN <справочник> AS r ON l.<внешний_ключ> = r.<ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT p.id,p.title,s.name AS shelf FROM products p JOIN shelves s ON s.id=p.shelf_id ORDER BY p.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT l.<поле>, r.<поле>\nFROM <таблица> AS l\nINNER JOIN <справочник> AS r ON l.<внешний_ключ> = r.<ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT p.id,p.title,s.name AS shelf FROM products p JOIN shelves s ON s.id=p.shelf_id ORDER BY p.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "mysql": {
+      "syntax": "SELECT l.<поле>, r.<поле>\nFROM <таблица> AS l\nINNER JOIN <справочник> AS r ON l.<внешний_ключ> = r.<ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT p.id,p.title,s.name AS shelf FROM products p JOIN shelves s ON s.id=p.shelf_id ORDER BY p.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "tsql": {
+      "syntax": "SELECT l.<поле>, r.<поле>\nFROM <таблица> AS l\nINNER JOIN <справочник> AS r ON l.<внешний_ключ> = r.<ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT p.id,p.title,s.name AS shelf FROM products p JOIN shelves s ON s.id=p.shelf_id ORDER BY p.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    }
+  },
+  "sql-059": {
+    "sqlite": {
+      "syntax": "SELECT l.<ключ>, r.<ключ> AS <связанный_ключ>\nFROM <левая> l LEFT JOIN <правая> r ON <связь>\nORDER BY l.<ключ>,r.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,p.id AS product_id FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id ORDER BY s.id,p.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT l.<ключ>, r.<ключ> AS <связанный_ключ>\nFROM <левая> l LEFT JOIN <правая> r ON <связь>\nORDER BY l.<ключ>,r.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,p.id AS product_id FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id ORDER BY s.id,p.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "mysql": {
+      "syntax": "SELECT l.<ключ>, r.<ключ> AS <связанный_ключ>\nFROM <левая> l LEFT JOIN <правая> r ON <связь>\nORDER BY l.<ключ>,r.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,p.id AS product_id FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id ORDER BY s.id,p.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "tsql": {
+      "syntax": "SELECT l.<ключ>, r.<ключ> AS <связанный_ключ>\nFROM <левая> l LEFT JOIN <правая> r ON <связь>\nORDER BY l.<ключ>,r.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,p.id AS product_id FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id ORDER BY s.id,p.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    }
+  },
+  "sql-061": {
+    "sqlite": {
+      "syntax": "SELECT <поля> FROM <сохраняемая> l\nLEFT JOIN <факты> r ON <связь> AND <требование_к_факту>\nORDER BY l.<ключ>,r.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,p.id AS product_id FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id AND p.available=1 ORDER BY s.id,p.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля> FROM <сохраняемая> l\nLEFT JOIN <факты> r ON <связь> AND <требование_к_факту>\nORDER BY l.<ключ>,r.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,p.id AS product_id FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id AND p.available=1 ORDER BY s.id,p.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля> FROM <сохраняемая> l\nLEFT JOIN <факты> r ON <связь> AND <требование_к_факту>\nORDER BY l.<ключ>,r.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,p.id AS product_id FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id AND p.available=1 ORDER BY s.id,p.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля> FROM <сохраняемая> l\nLEFT JOIN <факты> r ON <связь> AND <требование_к_факту>\nORDER BY l.<ключ>,r.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,p.id AS product_id FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id AND p.available=1 ORDER BY s.id,p.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    }
+  },
+  "sql-062": {
+    "sqlite": {
+      "syntax": "SELECT p.<ключ>,f.<ключ>\nFROM <объекты> p LEFT JOIN <факты> f ON f.<ссылка>=p.<ключ>\nORDER BY p.<ключ>,f.<ключ>;",
+      "example": "SELECT p.id AS product_id,m.id AS move_id FROM products p LEFT JOIN moves m ON m.product_id=p.id ORDER BY p.id,m.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT p.<ключ>,f.<ключ>\nFROM <объекты> p LEFT JOIN <факты> f ON f.<ссылка>=p.<ключ>\nORDER BY p.<ключ>,f.<ключ>;",
+      "example": "SELECT p.id AS product_id,m.id AS move_id FROM products p LEFT JOIN moves m ON m.product_id=p.id ORDER BY p.id,m.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "mysql": {
+      "syntax": "SELECT p.<ключ>,f.<ключ>\nFROM <объекты> p LEFT JOIN <факты> f ON f.<ссылка>=p.<ключ>\nORDER BY p.<ключ>,f.<ключ>;",
+      "example": "SELECT p.id AS product_id,m.id AS move_id FROM products p LEFT JOIN moves m ON m.product_id=p.id ORDER BY p.id,m.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "tsql": {
+      "syntax": "SELECT p.<ключ>,f.<ключ>\nFROM <объекты> p LEFT JOIN <факты> f ON f.<ссылка>=p.<ключ>\nORDER BY p.<ключ>,f.<ключ>;",
+      "example": "SELECT p.id AS product_id,m.id AS move_id FROM products p LEFT JOIN moves m ON m.product_id=p.id ORDER BY p.id,m.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    }
+  },
+  "sql-068": {
+    "sqlite": {
+      "syntax": "SELECT <поле> AS <общее_имя> FROM <источник_1>\nUNION [ALL]\nSELECT <совместимое_поле> FROM <источник_2>\nORDER BY <общее_имя>;",
+      "example": "SELECT shelf_id AS id FROM products WHERE shelf_id IS NOT NULL UNION SELECT id FROM shelves ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поле> AS <общее_имя> FROM <источник_1>\nUNION [ALL]\nSELECT <совместимое_поле> FROM <источник_2>\nORDER BY <общее_имя>;",
+      "example": "SELECT shelf_id AS id FROM products WHERE shelf_id IS NOT NULL UNION SELECT id FROM shelves ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поле> AS <общее_имя> FROM <источник_1>\nUNION [ALL]\nSELECT <совместимое_поле> FROM <источник_2>\nORDER BY <общее_имя>;",
+      "example": "SELECT shelf_id AS id FROM products WHERE shelf_id IS NOT NULL UNION SELECT id FROM shelves ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поле> AS <общее_имя> FROM <источник_1>\nUNION [ALL]\nSELECT <совместимое_поле> FROM <источник_2>\nORDER BY <общее_имя>;",
+      "example": "SELECT shelf_id AS id FROM products WHERE shelf_id IS NOT NULL UNION SELECT id FROM shelves ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-074": {
+    "sqlite": {
+      "syntax": "SELECT COUNT(*) AS <строки>, COUNT(<поле>) AS <известные>\nFROM <источник>\n[WHERE <фильтр>];",
+      "example": "SELECT COUNT(*) AS rows_count,COUNT(price) AS known_count,COUNT(DISTINCT price) AS price_count FROM products;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT COUNT(*) AS <строки>, COUNT(<поле>) AS <известные>\nFROM <источник>\n[WHERE <фильтр>];",
+      "example": "SELECT COUNT(*) AS rows_count,COUNT(price) AS known_count,COUNT(DISTINCT price) AS price_count FROM products;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    },
+    "mysql": {
+      "syntax": "SELECT COUNT(*) AS <строки>, COUNT(<поле>) AS <известные>\nFROM <источник>\n[WHERE <фильтр>];",
+      "example": "SELECT COUNT(*) AS rows_count,COUNT(price) AS known_count,COUNT(DISTINCT price) AS price_count FROM products;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    },
+    "tsql": {
+      "syntax": "SELECT COUNT(*) AS <строки>, COUNT(<поле>) AS <известные>\nFROM <источник>\n[WHERE <фильтр>];",
+      "example": "SELECT COUNT(*) AS rows_count,COUNT(price) AS known_count,COUNT(DISTINCT price) AS price_count FROM products;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    }
+  },
+  "sql-076": {
+    "sqlite": {
+      "syntax": "SELECT <ключ_группы>, COUNT(*) AS <число>, SUM(<поле>) AS <сумма>\nFROM <источник>\nGROUP BY <ключ_группы>\nORDER BY <ключ_группы>;",
+      "example": "SELECT shelf_id,COUNT(*) AS n,SUM(price) AS total,AVG(price) AS average FROM products GROUP BY shelf_id ORDER BY shelf_id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <ключ_группы>, COUNT(*) AS <число>, SUM(<поле>) AS <сумма>\nFROM <источник>\nGROUP BY <ключ_группы>\nORDER BY <ключ_группы>;",
+      "example": "UPDATE products\nSET price = price * 1.05\nWHERE available = 1 AND shelf_id = 2;\nSELECT id, price FROM products ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    },
+    "mysql": {
+      "syntax": "SELECT <ключ_группы>, COUNT(*) AS <число>, SUM(<поле>) AS <сумма>\nFROM <источник>\nGROUP BY <ключ_группы>\nORDER BY <ключ_группы>;",
+      "example": "SELECT shelf_id,COUNT(*) AS n,SUM(price) AS total,AVG(price) AS average FROM products GROUP BY shelf_id ORDER BY shelf_id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    },
+    "tsql": {
+      "syntax": "SELECT <ключ_группы>, COUNT(*) AS <число>, SUM(<поле>) AS <сумма>\nFROM <источник>\nGROUP BY <ключ_группы>\nORDER BY <ключ_группы>;",
+      "example": "SELECT shelf_id,COUNT(*) AS n,SUM(price) AS total,AVG(price) AS average FROM products GROUP BY shelf_id ORDER BY shelf_id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    }
+  },
+  "sql-082": {
+    "sqlite": {
+      "syntax": "SELECT d.<ключ>,COUNT(DISTINCT p.<ключ>) AS <объекты>,COUNT(f.<ключ>) AS <факты>\nFROM <справочник> d LEFT JOIN <объекты> p ON <связь>\nLEFT JOIN <факты> f ON <связь>\nGROUP BY d.<ключ> ORDER BY d.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,COUNT(DISTINCT p.id) AS products_count,COUNT(m.id) AS moves_count FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id LEFT JOIN moves m ON m.product_id=p.id GROUP BY s.id ORDER BY s.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT d.<ключ>,COUNT(DISTINCT p.<ключ>) AS <объекты>,COUNT(f.<ключ>) AS <факты>\nFROM <справочник> d LEFT JOIN <объекты> p ON <связь>\nLEFT JOIN <факты> f ON <связь>\nGROUP BY d.<ключ> ORDER BY d.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,COUNT(DISTINCT p.id) AS products_count,COUNT(m.id) AS moves_count FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id LEFT JOIN moves m ON m.product_id=p.id GROUP BY s.id ORDER BY s.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "mysql": {
+      "syntax": "SELECT d.<ключ>,COUNT(DISTINCT p.<ключ>) AS <объекты>,COUNT(f.<ключ>) AS <факты>\nFROM <справочник> d LEFT JOIN <объекты> p ON <связь>\nLEFT JOIN <факты> f ON <связь>\nGROUP BY d.<ключ> ORDER BY d.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,COUNT(DISTINCT p.id) AS products_count,COUNT(m.id) AS moves_count FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id LEFT JOIN moves m ON m.product_id=p.id GROUP BY s.id ORDER BY s.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    },
+    "tsql": {
+      "syntax": "SELECT d.<ключ>,COUNT(DISTINCT p.<ключ>) AS <объекты>,COUNT(f.<ключ>) AS <факты>\nFROM <справочник> d LEFT JOIN <объекты> p ON <связь>\nLEFT JOIN <факты> f ON <связь>\nGROUP BY d.<ключ> ORDER BY d.<ключ>;",
+      "example": "SELECT s.id AS shelf_id,COUNT(DISTINCT p.id) AS products_count,COUNT(m.id) AS moves_count FROM shelves s LEFT JOIN products p ON p.shelf_id=s.id LEFT JOIN moves m ON m.product_id=p.id GROUP BY s.id ORDER BY s.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Кардинальность определяется реальными ключами и условием связи; наличие JOIN само по себе не гарантирует одну строку на объект."
+    }
+  },
+  "sql-083": {
+    "sqlite": {
+      "syntax": "SELECT <ключ>,SUM(<поле>) AS <итог>\nFROM <источник> WHERE <условие_строки>\nGROUP BY <ключ> HAVING SUM(<поле>) >= <порог>\nORDER BY <ключ>;",
+      "example": "SELECT shelf_id,SUM(price) AS total FROM products WHERE price IS NOT NULL GROUP BY shelf_id HAVING SUM(price)>=250 ORDER BY shelf_id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <ключ>,SUM(<поле>) AS <итог>\nFROM <источник> WHERE <условие_строки>\nGROUP BY <ключ> HAVING SUM(<поле>) >= <порог>\nORDER BY <ключ>;",
+      "example": "SELECT shelf_id,SUM(price) AS total FROM products WHERE price IS NOT NULL GROUP BY shelf_id HAVING SUM(price)>=250 ORDER BY shelf_id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <ключ>,SUM(<поле>) AS <итог>\nFROM <источник> WHERE <условие_строки>\nGROUP BY <ключ> HAVING SUM(<поле>) >= <порог>\nORDER BY <ключ>;",
+      "example": "SELECT shelf_id,SUM(price) AS total FROM products WHERE price IS NOT NULL GROUP BY shelf_id HAVING SUM(price)>=250 ORDER BY shelf_id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <ключ>,SUM(<поле>) AS <итог>\nFROM <источник> WHERE <условие_строки>\nGROUP BY <ключ> HAVING SUM(<поле>) >= <порог>\nORDER BY <ключ>;",
+      "example": "SELECT shelf_id,SUM(price) AS total FROM products WHERE price IS NOT NULL GROUP BY shelf_id HAVING SUM(price)>=250 ORDER BY shelf_id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-090": {
+    "sqlite": {
+      "syntax": "SELECT <ключ>,CASE\n WHEN <частный_случай> THEN '<категория>'\n WHEN <другое_условие> THEN '<категория>'\n ELSE '<остаток>' END AS <имя> FROM <таблица>;",
+      "example": "SELECT id,CASE WHEN price IS NULL THEN 'unknown' WHEN price<250 THEN 'affordable' ELSE 'premium' END AS tier FROM products ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <ключ>,CASE\n WHEN <частный_случай> THEN '<категория>'\n WHEN <другое_условие> THEN '<категория>'\n ELSE '<остаток>' END AS <имя> FROM <таблица>;",
+      "example": "SELECT id,CASE WHEN price IS NULL THEN 'unknown' WHEN price<250 THEN 'affordable' ELSE 'premium' END AS tier FROM products ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <ключ>,CASE\n WHEN <частный_случай> THEN '<категория>'\n WHEN <другое_условие> THEN '<категория>'\n ELSE '<остаток>' END AS <имя> FROM <таблица>;",
+      "example": "SELECT id,CASE WHEN price IS NULL THEN 'unknown' WHEN price<250 THEN 'affordable' ELSE 'premium' END AS tier FROM products ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <ключ>,CASE\n WHEN <частный_случай> THEN '<категория>'\n WHEN <другое_условие> THEN '<категория>'\n ELSE '<остаток>' END AS <имя> FROM <таблица>;",
+      "example": "SELECT id,CASE WHEN price IS NULL THEN 'unknown' WHEN price<250 THEN 'affordable' ELSE 'premium' END AS tier FROM products ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-094": {
+    "sqlite": {
+      "syntax": "SELECT COALESCE(<поле>,<запасное>) AS <имя>,\n <числитель>*1.0/NULLIF(<знаменатель>,0) AS <отношение>\nFROM <таблица>;",
+      "example": "SELECT id,COALESCE(a,0) AS shown_a,a*1.0/NULLIF(b,0) AS ratio FROM raw_values ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT COALESCE(<поле>,<запасное>) AS <имя>,\n <числитель>*1.0/NULLIF(<знаменатель>,0) AS <отношение>\nFROM <таблица>;",
+      "example": "SELECT id,COALESCE(a,0) AS shown_a,a*1.0/NULLIF(b,0) AS ratio FROM raw_values ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT COALESCE(<поле>,<запасное>) AS <имя>,\n <числитель>*1.0/NULLIF(<знаменатель>,0) AS <отношение>\nFROM <таблица>;",
+      "example": "SELECT id,COALESCE(a,0) AS shown_a,a*1.0/NULLIF(b,0) AS ratio FROM raw_values ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT COALESCE(<поле>,<запасное>) AS <имя>,\n <числитель>*1.0/NULLIF(<знаменатель>,0) AS <отношение>\nFROM <таблица>;",
+      "example": "SELECT id,COALESCE(a,0) AS shown_a,a*1.0/NULLIF(b,0) AS ratio FROM raw_values ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-098": {
+    "sqlite": {
+      "syntax": "SELECT <ключ>,UPPER(TRIM(<текст>)) AS <имя>,\n SUBSTR(<текст>,<начало>,<длина>) AS <фрагмент> FROM <таблица>;",
+      "example": "SELECT id,UPPER(TRIM(label)) AS cleaned,LENGTH(TRIM(label)) AS n FROM raw_labels ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <ключ>,UPPER(TRIM(<текст>)) AS <имя>,\n SUBSTR(<текст>,<начало>,<длина>) AS <фрагмент> FROM <таблица>;",
+      "example": "SELECT id,UPPER(TRIM(label)) AS cleaned,LENGTH(TRIM(label)) AS n FROM raw_labels ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. LENGTH считает символы текста; правила регистра зависят от локали/сопоставления."
+    },
+    "mysql": {
+      "syntax": "SELECT UPPER(TRIM(<текст>)),CHAR_LENGTH(<текст>),SUBSTRING(<текст>,<начало>,<длина>),CONCAT(<часть_1>,<часть_2>) FROM <таблица>;",
+      "example": "SELECT id,UPPER(TRIM(label)) AS cleaned,CHAR_LENGTH(TRIM(label)) AS n FROM raw_labels ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. LENGTH измеряет байты, CHAR_LENGTH — символы. CONCAT с NULL даёт NULL. || по умолчанию означает OR, а не склейку."
+    },
+    "tsql": {
+      "syntax": "SELECT UPPER(TRIM(<текст>)),LEN(<текст>),SUBSTRING(<текст>,<начало>,<длина>),CONCAT(<часть_1>,<часть_2>) FROM <таблица>;",
+      "example": "SELECT id,UPPER(TRIM(label)) AS cleaned,LEN(TRIM(label)) AS n FROM raw_labels ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. LEN исключает конечные пробелы, в отличие от SQLite LENGTH; здесь они заранее удалены TRIM. CONCAT трактует NULL как пустой текст. Поддержка Unicode зависит от типа и collation."
+    }
+  },
+  "sql-104": {
+    "sqlite": {
+      "syntax": "SELECT ROUND(CAST(<числитель> AS REAL)/<делитель>,2) AS <округлённое>,\n ABS(<поле>) AS <модуль>, CAST(<целое> AS REAL)/2 AS <доля>\nFROM <таблица>;",
+      "example": "SELECT id,ROUND(a/3.0,2) AS rounded,ABS(a) AS magnitude,CAST(b AS REAL)/2 AS half FROM raw_values ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT ROUND(CAST(<числитель> AS REAL)/<делитель>,2) AS <округлённое>,\n ABS(<поле>) AS <модуль>, CAST(<целое> AS REAL)/2 AS <доля>\nFROM <таблица>;",
+      "example": "SELECT id,ROUND(CAST(a AS numeric)/3,2) AS rounded,ABS(a) AS magnitude,CAST(b AS double precision)/2 AS half FROM raw_values ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Для ROUND с двумя аргументами PostgreSQL требуется numeric, а не double precision; REAL и DECIMAL имеют разные точность и диапазоны."
+    },
+    "mysql": {
+      "syntax": "SELECT ROUND(<числитель>/<вещественный_делитель>,2),ABS(<поле>),CAST(<целое> AS DECIMAL(20,6))/2 FROM <таблица>;",
+      "example": "SELECT id,ROUND(a/3.0,2) AS rounded,ABS(a) AS magnitude,CAST(b AS DECIMAL(20,6))/2 AS half FROM raw_values ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Для ROUND с двумя аргументами PostgreSQL требуется numeric, а не double precision; REAL и DECIMAL имеют разные точность и диапазоны."
+    },
+    "tsql": {
+      "syntax": "SELECT ROUND(<числитель>/<вещественный_делитель>,2),ABS(<поле>),CAST(<целое> AS DECIMAL(20,6))/2 FROM <таблица>;",
+      "example": "SELECT id,ROUND(CAST(a AS decimal(20,6))/3.0,2) AS rounded,ABS(a) AS magnitude,CAST(b AS decimal(20,6))/2 AS half FROM raw_values ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Для ROUND с двумя аргументами PostgreSQL требуется numeric, а не double precision; REAL и DECIMAL имеют разные точность и диапазоны."
+    }
+  },
+  "sql-001": {
+    "sqlite": {
+      "syntax": "SELECT <столбец_1>, <столбец_2>\nFROM <таблица>\nORDER BY <поле_сортировки> [ASC | DESC];",
+      "example": "SELECT title, price\nFROM products\nORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <столбец_1>, <столбец_2>\nFROM <таблица>\nORDER BY <поле_сортировки> [ASC | DESC];",
+      "example": "SELECT title, price\nFROM products\nORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <столбец_1>, <столбец_2>\nFROM <таблица>\nORDER BY <поле_сортировки> [ASC | DESC];",
+      "example": "SELECT title, price\nFROM products\nORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <столбец_1>, <столбец_2>\nFROM <таблица>\nORDER BY <поле_сортировки> [ASC | DESC];",
+      "example": "SELECT title, price\nFROM products\nORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-002": {
+    "sqlite": {
+      "syntax": "SELECT <поля>\nFROM <таблица>\nWHERE <условие_1> AND <условие_2>\nORDER BY <поле>;",
+      "example": "SELECT title, price\nFROM products\nWHERE available = 1 AND price < 250\nORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля>\nFROM <таблица>\nWHERE <условие_1> AND <условие_2>\nORDER BY <поле>;",
+      "example": "SELECT title, price\nFROM products\nWHERE available = 1 AND price < 250\nORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля>\nFROM <таблица>\nWHERE <условие_1> AND <условие_2>\nORDER BY <поле>;",
+      "example": "SELECT title, price\nFROM products\nWHERE available = 1 AND price < 250\nORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля>\nFROM <таблица>\nWHERE <условие_1> AND <условие_2>\nORDER BY <поле>;",
+      "example": "SELECT title, price\nFROM products\nWHERE available = 1 AND price < 250\nORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-003": {
+    "sqlite": {
+      "syntax": "SELECT <поля>\nFROM <таблица>\nWHERE <проверяемое_поле> IS NULL\nORDER BY <поле>; ",
+      "example": "SELECT id, title\nFROM products\nWHERE price IS NULL\nORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <поля>\nFROM <таблица>\nWHERE <проверяемое_поле> IS NULL\nORDER BY <поле>; ",
+      "example": "SELECT id, title\nFROM products\nWHERE price IS NULL\nORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT <поля>\nFROM <таблица>\nWHERE <проверяемое_поле> IS NULL\nORDER BY <поле>; ",
+      "example": "SELECT id, title\nFROM products\nWHERE price IS NULL\nORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT <поля>\nFROM <таблица>\nWHERE <проверяемое_поле> IS NULL\nORDER BY <поле>; ",
+      "example": "SELECT id, title\nFROM products\nWHERE price IS NULL\nORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-004": {
+    "sqlite": {
+      "syntax": "SELECT DISTINCT <поле>\nFROM <таблица>\nWHERE <поле> IS NOT NULL\nORDER BY <поле> DESC\nLIMIT <количество>;",
+      "example": "SELECT DISTINCT price\nFROM products\nWHERE price IS NOT NULL\nORDER BY price DESC\nLIMIT 2;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT DISTINCT <поле>\nFROM <таблица>\nWHERE <поле> IS NOT NULL\nORDER BY <поле> DESC\nLIMIT <количество>;",
+      "example": "SELECT DISTINCT price\nFROM products\nWHERE price IS NOT NULL\nORDER BY price DESC\nLIMIT 2;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT DISTINCT <поле>\nFROM <таблица>\nWHERE <поле> IS NOT NULL\nORDER BY <поле> DESC\nLIMIT <количество>;",
+      "example": "SELECT DISTINCT price\nFROM products\nWHERE price IS NOT NULL\nORDER BY price DESC\nLIMIT 2;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT TOP (<число>) <поля> FROM <таблица>\n[WHERE <условие>] ORDER BY <ключи>;",
+      "example": "SELECT DISTINCT TOP (2) price FROM products WHERE price IS NOT NULL ORDER BY price DESC;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-005": {
+    "sqlite": {
+      "syntax": "SELECT l.<поле>, r.<поле> AS <имя_результата>\nFROM <левая_таблица> l\nLEFT JOIN <правая_таблица> r ON l.<внешний_ключ> = r.<первичный_ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT p.title, s.name AS shelf\nFROM products p\nLEFT JOIN shelves s ON p.shelf_id = s.id\nORDER BY p.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT l.<поле>, r.<поле> AS <имя_результата>\nFROM <левая_таблица> l\nLEFT JOIN <правая_таблица> r ON l.<внешний_ключ> = r.<первичный_ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT p.title, s.name AS shelf\nFROM products p\nLEFT JOIN shelves s ON p.shelf_id = s.id\nORDER BY p.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT l.<поле>, r.<поле> AS <имя_результата>\nFROM <левая_таблица> l\nLEFT JOIN <правая_таблица> r ON l.<внешний_ключ> = r.<первичный_ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT p.title, s.name AS shelf\nFROM products p\nLEFT JOIN shelves s ON p.shelf_id = s.id\nORDER BY p.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT l.<поле>, r.<поле> AS <имя_результата>\nFROM <левая_таблица> l\nLEFT JOIN <правая_таблица> r ON l.<внешний_ключ> = r.<первичный_ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT p.title, s.name AS shelf\nFROM products p\nLEFT JOIN shelves s ON p.shelf_id = s.id\nORDER BY p.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-006": {
+    "sqlite": {
+      "syntax": "SELECT l.<ключ>, COUNT(r.<непустой_ключ>) AS <количество>\nFROM <родитель> l\nLEFT JOIN <дочерняя_таблица> r ON r.<внешний_ключ> = l.<ключ>\nGROUP BY l.<ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT s.id AS shelf_id, COUNT(p.id) AS product_count\nFROM shelves s LEFT JOIN products p ON p.shelf_id = s.id\nGROUP BY s.id\nORDER BY s.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT l.<ключ>, COUNT(r.<непустой_ключ>) AS <количество>\nFROM <родитель> l\nLEFT JOIN <дочерняя_таблица> r ON r.<внешний_ключ> = l.<ключ>\nGROUP BY l.<ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT s.id AS shelf_id, COUNT(p.id) AS product_count\nFROM shelves s LEFT JOIN products p ON p.shelf_id = s.id\nGROUP BY s.id\nORDER BY s.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT l.<ключ>, COUNT(r.<непустой_ключ>) AS <количество>\nFROM <родитель> l\nLEFT JOIN <дочерняя_таблица> r ON r.<внешний_ключ> = l.<ключ>\nGROUP BY l.<ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT s.id AS shelf_id, COUNT(p.id) AS product_count\nFROM shelves s LEFT JOIN products p ON p.shelf_id = s.id\nGROUP BY s.id\nORDER BY s.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT l.<ключ>, COUNT(r.<непустой_ключ>) AS <количество>\nFROM <родитель> l\nLEFT JOIN <дочерняя_таблица> r ON r.<внешний_ключ> = l.<ключ>\nGROUP BY l.<ключ>\nORDER BY l.<ключ>;",
+      "example": "SELECT s.id AS shelf_id, COUNT(p.id) AS product_count\nFROM shelves s LEFT JOIN products p ON p.shelf_id = s.id\nGROUP BY s.id\nORDER BY s.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-007": {
+    "sqlite": {
+      "syntax": "SELECT <ключ_группы>, AVG(<число>) AS <среднее>\nFROM <таблица>\nWHERE <условия_для_строк>\nGROUP BY <ключ_группы>\nHAVING AVG(<число>) >= <порог>\nORDER BY <ключ_группы>;",
+      "example": "SELECT shelf_id, AVG(price) AS mean_price\nFROM products\nWHERE available = 1 AND shelf_id IS NOT NULL\nGROUP BY shelf_id\nHAVING AVG(price) >= 250\nORDER BY shelf_id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT <ключ_группы>, AVG(<число>) AS <среднее>\nFROM <таблица>\nWHERE <условия_для_строк>\nGROUP BY <ключ_группы>\nHAVING AVG(<число>) >= <порог>\nORDER BY <ключ_группы>;",
+      "example": "SELECT shelf_id, AVG(price) AS mean_price\nFROM products\nWHERE available = 1 AND shelf_id IS NOT NULL\nGROUP BY shelf_id\nHAVING AVG(price) >= 250\nORDER BY shelf_id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    },
+    "mysql": {
+      "syntax": "SELECT <ключ_группы>, AVG(<число>) AS <среднее>\nFROM <таблица>\nWHERE <условия_для_строк>\nGROUP BY <ключ_группы>\nHAVING AVG(<число>) >= <порог>\nORDER BY <ключ_группы>;",
+      "example": "SELECT shelf_id, AVG(price) AS mean_price\nFROM products\nWHERE available = 1 AND shelf_id IS NOT NULL\nGROUP BY shelf_id\nHAVING AVG(price) >= 250\nORDER BY shelf_id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    },
+    "tsql": {
+      "syntax": "SELECT <ключ_группы>, AVG(<число>) AS <среднее>\nFROM <таблица>\nWHERE <условия_для_строк>\nGROUP BY <ключ_группы>\nHAVING AVG(<число>) >= <порог>\nORDER BY <ключ_группы>;",
+      "example": "SELECT shelf_id, AVG(price) AS mean_price\nFROM products\nWHERE available = 1 AND shelf_id IS NOT NULL\nGROUP BY shelf_id\nHAVING AVG(price) >= 250\nORDER BY shelf_id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Среднее целых в T-SQL может иметь целочисленный тип; для дроби приводите вход к decimal/float. Набор типов и допустимость полей вне GROUP BY различаются."
+    }
+  },
+  "sql-008": {
+    "sqlite": {
+      "syntax": "SELECT <id>,\n       (julianday(<конец>) - julianday(<начало>)) * 24 AS <часы>\nFROM <таблица_интервалов>\nORDER BY <id>;",
+      "example": "SELECT id, ROUND((julianday(ended_at) - julianday(started_at)) * 24, 4) AS duration\nFROM moves\nORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT EXTRACT(EPOCH FROM (<конец>::timestamp-<начало>::timestamp))/3600 AS <часы>;",
+      "example": "SELECT id,ROUND(EXTRACT(EPOCH FROM (ended_at::timestamp-started_at::timestamp))/3600,4) AS duration FROM moves ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST. Поля должны быть временными значениями соответствующего движка. Часовые пояса не угадываются. Разность в микросекундах сохраняет дробные часы; DATEDIFF(HOUR) в T-SQL считает пересечённые границы часа, а не точную длительность."
+    },
+    "mysql": {
+      "syntax": "SELECT TIMESTAMPDIFF(MICROSECOND,<начало>,<конец>)/3600000000.0 AS <часы>;",
+      "example": "SELECT id,ROUND(TIMESTAMPDIFF(MICROSECOND,started_at,ended_at)/3600000000.0,4) AS duration FROM moves ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований. Поля должны быть временными значениями соответствующего движка. Часовые пояса не угадываются. Разность в микросекундах сохраняет дробные часы; DATEDIFF(HOUR) в T-SQL считает пересечённые границы часа, а не точную длительность."
+    },
+    "tsql": {
+      "syntax": "SELECT DATEDIFF_BIG(MICROSECOND,<начало>,<конец>)/3600000000.0 AS <часы>;",
+      "example": "SELECT id,ROUND(DATEDIFF_BIG(MICROSECOND,started_at,ended_at)/3600000000.0,4) AS duration FROM moves ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается. Поля должны быть временными значениями соответствующего движка. Часовые пояса не угадываются. Разность в микросекундах сохраняет дробные часы; DATEDIFF(HOUR) в T-SQL считает пересечённые границы часа, а не точную длительность."
+    }
+  },
+  "sql-009": {
+    "sqlite": {
+      "syntax": "SELECT p.<ключ>, MAX(e.<метка>) AS <последнее_событие>\nFROM <объекты> p\nLEFT JOIN <события> e ON e.<внешний_ключ> = p.<ключ>\nGROUP BY p.<ключ>\nORDER BY p.<ключ>;",
+      "example": "SELECT p.id, MAX(m.started_at) AS last_move\nFROM products p LEFT JOIN moves m ON m.product_id = p.id\nGROUP BY p.id\nORDER BY p.id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "SELECT p.<ключ>, MAX(e.<метка>) AS <последнее_событие>\nFROM <объекты> p\nLEFT JOIN <события> e ON e.<внешний_ключ> = p.<ключ>\nGROUP BY p.<ключ>\nORDER BY p.<ключ>;",
+      "example": "SELECT p.id, MAX(m.started_at) AS last_move\nFROM products p LEFT JOIN moves m ON m.product_id = p.id\nGROUP BY p.id\nORDER BY p.id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "SELECT p.<ключ>, MAX(e.<метка>) AS <последнее_событие>\nFROM <объекты> p\nLEFT JOIN <события> e ON e.<внешний_ключ> = p.<ключ>\nGROUP BY p.<ключ>\nORDER BY p.<ключ>;",
+      "example": "SELECT p.id, MAX(m.started_at) AS last_move\nFROM products p LEFT JOIN moves m ON m.product_id = p.id\nGROUP BY p.id\nORDER BY p.id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "SELECT p.<ключ>, MAX(e.<метка>) AS <последнее_событие>\nFROM <объекты> p\nLEFT JOIN <события> e ON e.<внешний_ключ> = p.<ключ>\nGROUP BY p.<ключ>\nORDER BY p.<ключ>;",
+      "example": "SELECT p.id, MAX(m.started_at) AS last_move\nFROM products p LEFT JOIN moves m ON m.product_id = p.id\nGROUP BY p.id\nORDER BY p.id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  },
+  "sql-010": {
+    "sqlite": {
+      "syntax": "-- Сначала изучите строки тем же фильтром:\nSELECT <поля> FROM <таблица> WHERE <фильтр>;\n-- Изменение:\nUPDATE <таблица>\nSET <поле> = <выражение_с_прежним_значением>\nWHERE <фильтр>;",
+      "example": "UPDATE products\nSET price = price * 1.05\nWHERE available = 1 AND shelf_id = 2;\nSELECT id, price FROM products ORDER BY id;",
+      "behavior": "В NULL этот пример проверен на SQLite/SQL.js и локальном sqlite3. Это единственный подключённый SQL-движок."
+    },
+    "postgres": {
+      "syntax": "-- Сначала изучите строки тем же фильтром:\nSELECT <поля> FROM <таблица> WHERE <фильтр>;\n-- Изменение:\nUPDATE <таблица>\nSET <поле> = <выражение_с_прежним_значением>\nWHERE <фильтр>;",
+      "example": "UPDATE products\nSET price = price * 1.05\nWHERE available = 1 AND shelf_id = 2;\nSELECT id, price FROM products ORDER BY id;",
+      "behavior": "PostgreSQL: типы аргументов проверяются строже; при ASC NULL обычно идёт последним, при DESC первым. Для нужного порядка задавайте NULLS FIRST/LAST."
+    },
+    "mysql": {
+      "syntax": "-- Сначала изучите строки тем же фильтром:\nSELECT <поля> FROM <таблица> WHERE <фильтр>;\n-- Изменение:\nUPDATE <таблица>\nSET <поле> = <выражение_с_прежним_значением>\nWHERE <фильтр>;",
+      "example": "UPDATE products\nSET price = price * 1.05\nWHERE available = 1 AND shelf_id = 2;\nSELECT id, price FROM products ORDER BY id;",
+      "behavior": "MySQL 8.4: LIKE и сравнение строк зависят от collation; / даёт дробный результат, DIV выполняет целочисленное деление. SQL mode влияет на допустимость и обработку преобразований."
+    },
+    "tsql": {
+      "syntax": "-- Сначала изучите строки тем же фильтром:\nSELECT <поля> FROM <таблица> WHERE <фильтр>;\n-- Изменение:\nUPDATE <таблица>\nSET <поле> = <выражение_с_прежним_значением>\nWHERE <фильтр>;",
+      "example": "UPDATE products\nSET price = price * 1.05\nWHERE available = 1 AND shelf_id = 2;\nSELECT id, price FROM products ORDER BY id;",
+      "behavior": "SQL Server 2017+: логический предикат не сортируется напрямую как число — используйте CASE. ASC ставит NULL первым. Для строковых правил учитывайте collation; LIMIT здесь не поддерживается."
+    }
+  }
+}

@@ -1,11 +1,13 @@
 import { exampleTables, guides } from '../../content/sql/guides';
+import {lessonMetadata} from '../../content/sql/pedagogy';
+import {DialectSyntax} from './DialectSyntax';
 import { ResultTable } from './ResultTable';
 export function TheoryGuide({id,reference=false}:{id:string;reference?:boolean}) {
-  const guide=guides[id],tables=guide.tables??exampleTables;
+  const guide=guides[id],meta=lessonMetadata(id),tables=guide.tables??exampleTables;
   return <div className="theory-guide">
     <details open><summary>Как это работает · синтаксис и порядок</summary>{reference&&<p>{guide.overview}</p>}
       <details open={reference}><summary>Назначение каждой конструкции</summary><dl>{guide.commands.map(item=><div key={item.term}><dt><code>{item.term}</code></dt><dd>{item.meaning}</dd></div>)}</dl></details>
-      <h3>Общая конструкция</h3><pre>{guide.template}</pre><p>{guide.writingOrder}</p>
+      <h3>Обязательные элементы</h3><p>{meta.required}</p><h3>Необязательные элементы</h3><p>{meta.optional}</p><DialectSyntax id={id}/><p>{guide.writingOrder}</p>
       <h3>Как рассуждает база</h3><p>{guide.processingOrder}</p>
       {guide.contrasts&&<><h3>Похожие конструкции: в чём разница</h3><ul>{guide.contrasts.map(s=><li key={s}>{s}</li>)}</ul></>}
     </details>
