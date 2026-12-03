@@ -45,9 +45,9 @@ export async function mergeWorkspaces(base:Workspace,local:Workspace,remote:Work
     for(const id of new Set([...Object.keys(local.state.sandboxes??{}),...Object.keys(remote.state.sandboxes??{})])){
       const l=local.state.sandboxes?.[id],r=remote.state.sandboxes?.[id],b=base.state.sandboxes?.[id];
       if(!l||!r){state.sandboxes[id]=structuredClone((l??r)!);continue;}
-      const name=choose(b?.name,l.name,r.name),code=choose(b?.code,l.code,r.code);let conflict=name.conflict||code.conflict;
+      const name=choose(b?.name,l.name,r.name),code=choose(b?.code,l.code,r.code);const python=choose(b?.pythonCode,l.pythonCode,r.pythonCode);let conflict=name.conflict||code.conflict||python.conflict;
       const queries:typeof l.queries={};for(const key of new Set([...Object.keys(l.queries),...Object.keys(r.queries)])){const q=choose(b?.queries[key],l.queries[key],r.queries[key]);queries[key]=structuredClone(q.value);conflict ||= q.conflict;}
-      state.sandboxes[id]={name:name.value,code:code.value,queries};
+      state.sandboxes[id]={name:name.value,code:code.value,queries,...(python.value!==undefined?{pythonCode:python.value}:{})};
       if(conflict)for(const source of [local,remote]){const box=source.state.sandboxes![id],value=emptyState();value.sandboxes={[id]:structuredClone(box)};value.selectedSandbox=id;const databases=Object.fromEntries(Object.entries(source.state.databases??{}).filter(([,db])=>db.assignmentId===id));if(Object.keys(databases).length)value.databases=databases;const head=source.state.databaseHeads?.[id];if(head)value.databaseHeads={[id]:head};const hash=await digest(stable(value));copies.set('sandbox-'+hash,{id:'sandbox-'+hash,createdAt:new Date().toISOString(),reason:'GitHub: конфликт SQL-пространства. Обе версии сохранены.',value});}
     }
     const selected=choose(base.state.selectedSandbox,local.state.selectedSandbox,remote.state.selectedSandbox).value;

@@ -72,7 +72,15 @@ def run_request(request):
                         value = namespace[call["name"]](*copy.deepcopy(call["args"]))
                         result["call"] = public_value(value)
                         result["callType"] = type(value).__name__
+                os.chdir(directory)
                 close_connections()
+                if case.get("databaseChecks"):
+                    reader = original_connect("file:data.sqlite?mode=ro", uri=True)
+                    try:
+                        reader.execute("PRAGMA query_only=ON")
+                        result["databaseChecks"] = [public_value(reader.execute(check["sql"]).fetchall()) for check in case["databaseChecks"]]
+                    finally:
+                        reader.close()
                 for name in case.get("expectedFiles", {}):
                     p = pathlib.Path(name)
                     if p.is_absolute() or ".." in p.parts or p.is_symlink():

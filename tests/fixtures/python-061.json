@@ -1,0 +1,1539 @@
+[
+  {
+    "title": "Карточка проекта",
+    "description": "Создайте переменные project со строкой NULL, lessons с целым числом 3 и active со значением True. Напечатайте только project.",
+    "starter": "# Создайте три переменные, затем вызовите print\n",
+    "solution": "project = \"NULL\"\nlessons = 3\nactive = True\nprint(project)",
+    "alternative": "project, lessons, active = 'NULL', 3, True\nprint(project)",
+    "wrong": "project=\"NULL\"\nlessons=\"3\"\nactive=True\nprint(project)",
+    "cases": [
+      {
+        "checks": [
+          {
+            "name": "project",
+            "expected": "NULL",
+            "type": "str"
+          },
+          {
+            "name": "lessons",
+            "expected": 3,
+            "type": "int"
+          },
+          {
+            "name": "active",
+            "expected": true,
+            "type": "bool"
+          }
+        ],
+        "stdout": "NULL\n"
+      }
+    ],
+    "hints": [
+      "Нужны три имени: project, lessons, active.",
+      "NULL — текст, 3 — число, True — логическое значение.",
+      "Присваивание записывают как имя = значение; кавычки нужны только тексту.",
+      "print должен получить project, без дополнительных подписей."
+    ],
+    "explanation": "Типы проверяются отдельно: строка \"3\" не заменяет целое 3.",
+    "id": "py-001",
+    "version": 1,
+    "topic": "variables",
+    "kind": "guided"
+  },
+  {
+    "title": "Число, ставшее строкой",
+    "description": "Исправьте тип count: он должен быть int со значением 7. Затем создайте next_count со значением count + 1. Печатать не требуется.",
+    "starter": "count = \"7\"\nnext_count = count + 1",
+    "solution": "count = 7\nnext_count = count + 1",
+    "alternative": "count = int(\"7\")\nnext_count = count + 1",
+    "wrong": "count = \"7\"\nnext_count = count + \"1\"",
+    "cases": [
+      {
+        "checks": [
+          {
+            "name": "count",
+            "expected": 7,
+            "type": "int"
+          },
+          {
+            "name": "next_count",
+            "expected": 8,
+            "type": "int"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Ошибка возникает при сложении текста с числом.",
+      "Проверьте, почему 7 заключена в кавычки.",
+      "Можно записать целое без кавычек или применить int к числовому тексту.",
+      "next_count должен получиться арифметическим сложением, а не склейкой символов."
+    ],
+    "explanation": "Число 7 плюс 1 даёт 8. Строки \"7\" и \"1\" соединяются в \"71\".",
+    "id": "py-002",
+    "version": 1,
+    "topic": "variables",
+    "kind": "repair"
+  },
+  {
+    "title": "Параметры станции",
+    "description": "Самостоятельно создайте city со строкой Тула, temperature с числом -4 и online со значением False. Вывод не требуется.",
+    "starter": "",
+    "solution": "city = \"Тула\"\ntemperature = -4\nonline = False",
+    "alternative": "city, temperature, online = 'Тула', -4, False",
+    "wrong": "city=\"Тула\"\ntemperature=\"-4\"\nonline=\"False\"",
+    "cases": [
+      {
+        "checks": [
+          {
+            "name": "city",
+            "expected": "Тула",
+            "type": "str"
+          },
+          {
+            "name": "temperature",
+            "expected": -4,
+            "type": "int"
+          },
+          {
+            "name": "online",
+            "expected": false,
+            "type": "bool"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Сопоставьте каждое имя и значение из условия.",
+      "Город — текст, температура — отрицательное целое.",
+      "False пишется с заглавной буквы и без кавычек.",
+      "Проверьте регистр имён city, temperature и online."
+    ],
+    "explanation": "Значения имеют три разных типа; кавычки превратили бы всё в текст.",
+    "id": "py-003",
+    "version": 1,
+    "topic": "variables",
+    "kind": "independent"
+  },
+  {
+    "title": "Стоимость партии",
+    "description": "В окружении заданы price и quantity. Вычислите total как цену всей партии. Не переопределяйте исходные переменные.",
+    "starter": "# price и quantity уже заданы\ntotal = ",
+    "solution": "total = price * quantity",
+    "alternative": "total = quantity * price",
+    "wrong": "total = price + quantity",
+    "cases": [
+      {
+        "context": {
+          "price": 12,
+          "quantity": 3
+        },
+        "checks": [
+          {
+            "name": "total",
+            "expected": 36
+          }
+        ]
+      },
+      {
+        "context": {
+          "price": 0,
+          "quantity": 8
+        },
+        "checks": [
+          {
+            "name": "total",
+            "expected": 0
+          }
+        ]
+      },
+      {
+        "context": {
+          "price": 2.5,
+          "quantity": 4
+        },
+        "checks": [
+          {
+            "name": "total",
+            "expected": 10
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Цена относится к одной единице, quantity — число единиц.",
+      "Нужно повторить цену quantity раз.",
+      "За повторяющееся сложение отвечает оператор умножения.",
+      "Сохраните произведение двух исходных имён в total."
+    ],
+    "explanation": "Умножение работает и при нуле, и при дробной цене.",
+    "id": "py-004",
+    "version": 1,
+    "topic": "arithmetic",
+    "kind": "guided"
+  },
+  {
+    "title": "Ошибочное среднее",
+    "description": "Заданы a и b. Исправьте формулу average: нужно среднее арифметическое обоих чисел.",
+    "starter": "average = a + b / 2",
+    "solution": "average = (a + b) / 2",
+    "alternative": "average = a / 2 + b / 2",
+    "wrong": "average = a + b / 2",
+    "cases": [
+      {
+        "context": {
+          "a": 4,
+          "b": 8
+        },
+        "checks": [
+          {
+            "name": "average",
+            "expected": 6
+          }
+        ]
+      },
+      {
+        "context": {
+          "a": -2,
+          "b": 2
+        },
+        "checks": [
+          {
+            "name": "average",
+            "expected": 0
+          }
+        ]
+      },
+      {
+        "context": {
+          "a": 1,
+          "b": 2
+        },
+        "checks": [
+          {
+            "name": "average",
+            "expected": 1.5
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Среднее — половина суммы, а не сумма первого числа и половины второго.",
+      "Деление выполняется раньше сложения.",
+      "Скобки меняют порядок вычисления.",
+      "Убедитесь, что на 2 делится вся сумма a и b."
+    ],
+    "explanation": "При a=4,b=8 исходный код давал 8 вместо 6 из-за приоритета /.",
+    "id": "py-005",
+    "version": 1,
+    "topic": "arithmetic",
+    "kind": "repair"
+  },
+  {
+    "title": "Общая длительность",
+    "description": "Заданы hours и minutes. Создайте total_minutes — длительность целиком в минутах.",
+    "starter": "",
+    "solution": "total_minutes = hours * 60 + minutes",
+    "alternative": "total_minutes = minutes + 60 * hours",
+    "wrong": "total_minutes = hours + minutes",
+    "cases": [
+      {
+        "context": {
+          "hours": 1,
+          "minutes": 20
+        },
+        "checks": [
+          {
+            "name": "total_minutes",
+            "expected": 80,
+            "type": "int"
+          }
+        ]
+      },
+      {
+        "context": {
+          "hours": 0,
+          "minutes": 45
+        },
+        "checks": [
+          {
+            "name": "total_minutes",
+            "expected": 45,
+            "type": "int"
+          }
+        ]
+      },
+      {
+        "context": {
+          "hours": 3,
+          "minutes": 0
+        },
+        "checks": [
+          {
+            "name": "total_minutes",
+            "expected": 180,
+            "type": "int"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Единицы измерения надо привести к минутам.",
+      "В каждом часе 60 минут.",
+      "Сначала переведите hours в минуты.",
+      "К переведённым часам прибавьте minutes; сохраните итог в total_minutes."
+    ],
+    "explanation": "Операции используют одинаковые единицы только после перевода часов.",
+    "id": "py-006",
+    "version": 1,
+    "topic": "arithmetic",
+    "kind": "independent"
+  },
+  {
+    "title": "Чистое имя",
+    "description": "Задана строка raw_name. Создайте name без пробелов по краям, сохранив внутренние пробелы.",
+    "starter": "name = raw_name.",
+    "solution": "name = raw_name.strip()",
+    "alternative": "name = str.strip(raw_name)",
+    "wrong": "name = raw_name.replace(\" \", \"\")",
+    "cases": [
+      {
+        "context": {
+          "raw_name": "  Анна Ли "
+        },
+        "checks": [
+          {
+            "name": "name",
+            "expected": "Анна Ли",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "raw_name": "Борис"
+        },
+        "checks": [
+          {
+            "name": "name",
+            "expected": "Борис",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "raw_name": "   "
+        },
+        "checks": [
+          {
+            "name": "name",
+            "expected": "",
+            "type": "str"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Пробелы внутри имени нужно сохранить.",
+      "Нужен метод для очистки только краёв строки.",
+      "Этот метод называется strip.",
+      "Вызовите strip со скобками и сохраните возвращённую строку."
+    ],
+    "explanation": "strip удаляет крайние пробельные символы, но не пробел между именем и фамилией.",
+    "id": "py-007",
+    "version": 1,
+    "topic": "strings",
+    "kind": "guided"
+  },
+  {
+    "title": "Подпись и число",
+    "description": "Задано целое number. Исправьте создание label: строка должна иметь вид item:12 для number=12, без пробела.",
+    "starter": "label = \"item:\" + number",
+    "solution": "label = \"item:\" + str(number)",
+    "alternative": "label = f\"item:{number}\"",
+    "wrong": "label = \"item: \" + str(number)",
+    "cases": [
+      {
+        "context": {
+          "number": 12
+        },
+        "checks": [
+          {
+            "name": "label",
+            "expected": "item:12",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "number": 0
+        },
+        "checks": [
+          {
+            "name": "label",
+            "expected": "item:0",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "number": -3
+        },
+        "checks": [
+          {
+            "name": "label",
+            "expected": "item:-3",
+            "type": "str"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Оператор + не склеивает str и int автоматически.",
+      "Преобразуйте number в текст, не меняя само number.",
+      "str(number) создаёт строковое представление.",
+      "Не добавляйте пробел после двоеточия: он не указан в условии."
+    ],
+    "explanation": "str или f-строка позволяют вставить число, сохраняя точный формат подписи.",
+    "id": "py-008",
+    "version": 1,
+    "topic": "strings",
+    "kind": "repair"
+  },
+  {
+    "title": "Префикс кода",
+    "description": "Задана raw. Уберите крайние пробелы и сохраните первые два символа в prefix. Короткая и пустая строки допустимы.",
+    "starter": "",
+    "solution": "prefix = raw.strip()[:2]",
+    "alternative": "clean = raw.strip()\nprefix = clean[0:2]",
+    "wrong": "prefix = raw[:2]",
+    "cases": [
+      {
+        "context": {
+          "raw": "  AB45 "
+        },
+        "checks": [
+          {
+            "name": "prefix",
+            "expected": "AB",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "raw": " X "
+        },
+        "checks": [
+          {
+            "name": "prefix",
+            "expected": "X",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "raw": "  "
+        },
+        "checks": [
+          {
+            "name": "prefix",
+            "expected": "",
+            "type": "str"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Очистка должна происходить раньше выбора символов.",
+      "Начальные пробелы иначе займут первые позиции.",
+      "Срез [:2] берёт символы с индексами 0 и 1.",
+      "Примените срез к результату strip, а не к исходной raw."
+    ],
+    "explanation": "Срез безопасно возвращает меньше двух символов, если строка короче.",
+    "id": "py-009",
+    "version": 1,
+    "topic": "strings",
+    "kind": "independent"
+  },
+  {
+    "title": "Порог допуска",
+    "description": "Задан score. Создайте status: \"допуск\" при score >= 60, иначе \"повторить\".",
+    "starter": "if score >= 60:\n    # задайте status\n    pass\nelse:\n    pass",
+    "solution": "if score >= 60:\n    status = \"допуск\"\nelse:\n    status = \"повторить\"",
+    "alternative": "status = \"допуск\" if score >= 60 else \"повторить\"",
+    "wrong": "status = \"допуск\" if score > 60 else \"повторить\"",
+    "cases": [
+      {
+        "context": {
+          "score": 60
+        },
+        "checks": [
+          {
+            "name": "status",
+            "expected": "допуск",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "score": 59
+        },
+        "checks": [
+          {
+            "name": "status",
+            "expected": "повторить",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "score": 95
+        },
+        "checks": [
+          {
+            "name": "status",
+            "expected": "допуск",
+            "type": "str"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "В условии граница 60 включена в допуск.",
+      "Одна ветка должна присвоить допуск, другая повторить.",
+      ">= означает больше или равно.",
+      "Замените pass в обоих блоках присваиванием status с нужной строкой."
+    ],
+    "explanation": "Отдельный набор score=60 проверяет включение границы.",
+    "id": "py-010",
+    "version": 1,
+    "topic": "conditions",
+    "kind": "guided"
+  },
+  {
+    "title": "Ноль — отдельный случай",
+    "description": "Задано number. Исправьте sign: \"минус\" для отрицательного, \"ноль\" для нуля, \"плюс\" для положительного.",
+    "starter": "if number <= 0:\n    sign = \"минус\"\nelse:\n    sign = \"плюс\"",
+    "solution": "if number < 0:\n    sign = \"минус\"\nelif number == 0:\n    sign = \"ноль\"\nelse:\n    sign = \"плюс\"",
+    "alternative": "sign = \"ноль\" if number == 0 else \"минус\" if number < 0 else \"плюс\"",
+    "wrong": "sign = \"минус\" if number <= 0 else \"плюс\"",
+    "cases": [
+      {
+        "context": {
+          "number": -1
+        },
+        "checks": [
+          {
+            "name": "sign",
+            "expected": "минус",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "number": 0
+        },
+        "checks": [
+          {
+            "name": "sign",
+            "expected": "ноль",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "number": 7
+        },
+        "checks": [
+          {
+            "name": "sign",
+            "expected": "плюс",
+            "type": "str"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Нужно три возможных результата, а в начале только две ветки.",
+      "Ноль не должен попадать в отрицательные.",
+      "Проверьте строгое < 0 и добавьте ветку == 0.",
+      "elif размещается между первым if и последним else."
+    ],
+    "explanation": "Цепочка выбирает один из трёх непересекающихся случаев.",
+    "id": "py-011",
+    "version": 1,
+    "topic": "conditions",
+    "kind": "repair"
+  },
+  {
+    "title": "Валидация замера",
+    "description": "Задано value: число или None. Создайте status: \"нет\" для None, \"ошибка\" для отрицательного числа, \"готово\" для остальных.",
+    "starter": "",
+    "solution": "if value is None:\n    status = \"нет\"\nelif value < 0:\n    status = \"ошибка\"\nelse:\n    status = \"готово\"",
+    "alternative": "if value is None:\n    status = \"нет\"\nelse:\n    status = \"ошибка\" if value < 0 else \"готово\"",
+    "wrong": "status = \"ошибка\" if value < 0 else \"готово\"",
+    "cases": [
+      {
+        "context": {
+          "value": null
+        },
+        "checks": [
+          {
+            "name": "status",
+            "expected": "нет",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "value": -2
+        },
+        "checks": [
+          {
+            "name": "status",
+            "expected": "ошибка",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "value": 0
+        },
+        "checks": [
+          {
+            "name": "status",
+            "expected": "готово",
+            "type": "str"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "None нельзя сравнивать с числом через <.",
+      "Отсутствующее значение нужно обработать первой веткой.",
+      "Для этого используют value is None.",
+      "Только после исключения None сравнивайте с нулём; ноль считается готовым."
+    ],
+    "explanation": "Порядок проверок предотвращает TypeError на None.",
+    "id": "py-012",
+    "version": 1,
+    "topic": "conditions",
+    "kind": "independent"
+  },
+  {
+    "title": "Первое измерение",
+    "description": "Задан непустой список readings. Сохраните первый элемент в first.",
+    "starter": "first = readings[ ]",
+    "solution": "first = readings[0]",
+    "alternative": "first, *_ = readings",
+    "wrong": "first = readings[1]",
+    "cases": [
+      {
+        "context": {
+          "readings": [
+            4,
+            8
+          ]
+        },
+        "checks": [
+          {
+            "name": "first",
+            "expected": 4
+          }
+        ]
+      },
+      {
+        "context": {
+          "readings": [
+            9
+          ]
+        },
+        "checks": [
+          {
+            "name": "first",
+            "expected": 9
+          }
+        ]
+      },
+      {
+        "context": {
+          "readings": [
+            -1,
+            0,
+            1
+          ]
+        },
+        "checks": [
+          {
+            "name": "first",
+            "expected": -1
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Первый элемент не имеет индекс 1.",
+      "Индексация Python начинается с нуля.",
+      "В квадратных скобках нужен один индекс.",
+      "Запишите индекс 0 после имени readings."
+    ],
+    "explanation": "Проверяется также список из одного элемента, где индекс 1 недопустим.",
+    "id": "py-013",
+    "version": 1,
+    "topic": "lists",
+    "kind": "guided"
+  },
+  {
+    "title": "За пределами списка",
+    "description": "Задан непустой список items. Исправьте получение последнего элемента last.",
+    "starter": "last = items[len(items)]",
+    "solution": "last = items[-1]",
+    "alternative": "last = items[len(items) - 1]",
+    "wrong": "last = items[0]",
+    "cases": [
+      {
+        "context": {
+          "items": [
+            1,
+            5
+          ]
+        },
+        "checks": [
+          {
+            "name": "last",
+            "expected": 5
+          }
+        ]
+      },
+      {
+        "context": {
+          "items": [
+            7
+          ]
+        },
+        "checks": [
+          {
+            "name": "last",
+            "expected": 7
+          }
+        ]
+      },
+      {
+        "context": {
+          "items": [
+            -2,
+            0,
+            8
+          ]
+        },
+        "checks": [
+          {
+            "name": "last",
+            "expected": 8
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "len возвращает количество, а допустимые индексы заканчиваются раньше.",
+      "Для длины 2 допустимы 0 и 1.",
+      "Вычтите 1 из длины либо используйте отрицательный индекс.",
+      "Индекс -1 всегда указывает на последний элемент непустого списка."
+    ],
+    "explanation": "items[len(items)] обращается ровно на одну позицию за последней.",
+    "id": "py-014",
+    "version": 1,
+    "topic": "lists",
+    "kind": "repair"
+  },
+  {
+    "title": "Два последних",
+    "description": "Задан список values, в том числе пустой. Создайте recent — список последних двух элементов, либо всех, если их меньше двух.",
+    "starter": "",
+    "solution": "recent = values[-2:]",
+    "alternative": "recent = values[max(0, len(values)-2):]",
+    "wrong": "recent = [values[-2], values[-1]]",
+    "cases": [
+      {
+        "context": {
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        "checks": [
+          {
+            "name": "recent",
+            "expected": [
+              2,
+              3
+            ],
+            "type": "list"
+          }
+        ]
+      },
+      {
+        "context": {
+          "values": [
+            8
+          ]
+        },
+        "checks": [
+          {
+            "name": "recent",
+            "expected": [
+              8
+            ],
+            "type": "list"
+          }
+        ]
+      },
+      {
+        "context": {
+          "values": []
+        },
+        "checks": [
+          {
+            "name": "recent",
+            "expected": [],
+            "type": "list"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Прямые индексы могут вызвать ошибку на коротком списке.",
+      "Срез допускает отсутствие части элементов.",
+      "Начало -2 означает два элемента от конца.",
+      "Конец среза оставьте пустым, чтобы взять до конца списка."
+    ],
+    "explanation": "Срез безопасен при длинах 0,1 и больше.",
+    "id": "py-015",
+    "version": 1,
+    "topic": "lists",
+    "kind": "independent"
+  },
+  {
+    "title": "Имя из записи",
+    "description": "Задан словарь person с ключом name. Сохраните его значение в name.",
+    "starter": "name = person[ ]",
+    "solution": "name = person[\"name\"]",
+    "alternative": "name = person.get(\"name\")",
+    "wrong": "name = person[0]",
+    "cases": [
+      {
+        "context": {
+          "person": {
+            "name": "Ася"
+          }
+        },
+        "checks": [
+          {
+            "name": "name",
+            "expected": "Ася",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "person": {
+            "name": "Илья",
+            "age": 30
+          }
+        },
+        "checks": [
+          {
+            "name": "name",
+            "expected": "Илья",
+            "type": "str"
+          }
+        ]
+      },
+      {
+        "context": {
+          "person": {
+            "name": ""
+          }
+        },
+        "checks": [
+          {
+            "name": "name",
+            "expected": "",
+            "type": "str"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "В словаре обращаются по ключу, а не позиции.",
+      "Нужный ключ указан в условии: name.",
+      "Это строковый ключ, его пишут в кавычках.",
+      "Справа используйте person с ключом \"name\", слева — переменную name."
+    ],
+    "explanation": "Наличие ключа гарантировано условием; пустая строка является допустимым значением.",
+    "id": "py-016",
+    "version": 1,
+    "topic": "dicts",
+    "kind": "guided"
+  },
+  {
+    "title": "Необязательный город",
+    "description": "Задан словарь person. Исправьте city: возьмите city, если ключ есть; иначе строку \"не указан\". Существующее None надо сохранить.",
+    "starter": "city = person[\"city\"]",
+    "solution": "city = person.get(\"city\", \"не указан\")",
+    "alternative": "city = person[\"city\"] if \"city\" in person else \"не указан\"",
+    "wrong": "city = person.get(\"city\") or \"не указан\"",
+    "cases": [
+      {
+        "context": {
+          "person": {
+            "city": "Омск"
+          }
+        },
+        "checks": [
+          {
+            "name": "city",
+            "expected": "Омск"
+          }
+        ]
+      },
+      {
+        "context": {
+          "person": {}
+        },
+        "checks": [
+          {
+            "name": "city",
+            "expected": "не указан"
+          }
+        ]
+      },
+      {
+        "context": {
+          "person": {
+            "city": null
+          }
+        },
+        "checks": [
+          {
+            "name": "city",
+            "expected": null
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Прямой доступ падает, когда ключ отсутствует.",
+      "Метод get умеет возвращать запасное значение.",
+      "Второй аргумент get — строка \"не указан\".",
+      "Не заменяйте существующее None: условие говорит об отсутствии ключа, а не ложном значении."
+    ],
+    "explanation": "get различает отсутствующий ключ и существующий ключ со значением None.",
+    "id": "py-017",
+    "version": 1,
+    "topic": "dicts",
+    "kind": "repair"
+  },
+  {
+    "title": "Краткая карточка",
+    "description": "Задан person с name и age. Создайте новый словарь report ровно с ключами name и age и теми же значениями; лишние поля не переносите.",
+    "starter": "",
+    "solution": "report = {\"name\": person[\"name\"], \"age\": person[\"age\"]}",
+    "alternative": "report = {key: person[key] for key in (\"name\", \"age\")}",
+    "wrong": "report = person.copy()",
+    "cases": [
+      {
+        "context": {
+          "person": {
+            "name": "Лев",
+            "age": 20,
+            "city": "Уфа"
+          }
+        },
+        "checks": [
+          {
+            "name": "report",
+            "expected": {
+              "name": "Лев",
+              "age": 20
+            },
+            "type": "dict"
+          }
+        ]
+      },
+      {
+        "context": {
+          "person": {
+            "name": "Яна",
+            "age": 0
+          }
+        },
+        "checks": [
+          {
+            "name": "report",
+            "expected": {
+              "name": "Яна",
+              "age": 0
+            },
+            "type": "dict"
+          }
+        ]
+      },
+      {
+        "context": {
+          "person": {
+            "name": "Май",
+            "age": 31,
+            "online": true
+          }
+        },
+        "checks": [
+          {
+            "name": "report",
+            "expected": {
+              "name": "Май",
+              "age": 31
+            },
+            "type": "dict"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Нужно создать отдельный словарь с двумя ключами.",
+      "Копирование всей person сохранит лишние поля.",
+      "Для каждого ключа укажите значение из одноимённого поля person.",
+      "Проверьте, что report содержит только name и age."
+    ],
+    "explanation": "Сравнение словарей не зависит от порядка ключей, но учитывает лишние поля.",
+    "id": "py-018",
+    "version": 1,
+    "topic": "dicts",
+    "kind": "independent"
+  },
+  {
+    "title": "Сумма значений",
+    "description": "Задан список numbers. Вычислите total — сумму всех значений, для пустого списка 0.",
+    "starter": "total = 0\nfor number in numbers:\n    pass",
+    "solution": "total = 0\nfor number in numbers:\n    total += number",
+    "alternative": "total = sum(numbers)",
+    "wrong": "total = 0\nfor number in numbers:\n    total = number",
+    "cases": [
+      {
+        "context": {
+          "numbers": [
+            2,
+            4,
+            6
+          ]
+        },
+        "checks": [
+          {
+            "name": "total",
+            "expected": 12
+          }
+        ]
+      },
+      {
+        "context": {
+          "numbers": []
+        },
+        "checks": [
+          {
+            "name": "total",
+            "expected": 0
+          }
+        ]
+      },
+      {
+        "context": {
+          "numbers": [
+            -3,
+            1
+          ]
+        },
+        "checks": [
+          {
+            "name": "total",
+            "expected": -2
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "total должен сохранять накопленную сумму между итерациями.",
+      "Начальный ноль уже находится в правильном месте — до цикла.",
+      "В теле прибавьте текущий number к total.",
+      "Оператор += объединяет сложение с присваиванием."
+    ],
+    "explanation": "Пустой список оставляет начальный 0; отрицательные числа тоже суммируются.",
+    "id": "py-019",
+    "version": 1,
+    "topic": "loops",
+    "kind": "guided"
+  },
+  {
+    "title": "Пропавшие квадраты",
+    "description": "Задан numbers. Исправьте squares: список квадратов всех чисел в исходном порядке, включая повторы.",
+    "starter": "squares = []\nfor number in numbers:\n    squares = []\n    squares.append(number * number)",
+    "solution": "squares = []\nfor number in numbers:\n    squares.append(number * number)",
+    "alternative": "squares = [number ** 2 for number in numbers]",
+    "wrong": "squares = []\nfor number in numbers:\n    squares = [number * number]",
+    "cases": [
+      {
+        "context": {
+          "numbers": [
+            2,
+            3
+          ]
+        },
+        "checks": [
+          {
+            "name": "squares",
+            "expected": [
+              4,
+              9
+            ],
+            "type": "list"
+          }
+        ]
+      },
+      {
+        "context": {
+          "numbers": []
+        },
+        "checks": [
+          {
+            "name": "squares",
+            "expected": [],
+            "type": "list"
+          }
+        ]
+      },
+      {
+        "context": {
+          "numbers": [
+            -2,
+            2,
+            0
+          ]
+        },
+        "checks": [
+          {
+            "name": "squares",
+            "expected": [
+              4,
+              4,
+              0
+            ],
+            "type": "list"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Посмотрите, где список создаётся заново.",
+      "Создание пустого списка внутри тела удаляет накопленные элементы.",
+      "Инициализация должна остаться только перед for.",
+      "append добавляет очередной квадрат; порядок цикла сохраняет порядок результата."
+    ],
+    "explanation": "Убираем повторное обнуление, а не append; дубликаты должны сохраниться.",
+    "id": "py-020",
+    "version": 1,
+    "topic": "loops",
+    "kind": "repair"
+  },
+  {
+    "title": "Счётчик категорий",
+    "description": "Задан список labels. Создайте counts: словарь, где ключ — метка, значение — количество её появлений. Пустой список даёт {}.",
+    "starter": "",
+    "solution": "counts = {}\nfor label in labels:\n    counts[label] = counts.get(label, 0) + 1",
+    "alternative": "from collections import Counter\ncounts = dict(Counter(labels))",
+    "wrong": "counts = {}\nfor label in labels:\n    counts[label] = 1",
+    "cases": [
+      {
+        "context": {
+          "labels": [
+            "a",
+            "b",
+            "a"
+          ]
+        },
+        "checks": [
+          {
+            "name": "counts",
+            "expected": {
+              "a": 2,
+              "b": 1
+            },
+            "type": "dict"
+          }
+        ]
+      },
+      {
+        "context": {
+          "labels": []
+        },
+        "checks": [
+          {
+            "name": "counts",
+            "expected": {},
+            "type": "dict"
+          }
+        ]
+      },
+      {
+        "context": {
+          "labels": [
+            "x",
+            "x",
+            "x"
+          ]
+        },
+        "checks": [
+          {
+            "name": "counts",
+            "expected": {
+              "x": 3
+            },
+            "type": "dict"
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Накопитель здесь — словарь, а не число.",
+      "Для каждой метки нужно увеличить прежнее количество.",
+      "Если ключ ещё не встречался, его прежнее количество равно нулю.",
+      "Используйте get(label, 0), прибавьте 1 и запишите обратно под тем же ключом."
+    ],
+    "explanation": "Повторы обновляют один ключ; новый ключ начинает счёт с нуля.",
+    "id": "py-021",
+    "version": 1,
+    "topic": "loops",
+    "kind": "independent"
+  },
+  {
+    "title": "Функция удвоения",
+    "description": "Определите double(value), которая возвращает число value, умноженное на 2. Не печатайте результат вместо возврата.",
+    "starter": "def double(value):\n    pass",
+    "solution": "def double(value):\n    return value * 2",
+    "alternative": "def double(value):\n    return value + value",
+    "wrong": "def double(value):\n    print(value * 2)",
+    "cases": [
+      {
+        "call": {
+          "name": "double",
+          "args": [
+            3
+          ],
+          "expected": 6
+        }
+      },
+      {
+        "call": {
+          "name": "double",
+          "args": [
+            0
+          ],
+          "expected": 0
+        }
+      },
+      {
+        "call": {
+          "name": "double",
+          "args": [
+            -2
+          ],
+          "expected": -4
+        }
+      }
+    ],
+    "hints": [
+      "Проверка сама вызовет double с разными числами.",
+      "Имя параметра доступно внутри тела.",
+      "Умножение записывают через *.",
+      "Результат должен стоять после return, а не print."
+    ],
+    "explanation": "Проверяется возвращаемое значение каждого вызова.",
+    "id": "py-022",
+    "version": 1,
+    "topic": "functions",
+    "kind": "guided"
+  },
+  {
+    "title": "Печатает, но не возвращает",
+    "description": "Исправьте add(a, b): функция должна возвращать сумму аргументов и ничего не печатать.",
+    "starter": "def add(a, b):\n    print(a + b)",
+    "solution": "def add(a, b):\n    return a + b",
+    "alternative": "def add(a, b):\n    result = a + b\n    return result",
+    "wrong": "def add(a, b):\n    print(a + b)",
+    "cases": [
+      {
+        "call": {
+          "name": "add",
+          "args": [
+            2,
+            5
+          ],
+          "expected": 7
+        },
+        "stdout": ""
+      },
+      {
+        "call": {
+          "name": "add",
+          "args": [
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        "stdout": ""
+      },
+      {
+        "call": {
+          "name": "add",
+          "args": [
+            -3,
+            1
+          ],
+          "expected": -2
+        },
+        "stdout": ""
+      }
+    ],
+    "hints": [
+      "Без return результат вызова равен None.",
+      "print только выводит текст.",
+      "Сумма в начальном коде вычислена правильно.",
+      "Замените действие вывода на возврат этой суммы."
+    ],
+    "explanation": "Дополнительно проверяется отсутствие лишнего вывода.",
+    "id": "py-023",
+    "version": 1,
+    "topic": "functions",
+    "kind": "repair"
+  },
+  {
+    "title": "Сумма положительных",
+    "description": "Определите total_positive(values): верните сумму строго положительных элементов списка. При отсутствии таких элементов верните 0.",
+    "starter": "",
+    "solution": "def total_positive(values):\n    total = 0\n    for value in values:\n        if value > 0:\n            total += value\n    return total",
+    "alternative": "def total_positive(values):\n    return sum(value for value in values if value > 0)",
+    "wrong": "def total_positive(values):\n    return sum(values)",
+    "cases": [
+      {
+        "call": {
+          "name": "total_positive",
+          "args": [
+            [
+              2,
+              -5,
+              3
+            ]
+          ],
+          "expected": 5
+        }
+      },
+      {
+        "call": {
+          "name": "total_positive",
+          "args": [
+            []
+          ],
+          "expected": 0
+        }
+      },
+      {
+        "call": {
+          "name": "total_positive",
+          "args": [
+            [
+              -1,
+              0
+            ]
+          ],
+          "expected": 0
+        }
+      }
+    ],
+    "hints": [
+      "Нужны функция, накопитель, перебор и условие.",
+      "Добавляйте только элементы > 0.",
+      "Начальный total равен нулю и должен создаваться внутри функции перед циклом.",
+      "return разместите после цикла, чтобы не завершить функцию на первом элементе."
+    ],
+    "explanation": "Отрицательные значения исключаются; пустой ввод возвращает начальный ноль.",
+    "id": "py-024",
+    "version": 1,
+    "topic": "functions",
+    "kind": "independent"
+  },
+  {
+    "title": "Число из текста",
+    "description": "Задана строка raw. Получите amount через int(raw). При ValueError сохраните None.",
+    "starter": "try:\n    amount = int(raw)\nexcept ValueError:\n    pass",
+    "solution": "try:\n    amount = int(raw)\nexcept ValueError:\n    amount = None",
+    "alternative": "def parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None\namount = parse(raw)",
+    "wrong": "amount = int(raw)",
+    "cases": [
+      {
+        "context": {
+          "raw": "12"
+        },
+        "checks": [
+          {
+            "name": "amount",
+            "expected": 12
+          }
+        ]
+      },
+      {
+        "context": {
+          "raw": "bad"
+        },
+        "checks": [
+          {
+            "name": "amount",
+            "expected": null
+          }
+        ]
+      },
+      {
+        "context": {
+          "raw": "-3"
+        },
+        "checks": [
+          {
+            "name": "amount",
+            "expected": -3
+          }
+        ]
+      }
+    ],
+    "hints": [
+      "Начальная попытка преобразования уже написана.",
+      "При плохом тексте присваивание в try не завершится.",
+      "В except тоже нужно задать amount.",
+      "Используйте None без кавычек, это отсутствие значения, не строка."
+    ],
+    "explanation": "Ошибочный текст обрабатывается, а корректные целые сохраняются.",
+    "id": "py-025",
+    "version": 1,
+    "topic": "errors",
+    "kind": "guided"
+  },
+  {
+    "title": "Не тот обработчик",
+    "description": "Исправьте parse_int(text): верните int(text), при некорректном числовом тексте верните None.",
+    "starter": "def parse_int(text):\n    try:\n        return int(text)\n    except TypeError:\n        return None",
+    "solution": "def parse_int(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None",
+    "alternative": "def parse_int(text):\n    try:\n        number = int(text)\n    except ValueError:\n        return None\n    return number",
+    "wrong": "def parse_int(text):\n    return int(text)",
+    "cases": [
+      {
+        "call": {
+          "name": "parse_int",
+          "args": [
+            "8"
+          ],
+          "expected": 8
+        }
+      },
+      {
+        "call": {
+          "name": "parse_int",
+          "args": [
+            "oops"
+          ],
+          "expected": null
+        }
+      },
+      {
+        "call": {
+          "name": "parse_int",
+          "args": [
+            "0"
+          ],
+          "expected": 0
+        }
+      }
+    ],
+    "hints": [
+      "Тип передаваемого аргумента str подходит для int.",
+      "Ошибка возникает из-за содержимого текста, а не неподходящего типа.",
+      "Посмотрите последнюю строку traceback для int(\"oops\").",
+      "Обработчик должен ловить ValueError."
+    ],
+    "explanation": "Конкретный тип исключения позволяет обработать ожидаемую неудачу.",
+    "id": "py-026",
+    "version": 1,
+    "topic": "errors",
+    "kind": "repair"
+  },
+  {
+    "title": "Безопасное деление",
+    "description": "Определите safe_divide(a, b): верните a / b, а при делении на ноль — None. Другие ошибки скрывать не надо.",
+    "starter": "",
+    "solution": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None",
+    "alternative": "def safe_divide(a, b):\n    if b == 0:\n        return None\n    return a / b",
+    "wrong": "def safe_divide(a, b):\n    return a / b",
+    "cases": [
+      {
+        "call": {
+          "name": "safe_divide",
+          "args": [
+            6,
+            2
+          ],
+          "expected": 3
+        }
+      },
+      {
+        "call": {
+          "name": "safe_divide",
+          "args": [
+            5,
+            0
+          ],
+          "expected": null
+        }
+      },
+      {
+        "call": {
+          "name": "safe_divide",
+          "args": [
+            -3,
+            2
+          ],
+          "expected": -1.5
+        }
+      }
+    ],
+    "hints": [
+      "Обычный случай должен возвращать именно /, а не // .",
+      "Исключение при нулевом делителе называется ZeroDivisionError.",
+      "Оберните деление в try и добавьте конкретный except.",
+      "В обработчике верните None; успешный return остаётся в try."
+    ],
+    "explanation": "Можно заранее проверить нулевой делитель; сравниваются результаты, поэтому такой вариант тоже корректен.",
+    "id": "py-027",
+    "version": 1,
+    "topic": "errors",
+    "kind": "independent"
+  }
+]

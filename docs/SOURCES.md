@@ -23,3 +23,7 @@
 ## Дополнение Python 0.6.1 (03.12.2026)
 
 Официальные Python Tutorial (https://docs.python.org/3/tutorial/), Pyodide API/Worker/deployment (https://pyodide.org/en/stable/usage/api/js-api.html, https://pyodide.org/en/stable/usage/webworker.html, https://pyodide.org/en/stable/usage/downloading-and-deploying.html) использованы для поведения движка, return/print, исключений и загрузки ресурсов. Объяснения и 27 задач написаны для NULL на оригинальных данных. Pyodide 314.0.8 и CPython 3.14.2 распространяются с оригинальными лицензиями в docs/licenses и runtime; лицензии зависимостей NumPy/Pandas сохранены внутри исходных wheel.
+
+## SQL + Python 7.1 (03.12.2026)
+
+Проверены официальные справочники Python 3.14: [sqlite3](https://docs.python.org/3.14/library/sqlite3.html) — параметры, кортежи строк, транзакции и явное закрытие соединения; [csv](https://docs.python.org/3.14/library/csv.html) — writer/newline; [json](https://docs.python.org/3.14/library/json.html) — dump/load. Примеры parcels/sales, тексты и задания NULL написаны самостоятельно; официальные учебные примеры не копировались.

@@ -1,9 +1,9 @@
 import workerSource from './isolated-worker.js?raw';
 import harness from '../../content/python/harness.py?raw';
 import {pythonAssets} from './runtime';
-export interface PythonCase {context?:Record<string,unknown>;checks?:{name:string;expected:unknown;type?:string}[];call?:{name:string;args:unknown[];expected:unknown;type?:string};stdout?:string;files?:Record<string,string>;expectedFiles?:Record<string,{format:'text'|'json'|'csv';value:unknown}>;setupSql?:string}
+export interface PythonCase {context?:Record<string,unknown>;checks?:{name:string;expected:unknown;type?:string}[];call?:{name:string;args:unknown[];expected:unknown;type?:string};stdout?:string;files?:Record<string,string>;expectedFiles?:Record<string,{format:'text'|'json';value:unknown}>;setupSql?:string;databaseChecks?:{sql:string;expected:unknown[][]}[]}
 export interface PythonRequest {code:string;cases:PythonCase[];database?:string}
-export interface PythonRun {values:Record<string,unknown>;types:Record<string,string>;missing:string[];stdout:string;error:string;files:Record<string,string>;database?:string;call?:unknown;callType?:string;python:string;sqlite:string}
+export interface PythonRun {values:Record<string,unknown>;types:Record<string,string>;missing:string[];stdout:string;error:string;files:Record<string,string>;database?:string;call?:unknown;callType?:string;databaseChecks?:unknown[][][];python:string;sqlite:string}
 export interface PythonResponse {ok:boolean;runs:PythonRun[];error?:string}
 export class PythonEngine {
  private cancel?:()=>void;

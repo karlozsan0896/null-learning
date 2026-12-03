@@ -26,7 +26,7 @@ export function validateState(value:unknown):asserts value is LearningState {
   if(value.lastLanguage!==undefined&&(!['sql','python'].includes(String(value.lastLanguage))||!pyIds.has(String(value.selectedPython))))throw Error('Неизвестный язык урока или отсутствует выбор Python.');
   const seen=new Set<string>();
   for(const h of value.history) {
-    if(!object(h)||!keys(h,['uid','id','time','kind','message','code'])||!str(h.uid,100)||!h.uid||seen.has(String(h.uid))||!ids.has(String(h.id))||!str(h.time,100)||!str(h.kind,100)||!str(h.message,30000)||!str(h.code,50000))throw new Error('Некорректная или повторная попытка.');
+    if(!object(h)||!keys(h,['uid','id','time','kind','message','code'])||!str(h.uid,100)||!h.uid||seen.has(String(h.uid))||!(ids.has(String(h.id))||(object(value.sandboxes)&&Object.hasOwn(value.sandboxes,String(h.id))))||!str(h.time,100)||!str(h.kind,100)||!str(h.message,30000)||!str(h.code,50000))throw new Error('Некорректная или повторная попытка.');
     seen.add(String(h.uid));
   }
   if(value.sandboxes!==undefined)validateSandboxes(value.sandboxes);
